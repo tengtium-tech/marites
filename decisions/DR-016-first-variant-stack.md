@@ -13,11 +13,11 @@ DOC-PRODUCT §3 says the first variant's stack is recorded in `variants/` and in
 
 1. The first variant is a .NET 10 (C#) backend paired with a React 19 frontend in TypeScript with strict checking.
 2. The frontend calls the API only through a client generated from `contract/openapi.yaml` (DOC-ARCH §13, choice A8).
-3. Exact versions, layout and commands are in `variants/csharp-react.md`, which pins spec version 0.1.0.
+3. Exact versions, layout and commands are in `variants/react-csharp.md`, which pins spec version 0.1.0.
 
 ## Consequences
 
-- `variants/csharp-react.md` exists and is the only place the stack's versions are stated.
+- `variants/react-csharp.md` exists and is the only place the stack's versions are stated.
 - The conformance suite's own languages (DR-014) stay independent of this choice.
 
 ## Alternatives rejected
@@ -26,7 +26,7 @@ DOC-PRODUCT §3 says the first variant's stack is recorded in `variants/` and in
 
 ## Affects
 
-DOC-PRODUCT §3; `variants/csharp-react.md`.
+DOC-PRODUCT §3; `variants/react-csharp.md`.
 
 ## Supersedes (old set)
 

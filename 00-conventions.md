@@ -43,7 +43,7 @@ These terms describe the spec, not the product. They are defined here and nowher
 | **requirement** | An FR or NFR item in DOC-REQ. It says WHAT the product does. |
 | **acceptance criterion** | A Given/When/Then statement under one requirement. A test can pass or fail it. |
 | **parameter** | A named number or limit (`PRM-…`) that a requirement uses. Its value is stated once. |
-| **variant** | One implementation of the spec: one backend, one frontend, or a pairing. A variant pins one spec version and owns only its own variant doc. |
+| **variant** | One implementation of the spec: one frontend paired with one backend, in one repository (DR-023). A variant pins one spec version and owns only its own variant doc. |
 | **conformance suite** | The language-neutral tests a variant must pass to be "done". Specified in DOC-VERIFY. |
 | **generated content** | Anything `tools/specgen.py` writes. It is never edited by hand and does not count as a second statement of a fact. |
 
@@ -364,3 +364,4 @@ None open.
 | 0.1.0 | 2026-12-13 | Open-questions register and `OQ-` IDs removed; CONV-026 reworded; §7.5 and check 9 removed (unreleased, no bump) | DR-022 |
 | 0.1.0 | 2026-12-13 | Patch: *spec* and CONV-006 no longer name local folders; the local-notes row removed from the layout (wording only) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | Patch: `CODER.md` renamed `DEVELOPER.md`; §5.2 and the doc template describe open questions without the retired register (wording only) | Patch, no DR needed |
+| 0.1.0 | 2026-12-13 | *variant* is one frontend paired with one backend in one repository (unreleased, no bump) | DR-023 |

@@ -38,7 +38,7 @@ The images were made before this spec. Some show behaviour this spec forbids, su
 
 ## Affects
 
-DOC-CONV §2; DOC-PRODUCT §4 (NG-013); DOC-UX (*Depends on*); DOC-DESIGN (new); `variants/csharp-react.md`; `DEVELOPER.md` §2.
+DOC-CONV §2; DOC-PRODUCT §4 (NG-013); DOC-UX (*Depends on*); DOC-DESIGN (new); `variants/react-csharp.md`; `DEVELOPER.md` §2.
 
 ## Supersedes (old set)
 

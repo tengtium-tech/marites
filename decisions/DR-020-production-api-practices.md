@@ -16,7 +16,7 @@ The PO compared the spec with a list of production API practices. Most were alre
 
 The spec stays stack-neutral: this DR says what every variant does and which cases check it. Each variant picks its own libraries and records them in its variant doc.
 
-The PO also kept the repository layout of `variants/csharp-react.md`: one repository for the spec, one per backend and one per frontend, each code repository holding the spec as a submodule at `spec/` (2026-12-13). This DR changes nothing there.
+The PO also kept the repository layout of `variants/react-csharp.md`: one repository for the spec, one per backend and one per frontend, each code repository holding the spec as a submodule at `spec/` (2026-12-13). This DR changes nothing there.
 
 ## Decision
 

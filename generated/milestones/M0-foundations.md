@@ -6,7 +6,7 @@ Read `DEVELOPER.md` first. Every ID below is defined in the spec; read its owner
 
 ## Goal
 
-Both repositories exist with the spec as a submodule; the backend image starts with its four entrypoints, validates its settings, migrates the Marites database with the three accounts, and answers health checks; the frontend builds from the generated client; the conformance suite runs in CI against the `core` profile; the spec repository's CI runs specgen and the contract check.
+The variant repository exists with the spec as a submodule; the backend image starts with its four entrypoints, validates its settings, migrates the Marites database with the three accounts, and answers health checks; the frontend builds from the generated client; the conformance suite runs in CI against the `core` profile; the spec repository's CI runs specgen and the contract check.
 
 ## Requirements
 

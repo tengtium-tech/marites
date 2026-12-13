@@ -74,7 +74,7 @@ Decision records DR-001 to DR-021 keep their text, including the OQ IDs in their
 
 ## Affects
 
-DOC-CONV §2, §3, §7.5, CONV-026, *Open questions*; DOC-GLOSSARY, DOC-PRODUCT (NG-014), DOC-REQ, DOC-DOMAIN, DOC-PROVIDERS, DOC-SECURITY, DOC-API, DOC-UX, DOC-ARCH, DOC-VERIFY (*Known risks*): references and *Open questions* sections; `model/providers.yaml`; `model/roles.yaml`; `variants/csharp-react.md`; `tools/specgen.py`; `tools/specgen_enums.py`; DOC-OQ (removed); `generated/`.
+DOC-CONV §2, §3, §7.5, CONV-026, *Open questions*; DOC-GLOSSARY, DOC-PRODUCT (NG-014), DOC-REQ, DOC-DOMAIN, DOC-PROVIDERS, DOC-SECURITY, DOC-API, DOC-UX, DOC-ARCH, DOC-VERIFY (*Known risks*): references and *Open questions* sections; `model/providers.yaml`; `model/roles.yaml`; `variants/react-csharp.md`; `tools/specgen.py`; `tools/specgen_enums.py`; DOC-OQ (removed); `generated/`.
 
 ## Supersedes (old set)
 

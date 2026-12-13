@@ -8,7 +8,7 @@ How to build a Marites variant from this spec. Read this file first, then the mi
 
 - DOC-CONV — how the spec is written, how IDs and statuses work, and how it changes
 - Every numbered doc, `model/`, `contract/` and `decisions/` — the spec itself
-- `variants/csharp-react.md` — the stack, versions, layout and commands of the first variant
+- `variants/react-csharp.md` — the stack, versions, layout and commands of the first variant
 - `generated/milestones/` — what to build, in order (DR-019)
 
 ## Facts owned here
@@ -24,12 +24,12 @@ How to build a Marites variant from this spec. Read this file first, then the mi
 
 Marites is self-hosted software that finds failing queues on RabbitMQ, Azure Service Bus and Google Pub/Sub, explains why messages failed, fixes them safely (replay, discard, purge, publish), proves afterwards who did what, and reports message volume over time. DOC-PRODUCT says why; DOC-REQ says what.
 
-The spec is **stack-neutral**. The first variant is a C# backend and a React frontend (DR-016). Their stack, versions, layout and commands are in `variants/csharp-react.md`. Each half lives in its own repository with this spec as a git submodule at `spec/`, pinned to one spec version.
+The spec is **stack-neutral**. The first variant is a React frontend with a C# backend (DR-016), in one repository, `marites-react-csharp` (DR-023). Its stack, versions, layout and commands are in `variants/react-csharp.md`. The repository holds this spec as a git submodule at `spec/`, pinned to one spec version, the backend in `backend/` and the frontend in `frontend/`.
 
 ## 2. Read in this order
 
 1. This file.
-2. `variants/csharp-react.md` — your stack and commands.
+2. `variants/react-csharp.md` — your stack and commands.
 3. DOC-CONV (`00-conventions.md`) — IDs, statuses, the meaning of `MUST`, how to cite.
 4. DOC-GLOSSARY (`01-glossary.md`) — use these words in code, UI text and logs. Never a banned synonym.
 5. DOC-PRODUCT (`02-product.md`) — goals, stages and the **non-goals**. Build nothing on the non-goal list.
@@ -58,7 +58,7 @@ The spec is **stack-neutral**. The first variant is a C# backend and a React fro
 
 ## 4. Workflow for one milestone
 
-1. **Start.** Check out the variant repositories with the spec submodule at the pinned tag. Re-check the versions in `variants/csharp-react.md` that this milestone first uses, and record any change in that doc's change log.
+1. **Start.** Check out the variant repository with the spec submodule at the pinned tag. Re-check the versions in `variants/react-csharp.md` that this milestone first uses, and record any change in that doc's change log.
 2. **Read.** Read the milestone file and the owner doc of every ID in it. List anything the owner docs name under *Open questions*, and do not build what it blocks.
 3. **Write the cases first.** Write or extend the conformance cases of the milestone in `spec/conformance/` (DR-014): the backend suite in Python with pytest, the frontend suite in TypeScript with Playwright. A case runs each acceptance criterion exactly as written (DOC-VERIFY §5).
 4. **Build** the backend, then the frontend, until the milestone's cases pass against the reference compose setup (`conformance/compose.yaml`).

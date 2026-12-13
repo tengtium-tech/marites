@@ -32,7 +32,7 @@ DOC-VERIFY §3 *Clock control* moved the backend's clock "through the `Clock` po
 
 ## Affects
 
-DOC-ARCH §8; DOC-VERIFY §3; `variants/csharp-react.md` §5.3; OQ-025.
+DOC-ARCH §8; DOC-VERIFY §3; `variants/react-csharp.md` §5.3; OQ-025.
 
 ## Supersedes (old set)
 

@@ -1,15 +1,15 @@
 ---
-id: DOC-VARIANT-CSHARP-REACT
-title: Variant — C# backend with React frontend
+id: DOC-VARIANT-REACT-CSHARP
+title: Variant — React frontend with C# backend
 version: 0.1.0
 status: Decided
 ---
 
-# Variant — C# backend with React frontend
+# Variant — React frontend with C# backend
 
 ## Purpose
 
-The first variant of Marites (DR-016): a C# backend and a React frontend, each built as its own implementation of the spec. This doc records the stack, the exact versions, the layout, and the commands to build, run and test. It owns nothing about behaviour; behaviour is the spec's.
+The first variant of Marites (DR-016): a React frontend and a C# backend in one repository, `marites-react-csharp` (DR-023). This doc records the stack, the exact versions, the layout, and the commands to build, run and test. It owns nothing about behaviour; behaviour is the spec's.
 
 ## Depends on
 
@@ -33,17 +33,17 @@ The first variant of Marites (DR-016): a C# backend and a React frontend, each b
 | Item | Value |
 |---|---|
 | Spec version | `0.1.0` |
-| How it is pinned | Each repository has the spec repository as a git submodule at `spec/`, checked out at the tag `spec-v0.1.0`. Nothing from the spec is copied; the build reads `spec/contract/openapi.yaml` and `spec/model/` in place |
+| How it is pinned | The repository has the spec repository as a git submodule at `spec/`, checked out at the tag `spec-v0.1.0`. Nothing from the spec is copied; the build reads `spec/contract/openapi.yaml` and `spec/model/` in place |
 | Moving to a new spec version | Move the submodule to the new tag, regenerate, and pass that version's conformance suite (DR-014). A major bump means the variant must change to conform again (DOC-CONV §9) |
 
-## 2. Repositories
+## 2. Repository
 
-Two implementations, paired by this doc (DOC-CONV §1: a variant may be one backend, one frontend, or a pairing). Either half can later be paired with another variant's other half, because they meet only at the contract.
+One repository, `marites-react-csharp` (DR-023). It builds two images, which meet only at `contract/openapi.yaml`:
 
-| Repository | Holds | Image |
+| Folder | Holds | Image |
 |---|---|---|
-| `marites-csharp` | The backend: `api`, `worker`, `all` and `migrate` (DOC-ARCH §2) | `marites-backend` |
-| `marites-react` | The frontend: the static files of **web** (DOC-ARCH §1) | `marites-web` |
+| `backend/` | The backend: `api`, `worker`, `all` and `migrate` (DOC-ARCH §2) | `marites-backend` |
+| `frontend/` | The frontend: the static files of **web** (DOC-ARCH §1) | `marites-web` |
 
 ## 3. Versions
 
@@ -94,10 +94,16 @@ Package versions live in one `Directory.Packages.props` (central package managem
 
 ## 4. Layout
 
-### 4.1 `marites-csharp`
-
 ```
 spec/                               submodule, tag spec-v0.1.0
+backend/                            see §4.1
+frontend/                           see §4.2
+.github/workflows/                  CI: build both, run the conformance suite, hygiene check (DEVELOPER.md §5)
+```
+
+### 4.1 `backend/`
+
+```
 global.json
 Directory.Packages.props
 Marites.slnx
@@ -121,12 +127,11 @@ deploy/Dockerfile
 
 **Dependency rules** (checked by `Marites.ArchitectureTests`): Domain references nothing. Application references Domain only. Infrastructure, Api and Worker reference Application. Only Host references Infrastructure. No broker client type appears outside `Infrastructure/Brokers` (DOC-ARCH §3 rules).
 
-### 4.2 `marites-react`
+### 4.2 `frontend/`
 
 ```
-spec/                               submodule, tag spec-v0.1.0
 package.json, package-lock.json
-orval.config.mjs                    input: spec/contract/openapi.yaml
+orval.config.mjs                    input: ../spec/contract/openapi.yaml
 tsconfig.json                       strict
 vite.config.ts
 src/
@@ -139,11 +144,14 @@ deploy/Dockerfile, deploy/nginx.conf
 
 ## 5. Commands
 
+Fetch the pinned spec once, from the repository root: `git submodule update --init`.
+
 ### 5.1 Backend
+
+Run from `backend/`.
 
 | Task | Command |
 |---|---|
-| Fetch the pinned spec | `git submodule update --init` |
 | Build | `dotnet build Marites.slnx -c Release` |
 | Unit and architecture tests | `dotnet test Marites.slnx -c Release` |
 | Apply migrations | `dotnet run --project src/Marites.Host -c Release -- migrate` |
@@ -153,13 +161,14 @@ deploy/Dockerfile, deploy/nginx.conf
 
 Settings come from the environment exactly as DOC-ARCH §8 lists them; `_FILE` forms are read by a configuration source in `Infrastructure/Secrets`.
 
-**Migrations.** EF Core orders migrations by their timestamp prefix, not by name. Each migration is named `<NNNN>_<name>` after EF's timestamp, and a unit test fails when the numbers do not increase in timestamp order, so the numbered, forward-only rule of DOC-ARCH §7.1 holds. The grants of SEC-014 and the triggers of SEC-015 are written in the migrations as SQL. A unit test compares the EF model with `spec/model/data/entities.schema.json`.
+**Migrations.** EF Core orders migrations by their timestamp prefix, not by name. Each migration is named `<NNNN>_<name>` after EF's timestamp, and a unit test fails when the numbers do not increase in timestamp order, so the numbered, forward-only rule of DOC-ARCH §7.1 holds. The grants of SEC-014 and the triggers of SEC-015 are written in the migrations as SQL. A unit test compares the EF model with `../spec/model/data/entities.schema.json`.
 
 ### 5.2 Frontend
 
+Run from `frontend/`.
+
 | Task | Command |
 |---|---|
-| Fetch the pinned spec | `git submodule update --init` |
 | Install | `npm ci` |
 | Generate the client | `npm run generate` (runs `orval`) |
 | Type-check | `npm run typecheck` (`tsc --noEmit`) |
@@ -223,3 +232,4 @@ None open.
 | 0.1.0 | 2026-12-12 | Patch: evidence word removed (wording only, found by `tools/specgen.py`) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | §8 *Differences from the design baseline* added (unreleased, no bump) | DR-021 |
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
+| 0.1.0 | 2026-12-13 | Renamed from `csharp-react.md`; one repository `marites-react-csharp` with `backend/` and `frontend/` (§2, §4, §5) (unreleased, no bump) | DR-023 |

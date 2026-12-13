@@ -167,8 +167,8 @@
   "file": "08-experience.md",
   "line": 2
  },
- "DOC-VARIANT-CSHARP-REACT": {
-  "file": "variants/csharp-react.md",
+ "DOC-VARIANT-REACT-CSHARP": {
+  "file": "variants/react-csharp.md",
   "line": 2
  },
  "DOC-VERIFY": {
@@ -261,6 +261,10 @@
  },
  "DR-022": {
   "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "DR-023": {
+  "file": "decisions/DR-023-one-repository-per-variant.md",
   "line": 1
  },
  "ENT-AiSettings": {
