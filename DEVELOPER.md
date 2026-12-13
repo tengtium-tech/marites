@@ -1,4 +1,4 @@
-# Coder instructions
+# Developer guide
 
 ## Purpose
 
@@ -13,8 +13,8 @@ How to build a Marites variant from this spec. Read this file first, then the mi
 
 ## Facts owned here
 
-- The reading order for a coder.
-- The rules a coder follows while building.
+- The reading order for a developer.
+- The rules a developer follows while building.
 - The workflow for one milestone.
 - The repository hygiene rules (decided by the PO, 2026-11-16).
 
@@ -44,7 +44,7 @@ The spec is **stack-neutral**. The first variant is a C# backend and a React fro
 
 1. **The spec is the only source of truth.** Build exactly what it says. When code, a library default, an example or your own judgement disagrees with the spec, the spec wins.
 2. **Never edit the spec from a variant repository.** If the spec is wrong, unclear or silent, stop that piece of work and raise an open question in the spec (CONV-026), with the IDs it touches and a proposed answer. Do not guess, and do not fill a gap with "what seems reasonable".
-3. **Do not use the earlier implementation.** `old-code/` and the old docs are not sources (CONV-006). Do not copy code, names, migrations or tests from them.
+3. **Do not use the earlier implementation.** The earlier implementation and the earlier docs are not sources (CONV-006). Do not copy code, names, migrations or tests from them.
 4. **The contract is fixed.** Serve `contract/openapi.yaml` exactly: paths, shapes, status codes, error codes from `contract/errors.yaml`. The frontend calls the API only through a client generated from that file (DOC-ARCH §13). Never hand-write an API call or a DTO that the generator can produce.
 5. **Machine-readable files are read, not copied.** States, transitions, roles, capabilities, provider rows and error codes come from `model/` and `contract/`. Generate code from them or load them at build time. Do not retype their values.
 6. **Parameters by ID.** Every limit, cap, timeout and retention is a `PRM-` parameter in DOC-REQ §1. Use its default and range from there. Admin-settable ones are stored and changed through the API.
@@ -59,7 +59,7 @@ The spec is **stack-neutral**. The first variant is a C# backend and a React fro
 ## 4. Workflow for one milestone
 
 1. **Start.** Check out the variant repositories with the spec submodule at the pinned tag. Re-check the versions in `variants/csharp-react.md` that this milestone first uses, and record any change in that doc's change log.
-2. **Read.** Read the milestone file and the owner doc of every ID in it. List the open questions the milestone file names, and do not build what they block.
+2. **Read.** Read the milestone file and the owner doc of every ID in it. List anything the owner docs name under *Open questions*, and do not build what it blocks.
 3. **Write the cases first.** Write or extend the conformance cases of the milestone in `spec/conformance/` (DR-014): the backend suite in Python with pytest, the frontend suite in TypeScript with Playwright. A case runs each acceptance criterion exactly as written (DOC-VERIFY §5).
 4. **Build** the backend, then the frontend, until the milestone's cases pass against the reference compose setup (`conformance/compose.yaml`).
 5. **Keep earlier milestones green.** Run the whole suite, not only the new cases.

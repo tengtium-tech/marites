@@ -62,7 +62,7 @@ These terms describe the spec, not the product. They are defined here and nowher
 | `contract/errors.yaml` | The error catalogue | DOC-API |
 | `variants/<name>.md` | One variant's stack, versions, layout, build/run/test | the variant |
 | `design/README.md`, `design/screens/` | The design baseline: tokens and reference screen images (DR-021) | DOC-DESIGN |
-| `CODER.md` | How a coder builds a variant from this spec (DR-019) | DOC-CONV |
+| `DEVELOPER.md` | How a developer builds a variant from this spec (DR-019) | DOC-CONV |
 | `delivery/milestones.yaml` | The milestones of the first variant (DR-019) | DOC-PRODUCT |
 | `generated/` | Index, traceability tables, ID registry, milestone files | generated |
 | `tools/specgen.py` | The generator and checker of §10 | DOC-CONV |
@@ -170,7 +170,7 @@ Every claim has exactly one of these statuses.
 
 ### 5.2 Status of an open question
 
-An OQ entry is `Open` or `Answered`. An answered entry names the item that now holds the answer.
+An open question is written in the *Open questions* section of the doc that owns the fact, with the IDs it touches. A decision record answers it and removes it from that section (CONV-026).
 
 ### 5.3 Lifecycle marker
 
@@ -212,7 +212,7 @@ One to three sentences.
 ## <Body sections>
 
 ## Open questions
-OQ IDs only. A doc MUST NOT answer or assume an open question.
+Unknowns about this doc's facts, or "None open." A doc MUST NOT answer or assume an open question.
 
 ## Change log
 | Version | Date | Change | Source (DR or approval) |
@@ -358,8 +358,9 @@ None open.
 | 0.1.0 | 2026-12-12 | Patch: example screen ID is SCR-QUEUE; two non-rule keywords made descriptive; an ID range written out (wording only, found by `tools/specgen.py`) | Patch, no DR needed |
 | 0.1.0 | 2026-12-12 | Patch: open-questions section brought up to date (wording only, Phase 5 review) | Patch, no DR needed |
 | 0.1.0 | 2026-12-12 | CONV-012 and §7.6 allow test cases as table rows (unreleased, no bump) | DR-018 |
-| 0.1.0 | 2026-12-12 | `CODER.md`, `delivery/milestones.yaml` and check 14 added (unreleased, no bump) | DR-019 |
+| 0.1.0 | 2026-12-12 | `DEVELOPER.md`, `delivery/milestones.yaml` and check 14 added (unreleased, no bump) | DR-019 |
 | 0.1.0 | 2026-12-13 | §10 contract check in the spec repository's CI (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | `design/` added to the layout (unreleased, no bump) | DR-021 |
 | 0.1.0 | 2026-12-13 | Open-questions register and `OQ-` IDs removed; CONV-026 reworded; §7.5 and check 9 removed (unreleased, no bump) | DR-022 |
 | 0.1.0 | 2026-12-13 | Patch: *spec* and CONV-006 no longer name local folders; the local-notes row removed from the layout (wording only) | Patch, no DR needed |
+| 0.1.0 | 2026-12-13 | Patch: `CODER.md` renamed `DEVELOPER.md`; §5.2 and the doc template describe open questions without the retired register (wording only) | Patch, no DR needed |

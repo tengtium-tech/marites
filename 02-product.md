@@ -97,7 +97,7 @@ Marites v1 does none of the following. A request to build any of them is a chang
 
 ## 5. Beyond v1
 
-Planned, and not built in v1. Listed so that v1 is designed not to block them, and so that a coder does not build them early.
+Planned, and not built in v1. Listed so that v1 is designed not to block them, and so that a developer does not build them early.
 
 | Item | Note |
 |---|---|

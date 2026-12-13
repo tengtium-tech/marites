@@ -27,18 +27,18 @@ The images were made before this spec. Some show behaviour this spec forbids, su
 ## Consequences
 
 - Every frontend starts from the same look, and every difference is written down with its reason.
-- A coder has a picture of each main screen, and a list of what in that picture to ignore.
+- A developer has a picture of each main screen, and a list of what in that picture to ignore.
 - The spec repository grows by about 13 MB of images.
 
 ## Alternatives rejected
 
 - **Keep NG-013 as it was.** Each variant would design from scratch and the variants would look different.
 - **A required look, checked by comparing screenshots.** Brittle and costly, and it stops a variant from using its framework's components.
-- **Adopt the images without notes.** A coder would copy behaviour the spec forbids.
+- **Adopt the images without notes.** A developer would copy behaviour the spec forbids.
 
 ## Affects
 
-DOC-CONV §2; DOC-PRODUCT §4 (NG-013); DOC-UX (*Depends on*); DOC-DESIGN (new); `variants/csharp-react.md`; `CODER.md` §2.
+DOC-CONV §2; DOC-PRODUCT §4 (NG-013); DOC-UX (*Depends on*); DOC-DESIGN (new); `variants/csharp-react.md`; `DEVELOPER.md` §2.
 
 ## Supersedes (old set)
 

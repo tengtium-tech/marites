@@ -47,7 +47,7 @@ Two implementations, paired by this doc (DOC-CONV §1: a variant may be one back
 
 ## 3. Versions
 
-Every version below is the one to start from. Each is re-checked at the start of the milestone that first builds it, and a change is recorded in this doc's change log. *Evidence* names where the starting value came from; the earlier implementation (`old-code/`) is evidence of what built, not of what is right.
+Every version below is the one to start from. Each is re-checked at the start of the milestone that first builds it, and a change is recorded in this doc's change log. *Evidence* names where the starting value came from; the earlier implementation is evidence of what built, not of what is right.
 
 ### 3.1 Backend
 

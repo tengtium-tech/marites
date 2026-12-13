@@ -1,13 +1,13 @@
 ---
 id: DR-019
-title: Coder instructions and generated milestones
+title: Developer guide and generated milestones
 status: Decided
 date: 2026-12-12
 ---
 
 ## Context
 
-Phase 6 hands the spec to coders. The Phase 3 plan puts the coder instructions at the spec root and the milestones in the handoff. CONV-001 needs a DR to add files to the layout. CONV-005 keeps lists of IDs out of prose, so the per-milestone lists of requirements, controls, UX tasks and cases are generated, not hand-written.
+Phase 6 hands the spec to developers. The Phase 3 plan puts the developer guide at the spec root and the milestones in the handoff. CONV-001 needs a DR to add files to the layout. CONV-005 keeps lists of IDs out of prose, so the per-milestone lists of requirements, controls, UX tasks and cases are generated, not hand-written.
 
 ## Decision
 
@@ -15,7 +15,7 @@ Phase 6 hands the spec to coders. The Phase 3 plan puts the coder instructions a
 
 | Path | Contents | Owner doc |
 |---|---|---|
-| `CODER.md` | How a coder builds a variant from this spec: reading order, rules, workflow, repository hygiene | DOC-CONV |
+| `DEVELOPER.md` | How a developer builds a variant from this spec: reading order, rules, workflow, repository hygiene | DOC-CONV |
 | `delivery/milestones.yaml` | The milestones of the first variant: each one's stage, goal, areas and explicitly placed items | DOC-PRODUCT |
 | `generated/milestones/` | One issue-ready file per milestone, listing its requirements, controls, UX tasks, screens and cases | generated |
 
