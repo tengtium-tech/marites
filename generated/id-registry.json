@@ -1,0 +1,3334 @@
+{
+ "CONV-001": {
+  "file": "00-conventions.md",
+  "line": 73
+ },
+ "CONV-002": {
+  "file": "00-conventions.md",
+  "line": 77
+ },
+ "CONV-003": {
+  "file": "00-conventions.md",
+  "line": 79
+ },
+ "CONV-004": {
+  "file": "00-conventions.md",
+  "line": 81
+ },
+ "CONV-005": {
+  "file": "00-conventions.md",
+  "line": 83
+ },
+ "CONV-006": {
+  "file": "00-conventions.md",
+  "line": 85
+ },
+ "CONV-007": {
+  "file": "00-conventions.md",
+  "line": 89
+ },
+ "CONV-008": {
+  "file": "00-conventions.md",
+  "line": 91
+ },
+ "CONV-009": {
+  "file": "00-conventions.md",
+  "line": 93
+ },
+ "CONV-010": {
+  "file": "00-conventions.md",
+  "line": 147
+ },
+ "CONV-011": {
+  "file": "00-conventions.md",
+  "line": 149
+ },
+ "CONV-012": {
+  "file": "00-conventions.md",
+  "line": 165
+ },
+ "CONV-013": {
+  "file": "00-conventions.md",
+  "line": 167
+ },
+ "CONV-014": {
+  "file": "00-conventions.md",
+  "line": 169
+ },
+ "CONV-015": {
+  "file": "00-conventions.md",
+  "line": 181
+ },
+ "CONV-016": {
+  "file": "00-conventions.md",
+  "line": 183
+ },
+ "CONV-017": {
+  "file": "00-conventions.md",
+  "line": 185
+ },
+ "CONV-018": {
+  "file": "00-conventions.md",
+  "line": 187
+ },
+ "CONV-019": {
+  "file": "00-conventions.md",
+  "line": 222
+ },
+ "CONV-020": {
+  "file": "00-conventions.md",
+  "line": 224
+ },
+ "CONV-021": {
+  "file": "00-conventions.md",
+  "line": 290
+ },
+ "CONV-022": {
+  "file": "00-conventions.md",
+  "line": 292
+ },
+ "CONV-023": {
+  "file": "00-conventions.md",
+  "line": 294
+ },
+ "CONV-024": {
+  "file": "00-conventions.md",
+  "line": 296
+ },
+ "CONV-025": {
+  "file": "00-conventions.md",
+  "line": 298
+ },
+ "CONV-026": {
+  "file": "00-conventions.md",
+  "line": 300
+ },
+ "CONV-027": {
+  "file": "00-conventions.md",
+  "line": 302
+ },
+ "CONV-028": {
+  "file": "00-conventions.md",
+  "line": 309
+ },
+ "CONV-029": {
+  "file": "00-conventions.md",
+  "line": 317
+ },
+ "CONV-030": {
+  "file": "00-conventions.md",
+  "line": 319
+ },
+ "CONV-031": {
+  "file": "00-conventions.md",
+  "line": 241
+ },
+ "DOC-API": {
+  "file": "07-api.md",
+  "line": 2
+ },
+ "DOC-ARCH": {
+  "file": "09-architecture.md",
+  "line": 2
+ },
+ "DOC-CONV": {
+  "file": "00-conventions.md",
+  "line": 2
+ },
+ "DOC-DESIGN": {
+  "file": "design/README.md",
+  "line": 2
+ },
+ "DOC-DOMAIN": {
+  "file": "04-domain-and-data.md",
+  "line": 2
+ },
+ "DOC-GLOSSARY": {
+  "file": "01-glossary.md",
+  "line": 2
+ },
+ "DOC-PRODUCT": {
+  "file": "02-product.md",
+  "line": 2
+ },
+ "DOC-PROVIDERS": {
+  "file": "05-providers.md",
+  "line": 2
+ },
+ "DOC-REQ": {
+  "file": "03-requirements.md",
+  "line": 2
+ },
+ "DOC-SECURITY": {
+  "file": "06-security.md",
+  "line": 2
+ },
+ "DOC-UX": {
+  "file": "08-experience.md",
+  "line": 2
+ },
+ "DOC-VARIANT-CSHARP-REACT": {
+  "file": "variants/csharp-react.md",
+  "line": 2
+ },
+ "DOC-VERIFY": {
+  "file": "10-verification.md",
+  "line": 2
+ },
+ "DR-001": {
+  "file": "decisions/DR-001-goal-ids.md",
+  "line": 1
+ },
+ "DR-002": {
+  "file": "decisions/DR-002-replay-removal-is-operator-removed.md",
+  "line": 1
+ },
+ "DR-003": {
+  "file": "decisions/DR-003-unaccounted-with-unavailable-terms.md",
+  "line": 1
+ },
+ "DR-004": {
+  "file": "decisions/DR-004-no-replay-on-return-unsafe-queues.md",
+  "line": 1
+ },
+ "DR-005": {
+  "file": "decisions/DR-005-pubsub-replay-names-other-subscriptions.md",
+  "line": 1
+ },
+ "DR-006": {
+  "file": "decisions/DR-006-marker-property-on-sent-messages.md",
+  "line": 1
+ },
+ "DR-007": {
+  "file": "decisions/DR-007-no-discard-or-purge-on-return-unsafe-queues.md",
+  "line": 1
+ },
+ "DR-008": {
+  "file": "decisions/DR-008-no-access-scoping-in-v1.md",
+  "line": 1
+ },
+ "DR-009": {
+  "file": "decisions/DR-009-ai-provider-body-sharing.md",
+  "line": 1
+ },
+ "DR-010": {
+  "file": "decisions/DR-010-break-glass-limits-and-secret-files.md",
+  "line": 1
+ },
+ "DR-011": {
+  "file": "decisions/DR-011-ux-task-ids.md",
+  "line": 1
+ },
+ "DR-012": {
+  "file": "decisions/DR-012-capture-records-and-base-rollups.md",
+  "line": 1
+ },
+ "DR-013": {
+  "file": "decisions/DR-013-report-granularities.md",
+  "line": 1
+ },
+ "DR-014": {
+  "file": "decisions/DR-014-conformance-folder.md",
+  "line": 1
+ },
+ "DR-015": {
+  "file": "decisions/DR-015-identity-provider-endpoints.md",
+  "line": 1
+ },
+ "DR-016": {
+  "file": "decisions/DR-016-first-variant-stack.md",
+  "line": 1
+ },
+ "DR-017": {
+  "file": "decisions/DR-017-clock-offset-setting.md",
+  "line": 1
+ },
+ "DR-018": {
+  "file": "decisions/DR-018-phase5-corrections.md",
+  "line": 1
+ },
+ "DR-019": {
+  "file": "decisions/DR-019-coder-handoff-and-milestones.md",
+  "line": 1
+ },
+ "DR-020": {
+  "file": "decisions/DR-020-production-api-practices.md",
+  "line": 1
+ },
+ "DR-021": {
+  "file": "decisions/DR-021-design-baseline.md",
+  "line": 1
+ },
+ "DR-022": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "ENT-AiSettings": {
+  "file": "04-domain-and-data.md",
+  "line": 63
+ },
+ "ENT-ArchiveSettings": {
+  "file": "04-domain-and-data.md",
+  "line": 62
+ },
+ "ENT-ArchivedMessage": {
+  "file": "04-domain-and-data.md",
+  "line": 64
+ },
+ "ENT-AuditRecord": {
+  "file": "04-domain-and-data.md",
+  "line": 56
+ },
+ "ENT-BrokerProfile": {
+  "file": "04-domain-and-data.md",
+  "line": 47
+ },
+ "ENT-CaptureLedgerEntry": {
+  "file": "04-domain-and-data.md",
+  "line": 59
+ },
+ "ENT-ConfirmationToken": {
+  "file": "04-domain-and-data.md",
+  "line": 51
+ },
+ "ENT-CounterSample": {
+  "file": "04-domain-and-data.md",
+  "line": 60
+ },
+ "ENT-DelegatedCredential": {
+  "file": "04-domain-and-data.md",
+  "line": 46
+ },
+ "ENT-HeldMessage": {
+  "file": "04-domain-and-data.md",
+  "line": 55
+ },
+ "ENT-IdempotencyEntry": {
+  "file": "04-domain-and-data.md",
+  "line": 57
+ },
+ "ENT-IdentityMapping": {
+  "file": "04-domain-and-data.md",
+  "line": 44
+ },
+ "ENT-MessageOutcomeEntry": {
+  "file": "04-domain-and-data.md",
+  "line": 54
+ },
+ "ENT-OperationRecord": {
+  "file": "04-domain-and-data.md",
+  "line": 52
+ },
+ "ENT-OperationTransition": {
+  "file": "04-domain-and-data.md",
+  "line": 53
+ },
+ "ENT-PeekSelection": {
+  "file": "04-domain-and-data.md",
+  "line": 50
+ },
+ "ENT-PreflightResult": {
+  "file": "04-domain-and-data.md",
+  "line": 48
+ },
+ "ENT-QueueSetting": {
+  "file": "04-domain-and-data.md",
+  "line": 49
+ },
+ "ENT-Rollup": {
+  "file": "04-domain-and-data.md",
+  "line": 58
+ },
+ "ENT-Session": {
+  "file": "04-domain-and-data.md",
+  "line": 45
+ },
+ "ENT-Setting": {
+  "file": "04-domain-and-data.md",
+  "line": 61
+ },
+ "ERR-AI-001": {
+  "file": "contract/errors.yaml",
+  "line": 72
+ },
+ "ERR-AI-002": {
+  "file": "contract/errors.yaml",
+  "line": 73
+ },
+ "ERR-BRK-001": {
+  "file": "contract/errors.yaml",
+  "line": 44
+ },
+ "ERR-BRK-002": {
+  "file": "contract/errors.yaml",
+  "line": 45
+ },
+ "ERR-BRK-003": {
+  "file": "contract/errors.yaml",
+  "line": 46
+ },
+ "ERR-BRK-004": {
+  "file": "contract/errors.yaml",
+  "line": 47
+ },
+ "ERR-BRK-005": {
+  "file": "contract/errors.yaml",
+  "line": 48
+ },
+ "ERR-CAP-001": {
+  "file": "contract/errors.yaml",
+  "line": 51
+ },
+ "ERR-CMN-001": {
+  "file": "contract/errors.yaml",
+  "line": 25
+ },
+ "ERR-CMN-002": {
+  "file": "contract/errors.yaml",
+  "line": 26
+ },
+ "ERR-CMN-003": {
+  "file": "contract/errors.yaml",
+  "line": 27
+ },
+ "ERR-CMN-004": {
+  "file": "contract/errors.yaml",
+  "line": 28
+ },
+ "ERR-CMN-005": {
+  "file": "contract/errors.yaml",
+  "line": 29
+ },
+ "ERR-CMN-006": {
+  "file": "contract/errors.yaml",
+  "line": 30
+ },
+ "ERR-CMN-007": {
+  "file": "contract/errors.yaml",
+  "line": 31
+ },
+ "ERR-CMN-008": {
+  "file": "contract/errors.yaml",
+  "line": 32
+ },
+ "ERR-CMN-009": {
+  "file": "contract/errors.yaml",
+  "line": 33
+ },
+ "ERR-IAM-001": {
+  "file": "contract/errors.yaml",
+  "line": 36
+ },
+ "ERR-IAM-002": {
+  "file": "contract/errors.yaml",
+  "line": 37
+ },
+ "ERR-IAM-003": {
+  "file": "contract/errors.yaml",
+  "line": 38
+ },
+ "ERR-IAM-004": {
+  "file": "contract/errors.yaml",
+  "line": 39
+ },
+ "ERR-IAM-005": {
+  "file": "contract/errors.yaml",
+  "line": 40
+ },
+ "ERR-IAM-006": {
+  "file": "contract/errors.yaml",
+  "line": 41
+ },
+ "ERR-OPR-001": {
+  "file": "contract/errors.yaml",
+  "line": 54
+ },
+ "ERR-OPR-002": {
+  "file": "contract/errors.yaml",
+  "line": 55
+ },
+ "ERR-OPR-003": {
+  "file": "contract/errors.yaml",
+  "line": 56
+ },
+ "ERR-OPR-005": {
+  "file": "contract/errors.yaml",
+  "line": 57
+ },
+ "ERR-OPR-006": {
+  "file": "contract/errors.yaml",
+  "line": 58
+ },
+ "ERR-OPR-007": {
+  "file": "contract/errors.yaml",
+  "line": 59
+ },
+ "ERR-OPR-008": {
+  "file": "contract/errors.yaml",
+  "line": 60
+ },
+ "ERR-OPR-009": {
+  "file": "contract/errors.yaml",
+  "line": 61
+ },
+ "ERR-OPR-010": {
+  "file": "contract/errors.yaml",
+  "line": 62
+ },
+ "ERR-RPT-001": {
+  "file": "contract/errors.yaml",
+  "line": 69
+ },
+ "ERR-STO-001": {
+  "file": "contract/errors.yaml",
+  "line": 65
+ },
+ "ERR-STO-002": {
+  "file": "contract/errors.yaml",
+  "line": 66
+ },
+ "FR-AI-001": {
+  "file": "03-requirements.md",
+  "line": 700
+ },
+ "FR-AI-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 706
+ },
+ "FR-AI-002": {
+  "file": "03-requirements.md",
+  "line": 708
+ },
+ "FR-AI-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 714
+ },
+ "FR-AI-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 715
+ },
+ "FR-AI-002.AC3": {
+  "file": "03-requirements.md",
+  "line": 716
+ },
+ "FR-AI-003": {
+  "file": "03-requirements.md",
+  "line": 718
+ },
+ "FR-AI-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 724
+ },
+ "FR-AI-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 725
+ },
+ "FR-AI-004": {
+  "file": "03-requirements.md",
+  "line": 727
+ },
+ "FR-AI-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 733
+ },
+ "FR-AI-005": {
+  "file": "03-requirements.md",
+  "line": 735
+ },
+ "FR-AI-005.AC1": {
+  "file": "03-requirements.md",
+  "line": 741
+ },
+ "FR-AI-006": {
+  "file": "03-requirements.md",
+  "line": 743
+ },
+ "FR-AI-006.AC1": {
+  "file": "03-requirements.md",
+  "line": 749
+ },
+ "FR-AI-006.AC2": {
+  "file": "03-requirements.md",
+  "line": 750
+ },
+ "FR-AI-007": {
+  "file": "03-requirements.md",
+  "line": 752
+ },
+ "FR-AI-007.AC1": {
+  "file": "03-requirements.md",
+  "line": 758
+ },
+ "FR-AI-007.AC2": {
+  "file": "03-requirements.md",
+  "line": 759
+ },
+ "FR-AUD-001": {
+  "file": "03-requirements.md",
+  "line": 487
+ },
+ "FR-AUD-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 493
+ },
+ "FR-AUD-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 494
+ },
+ "FR-AUD-002": {
+  "file": "03-requirements.md",
+  "line": 496
+ },
+ "FR-AUD-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 502
+ },
+ "FR-AUD-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 503
+ },
+ "FR-AUD-003": {
+  "file": "03-requirements.md",
+  "line": 505
+ },
+ "FR-AUD-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 511
+ },
+ "FR-AUD-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 512
+ },
+ "FR-AUD-003.AC3": {
+  "file": "03-requirements.md",
+  "line": 513
+ },
+ "FR-AUD-004": {
+  "file": "03-requirements.md",
+  "line": 515
+ },
+ "FR-AUD-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 521
+ },
+ "FR-AUD-005": {
+  "file": "03-requirements.md",
+  "line": 523
+ },
+ "FR-AUD-005.AC1": {
+  "file": "03-requirements.md",
+  "line": 529
+ },
+ "FR-AUD-005.AC2": {
+  "file": "03-requirements.md",
+  "line": 530
+ },
+ "FR-BRK-001": {
+  "file": "03-requirements.md",
+  "line": 155
+ },
+ "FR-BRK-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 161
+ },
+ "FR-BRK-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 162
+ },
+ "FR-BRK-001.AC3": {
+  "file": "03-requirements.md",
+  "line": 163
+ },
+ "FR-BRK-002": {
+  "file": "03-requirements.md",
+  "line": 165
+ },
+ "FR-BRK-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 171
+ },
+ "FR-BRK-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 172
+ },
+ "FR-BRK-002.AC3": {
+  "file": "03-requirements.md",
+  "line": 173
+ },
+ "FR-BRK-003": {
+  "file": "03-requirements.md",
+  "line": 175
+ },
+ "FR-BRK-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 181
+ },
+ "FR-BRK-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 182
+ },
+ "FR-BRK-003.AC3": {
+  "file": "03-requirements.md",
+  "line": 183
+ },
+ "FR-BRK-004": {
+  "file": "03-requirements.md",
+  "line": 185
+ },
+ "FR-BRK-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 191
+ },
+ "FR-BRK-004.AC2": {
+  "file": "03-requirements.md",
+  "line": 192
+ },
+ "FR-BRK-005": {
+  "file": "03-requirements.md",
+  "line": 194
+ },
+ "FR-BRK-005.AC1": {
+  "file": "03-requirements.md",
+  "line": 200
+ },
+ "FR-CAP-001": {
+  "file": "03-requirements.md",
+  "line": 538
+ },
+ "FR-CAP-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 544
+ },
+ "FR-CAP-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 545
+ },
+ "FR-CAP-002": {
+  "file": "03-requirements.md",
+  "line": 547
+ },
+ "FR-CAP-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 553
+ },
+ "FR-CAP-003": {
+  "file": "03-requirements.md",
+  "line": 555
+ },
+ "FR-CAP-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 561
+ },
+ "FR-CAP-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 562
+ },
+ "FR-CAP-004": {
+  "file": "03-requirements.md",
+  "line": 566
+ },
+ "FR-CAP-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 572
+ },
+ "FR-CAP-005": {
+  "file": "03-requirements.md",
+  "line": 574
+ },
+ "FR-CAP-005.AC1": {
+  "file": "03-requirements.md",
+  "line": 580
+ },
+ "FR-CAP-005.AC2": {
+  "file": "03-requirements.md",
+  "line": 581
+ },
+ "FR-CAP-006": {
+  "file": "03-requirements.md",
+  "line": 583
+ },
+ "FR-CAP-006.AC1": {
+  "file": "03-requirements.md",
+  "line": 589
+ },
+ "FR-CAP-006.AC2": {
+  "file": "03-requirements.md",
+  "line": 590
+ },
+ "FR-CAP-007": {
+  "file": "03-requirements.md",
+  "line": 592
+ },
+ "FR-CAP-007.AC1": {
+  "file": "03-requirements.md",
+  "line": 598
+ },
+ "FR-CAP-008": {
+  "file": "03-requirements.md",
+  "line": 600
+ },
+ "FR-CAP-008.AC1": {
+  "file": "03-requirements.md",
+  "line": 606
+ },
+ "FR-CAP-009": {
+  "file": "03-requirements.md",
+  "line": 608
+ },
+ "FR-CAP-009.AC1": {
+  "file": "03-requirements.md",
+  "line": 614
+ },
+ "FR-CAP-010": {
+  "file": "03-requirements.md",
+  "line": 616
+ },
+ "FR-CAP-010.AC1": {
+  "file": "03-requirements.md",
+  "line": 622
+ },
+ "FR-CMN-001": {
+  "file": "03-requirements.md",
+  "line": 765
+ },
+ "FR-CMN-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 771
+ },
+ "FR-CMN-002": {
+  "file": "03-requirements.md",
+  "line": 773
+ },
+ "FR-CMN-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 779
+ },
+ "FR-CMN-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 780
+ },
+ "FR-CMN-003": {
+  "file": "03-requirements.md",
+  "line": 782
+ },
+ "FR-CMN-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 788
+ },
+ "FR-IAM-001": {
+  "file": "03-requirements.md",
+  "line": 79
+ },
+ "FR-IAM-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 85
+ },
+ "FR-IAM-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 86
+ },
+ "FR-IAM-001.AC3": {
+  "file": "03-requirements.md",
+  "line": 87
+ },
+ "FR-IAM-002": {
+  "file": "03-requirements.md",
+  "line": 89
+ },
+ "FR-IAM-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 95
+ },
+ "FR-IAM-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 96
+ },
+ "FR-IAM-002.AC3": {
+  "file": "03-requirements.md",
+  "line": 97
+ },
+ "FR-IAM-003": {
+  "file": "03-requirements.md",
+  "line": 99
+ },
+ "FR-IAM-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 105
+ },
+ "FR-IAM-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 106
+ },
+ "FR-IAM-003.AC3": {
+  "file": "03-requirements.md",
+  "line": 107
+ },
+ "FR-IAM-004": {
+  "file": "03-requirements.md",
+  "line": 111
+ },
+ "FR-IAM-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 117
+ },
+ "FR-IAM-004.AC2": {
+  "file": "03-requirements.md",
+  "line": 118
+ },
+ "FR-IAM-005": {
+  "file": "03-requirements.md",
+  "line": 120
+ },
+ "FR-IAM-005.AC1": {
+  "file": "03-requirements.md",
+  "line": 126
+ },
+ "FR-IAM-005.AC2": {
+  "file": "03-requirements.md",
+  "line": 127
+ },
+ "FR-IAM-005.AC3": {
+  "file": "03-requirements.md",
+  "line": 128
+ },
+ "FR-IAM-005.AC4": {
+  "file": "03-requirements.md",
+  "line": 129
+ },
+ "FR-IAM-006": {
+  "file": "03-requirements.md",
+  "line": 131
+ },
+ "FR-IAM-006.AC1": {
+  "file": "03-requirements.md",
+  "line": 137
+ },
+ "FR-IAM-006.AC2": {
+  "file": "03-requirements.md",
+  "line": 138
+ },
+ "FR-IAM-006.AC3": {
+  "file": "03-requirements.md",
+  "line": 139
+ },
+ "FR-IAM-006.AC4": {
+  "file": "03-requirements.md",
+  "line": 140
+ },
+ "FR-IAM-007": {
+  "file": "03-requirements.md",
+  "line": 142
+ },
+ "FR-IAM-007.AC1": {
+  "file": "03-requirements.md",
+  "line": 148
+ },
+ "FR-IAM-007.AC2": {
+  "file": "03-requirements.md",
+  "line": 149
+ },
+ "FR-MSG-001": {
+  "file": "03-requirements.md",
+  "line": 254
+ },
+ "FR-MSG-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 260
+ },
+ "FR-MSG-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 261
+ },
+ "FR-MSG-001.AC3": {
+  "file": "03-requirements.md",
+  "line": 262
+ },
+ "FR-MSG-001.AC4": {
+  "file": "03-requirements.md",
+  "line": 263
+ },
+ "FR-MSG-002": {
+  "file": "03-requirements.md",
+  "line": 267
+ },
+ "FR-MSG-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 273
+ },
+ "FR-MSG-003": {
+  "file": "03-requirements.md",
+  "line": 275
+ },
+ "FR-MSG-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 281
+ },
+ "FR-MSG-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 282
+ },
+ "FR-MSG-004": {
+  "file": "03-requirements.md",
+  "line": 284
+ },
+ "FR-MSG-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 290
+ },
+ "FR-MSG-004.AC2": {
+  "file": "03-requirements.md",
+  "line": 291
+ },
+ "FR-MSG-005": {
+  "file": "03-requirements.md",
+  "line": 293
+ },
+ "FR-MSG-005.AC1": {
+  "file": "03-requirements.md",
+  "line": 299
+ },
+ "FR-OPR-001": {
+  "file": "03-requirements.md",
+  "line": 305
+ },
+ "FR-OPR-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 311
+ },
+ "FR-OPR-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 312
+ },
+ "FR-OPR-001.AC3": {
+  "file": "03-requirements.md",
+  "line": 313
+ },
+ "FR-OPR-002": {
+  "file": "03-requirements.md",
+  "line": 315
+ },
+ "FR-OPR-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 321
+ },
+ "FR-OPR-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 322
+ },
+ "FR-OPR-003": {
+  "file": "03-requirements.md",
+  "line": 324
+ },
+ "FR-OPR-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 330
+ },
+ "FR-OPR-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 331
+ },
+ "FR-OPR-003.AC3": {
+  "file": "03-requirements.md",
+  "line": 332
+ },
+ "FR-OPR-003.AC4": {
+  "file": "03-requirements.md",
+  "line": 333
+ },
+ "FR-OPR-003.AC5": {
+  "file": "03-requirements.md",
+  "line": 334
+ },
+ "FR-OPR-004": {
+  "file": "03-requirements.md",
+  "line": 338
+ },
+ "FR-OPR-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 344
+ },
+ "FR-OPR-004.AC2": {
+  "file": "03-requirements.md",
+  "line": 345
+ },
+ "FR-OPR-005": {
+  "file": "03-requirements.md",
+  "line": 347
+ },
+ "FR-OPR-005.AC1": {
+  "file": "03-requirements.md",
+  "line": 353
+ },
+ "FR-OPR-005.AC2": {
+  "file": "03-requirements.md",
+  "line": 354
+ },
+ "FR-OPR-006": {
+  "file": "03-requirements.md",
+  "line": 356
+ },
+ "FR-OPR-006.AC1": {
+  "file": "03-requirements.md",
+  "line": 362
+ },
+ "FR-OPR-006.AC2": {
+  "file": "03-requirements.md",
+  "line": 363
+ },
+ "FR-OPR-006.AC3": {
+  "file": "03-requirements.md",
+  "line": 364
+ },
+ "FR-OPR-007": {
+  "file": "03-requirements.md",
+  "line": 366
+ },
+ "FR-OPR-007.AC1": {
+  "file": "03-requirements.md",
+  "line": 372
+ },
+ "FR-OPR-007.AC2": {
+  "file": "03-requirements.md",
+  "line": 373
+ },
+ "FR-OPR-007.AC3": {
+  "file": "03-requirements.md",
+  "line": 374
+ },
+ "FR-OPR-007.AC4": {
+  "file": "03-requirements.md",
+  "line": 375
+ },
+ "FR-OPR-008": {
+  "file": "03-requirements.md",
+  "line": 377
+ },
+ "FR-OPR-008.AC1": {
+  "file": "03-requirements.md",
+  "line": 383
+ },
+ "FR-OPR-008.AC2": {
+  "file": "03-requirements.md",
+  "line": 384
+ },
+ "FR-OPR-009": {
+  "file": "03-requirements.md",
+  "line": 386
+ },
+ "FR-OPR-009.AC1": {
+  "file": "03-requirements.md",
+  "line": 392
+ },
+ "FR-OPR-009.AC2": {
+  "file": "03-requirements.md",
+  "line": 393
+ },
+ "FR-OPR-009.AC3": {
+  "file": "03-requirements.md",
+  "line": 394
+ },
+ "FR-OPR-010": {
+  "file": "03-requirements.md",
+  "line": 396
+ },
+ "FR-OPR-010.AC1": {
+  "file": "03-requirements.md",
+  "line": 402
+ },
+ "FR-OPR-010.AC2": {
+  "file": "03-requirements.md",
+  "line": 403
+ },
+ "FR-OPR-011": {
+  "file": "03-requirements.md",
+  "line": 405
+ },
+ "FR-OPR-011.AC1": {
+  "file": "03-requirements.md",
+  "line": 411
+ },
+ "FR-OPR-011.AC2": {
+  "file": "03-requirements.md",
+  "line": 412
+ },
+ "FR-OPR-011.AC3": {
+  "file": "03-requirements.md",
+  "line": 413
+ },
+ "FR-OPR-012": {
+  "file": "03-requirements.md",
+  "line": 415
+ },
+ "FR-OPR-012.AC1": {
+  "file": "03-requirements.md",
+  "line": 421
+ },
+ "FR-OPR-012.AC2": {
+  "file": "03-requirements.md",
+  "line": 422
+ },
+ "FR-OPR-012.AC3": {
+  "file": "03-requirements.md",
+  "line": 423
+ },
+ "FR-OPR-013": {
+  "file": "03-requirements.md",
+  "line": 425
+ },
+ "FR-OPR-013.AC1": {
+  "file": "03-requirements.md",
+  "line": 431
+ },
+ "FR-OPR-013.AC2": {
+  "file": "03-requirements.md",
+  "line": 432
+ },
+ "FR-OPR-014": {
+  "file": "03-requirements.md",
+  "line": 434
+ },
+ "FR-OPR-014.AC1": {
+  "file": "03-requirements.md",
+  "line": 440
+ },
+ "FR-OPR-014.AC2": {
+  "file": "03-requirements.md",
+  "line": 441
+ },
+ "FR-OPR-015": {
+  "file": "03-requirements.md",
+  "line": 443
+ },
+ "FR-OPR-015.AC1": {
+  "file": "03-requirements.md",
+  "line": 449
+ },
+ "FR-OPR-016": {
+  "file": "03-requirements.md",
+  "line": 451
+ },
+ "FR-OPR-016.AC1": {
+  "file": "03-requirements.md",
+  "line": 457
+ },
+ "FR-OPR-016.AC2": {
+  "file": "03-requirements.md",
+  "line": 458
+ },
+ "FR-OPR-017": {
+  "file": "03-requirements.md",
+  "line": 473
+ },
+ "FR-OPR-017.AC1": {
+  "file": "03-requirements.md",
+  "line": 479
+ },
+ "FR-OPR-017.AC2": {
+  "file": "03-requirements.md",
+  "line": 480
+ },
+ "FR-OPR-017.AC3": {
+  "file": "03-requirements.md",
+  "line": 481
+ },
+ "FR-OPR-018": {
+  "file": "03-requirements.md",
+  "line": 462
+ },
+ "FR-OPR-018.AC1": {
+  "file": "03-requirements.md",
+  "line": 468
+ },
+ "FR-OPR-018.AC2": {
+  "file": "03-requirements.md",
+  "line": 469
+ },
+ "FR-QUE-001": {
+  "file": "03-requirements.md",
+  "line": 206
+ },
+ "FR-QUE-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 212
+ },
+ "FR-QUE-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 213
+ },
+ "FR-QUE-002": {
+  "file": "03-requirements.md",
+  "line": 215
+ },
+ "FR-QUE-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 221
+ },
+ "FR-QUE-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 222
+ },
+ "FR-QUE-003": {
+  "file": "03-requirements.md",
+  "line": 224
+ },
+ "FR-QUE-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 230
+ },
+ "FR-QUE-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 231
+ },
+ "FR-QUE-004": {
+  "file": "03-requirements.md",
+  "line": 233
+ },
+ "FR-QUE-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 239
+ },
+ "FR-QUE-004.AC2": {
+  "file": "03-requirements.md",
+  "line": 240
+ },
+ "FR-QUE-005": {
+  "file": "03-requirements.md",
+  "line": 242
+ },
+ "FR-QUE-005.AC1": {
+  "file": "03-requirements.md",
+  "line": 248
+ },
+ "FR-RPT-001": {
+  "file": "03-requirements.md",
+  "line": 669
+ },
+ "FR-RPT-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 675
+ },
+ "FR-RPT-002": {
+  "file": "03-requirements.md",
+  "line": 677
+ },
+ "FR-RPT-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 683
+ },
+ "FR-RPT-003": {
+  "file": "03-requirements.md",
+  "line": 685
+ },
+ "FR-RPT-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 691
+ },
+ "FR-RPT-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 692
+ },
+ "FR-STO-001": {
+  "file": "03-requirements.md",
+  "line": 628
+ },
+ "FR-STO-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 634
+ },
+ "FR-STO-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 635
+ },
+ "FR-STO-002": {
+  "file": "03-requirements.md",
+  "line": 637
+ },
+ "FR-STO-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 643
+ },
+ "FR-STO-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 644
+ },
+ "FR-STO-003": {
+  "file": "03-requirements.md",
+  "line": 646
+ },
+ "FR-STO-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 652
+ },
+ "FR-STO-004": {
+  "file": "03-requirements.md",
+  "line": 654
+ },
+ "FR-STO-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 660
+ },
+ "FR-STO-004.AC2": {
+  "file": "03-requirements.md",
+  "line": 661
+ },
+ "G-1": {
+  "file": "02-product.md",
+  "line": 44
+ },
+ "G-2": {
+  "file": "02-product.md",
+  "line": 45
+ },
+ "G-3": {
+  "file": "02-product.md",
+  "line": 46
+ },
+ "G-4": {
+  "file": "02-product.md",
+  "line": 47
+ },
+ "G-5": {
+  "file": "02-product.md",
+  "line": 48
+ },
+ "G-6": {
+  "file": "02-product.md",
+  "line": 49
+ },
+ "INV-001": {
+  "file": "04-domain-and-data.md",
+  "line": 211
+ },
+ "INV-002": {
+  "file": "04-domain-and-data.md",
+  "line": 213
+ },
+ "INV-003": {
+  "file": "04-domain-and-data.md",
+  "line": 215
+ },
+ "INV-004": {
+  "file": "04-domain-and-data.md",
+  "line": 217
+ },
+ "INV-005": {
+  "file": "04-domain-and-data.md",
+  "line": 219
+ },
+ "INV-006": {
+  "file": "04-domain-and-data.md",
+  "line": 221
+ },
+ "INV-007": {
+  "file": "04-domain-and-data.md",
+  "line": 223
+ },
+ "INV-008": {
+  "file": "04-domain-and-data.md",
+  "line": 225
+ },
+ "INV-009": {
+  "file": "04-domain-and-data.md",
+  "line": 227
+ },
+ "INV-010": {
+  "file": "04-domain-and-data.md",
+  "line": 229
+ },
+ "INV-011": {
+  "file": "04-domain-and-data.md",
+  "line": 231
+ },
+ "INV-012": {
+  "file": "04-domain-and-data.md",
+  "line": 233
+ },
+ "INV-013": {
+  "file": "04-domain-and-data.md",
+  "line": 235
+ },
+ "INV-014": {
+  "file": "04-domain-and-data.md",
+  "line": 237
+ },
+ "NFR-A11Y-001": {
+  "file": "03-requirements.md",
+  "line": 852
+ },
+ "NFR-A11Y-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 858
+ },
+ "NFR-A11Y-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 859
+ },
+ "NFR-A11Y-002": {
+  "file": "03-requirements.md",
+  "line": 861
+ },
+ "NFR-A11Y-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 867
+ },
+ "NFR-A11Y-003": {
+  "file": "03-requirements.md",
+  "line": 869
+ },
+ "NFR-A11Y-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 875
+ },
+ "NFR-A11Y-003.AC2": {
+  "file": "03-requirements.md",
+  "line": 876
+ },
+ "NFR-OPS-001": {
+  "file": "03-requirements.md",
+  "line": 878
+ },
+ "NFR-OPS-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 884
+ },
+ "NFR-OPS-002": {
+  "file": "03-requirements.md",
+  "line": 886
+ },
+ "NFR-OPS-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 892
+ },
+ "NFR-OPS-003": {
+  "file": "03-requirements.md",
+  "line": 894
+ },
+ "NFR-OPS-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 900
+ },
+ "NFR-PERF-001": {
+  "file": "03-requirements.md",
+  "line": 836
+ },
+ "NFR-PERF-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 842
+ },
+ "NFR-PERF-002": {
+  "file": "03-requirements.md",
+  "line": 844
+ },
+ "NFR-PERF-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 850
+ },
+ "NFR-REL-001": {
+  "file": "03-requirements.md",
+  "line": 828
+ },
+ "NFR-REL-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 834
+ },
+ "NFR-SEC-001": {
+  "file": "03-requirements.md",
+  "line": 794
+ },
+ "NFR-SEC-001.AC1": {
+  "file": "03-requirements.md",
+  "line": 800
+ },
+ "NFR-SEC-001.AC2": {
+  "file": "03-requirements.md",
+  "line": 801
+ },
+ "NFR-SEC-002": {
+  "file": "03-requirements.md",
+  "line": 803
+ },
+ "NFR-SEC-002.AC1": {
+  "file": "03-requirements.md",
+  "line": 809
+ },
+ "NFR-SEC-002.AC2": {
+  "file": "03-requirements.md",
+  "line": 810
+ },
+ "NFR-SEC-003": {
+  "file": "03-requirements.md",
+  "line": 812
+ },
+ "NFR-SEC-003.AC1": {
+  "file": "03-requirements.md",
+  "line": 818
+ },
+ "NFR-SEC-004": {
+  "file": "03-requirements.md",
+  "line": 820
+ },
+ "NFR-SEC-004.AC1": {
+  "file": "03-requirements.md",
+  "line": 826
+ },
+ "NG-001": {
+  "file": "02-product.md",
+  "line": 83
+ },
+ "NG-002": {
+  "file": "02-product.md",
+  "line": 84
+ },
+ "NG-003": {
+  "file": "02-product.md",
+  "line": 85
+ },
+ "NG-004": {
+  "file": "02-product.md",
+  "line": 86
+ },
+ "NG-005": {
+  "file": "02-product.md",
+  "line": 87
+ },
+ "NG-006": {
+  "file": "02-product.md",
+  "line": 88
+ },
+ "NG-007": {
+  "file": "02-product.md",
+  "line": 89
+ },
+ "NG-008": {
+  "file": "02-product.md",
+  "line": 90
+ },
+ "NG-009": {
+  "file": "02-product.md",
+  "line": 91
+ },
+ "NG-010": {
+  "file": "02-product.md",
+  "line": 92
+ },
+ "NG-011": {
+  "file": "02-product.md",
+  "line": 93
+ },
+ "NG-012": {
+  "file": "02-product.md",
+  "line": 94
+ },
+ "NG-013": {
+  "file": "02-product.md",
+  "line": 95
+ },
+ "NG-014": {
+  "file": "02-product.md",
+  "line": 96
+ },
+ "OQ-001": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-002": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-003": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-004": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-005": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-006": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-007": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-008": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-009": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-010": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-011": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-012": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-013": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-014": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-015": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-016": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-017": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-018": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-019": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-020": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-021": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-022": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-023": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-024": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "OQ-025": {
+  "file": "decisions/DR-022-retire-open-questions-register.md",
+  "line": 1
+ },
+ "PCAP-ASB-capture": {
+  "file": "model/providers.yaml",
+  "line": 234
+ },
+ "PCAP-ASB-discard": {
+  "file": "model/providers.yaml",
+  "line": 206
+ },
+ "PCAP-ASB-metadata": {
+  "file": "model/providers.yaml",
+  "line": 200
+ },
+ "PCAP-ASB-peek": {
+  "file": "model/providers.yaml",
+  "line": 201
+ },
+ "PCAP-ASB-publish": {
+  "file": "model/providers.yaml",
+  "line": 229
+ },
+ "PCAP-ASB-purge": {
+  "file": "model/providers.yaml",
+  "line": 222
+ },
+ "PCAP-ASB-replay": {
+  "file": "model/providers.yaml",
+  "line": 213
+ },
+ "PCAP-GPS-capture": {
+  "file": "model/providers.yaml",
+  "line": 277
+ },
+ "PCAP-GPS-discard": {
+  "file": "model/providers.yaml",
+  "line": 249
+ },
+ "PCAP-GPS-metadata": {
+  "file": "model/providers.yaml",
+  "line": 241
+ },
+ "PCAP-GPS-peek": {
+  "file": "model/providers.yaml",
+  "line": 242
+ },
+ "PCAP-GPS-publish": {
+  "file": "model/providers.yaml",
+  "line": 272
+ },
+ "PCAP-GPS-purge": {
+  "file": "model/providers.yaml",
+  "line": 265
+ },
+ "PCAP-GPS-replay": {
+  "file": "model/providers.yaml",
+  "line": 256
+ },
+ "PCAP-RMQ-capture": {
+  "file": "model/providers.yaml",
+  "line": 188
+ },
+ "PCAP-RMQ-discard": {
+  "file": "model/providers.yaml",
+  "line": 161
+ },
+ "PCAP-RMQ-metadata": {
+  "file": "model/providers.yaml",
+  "line": 150
+ },
+ "PCAP-RMQ-peek": {
+  "file": "model/providers.yaml",
+  "line": 154
+ },
+ "PCAP-RMQ-publish": {
+  "file": "model/providers.yaml",
+  "line": 183
+ },
+ "PCAP-RMQ-purge": {
+  "file": "model/providers.yaml",
+  "line": 176
+ },
+ "PCAP-RMQ-replay": {
+  "file": "model/providers.yaml",
+  "line": 168
+ },
+ "PCAP-RMQ-streams": {
+  "file": "model/providers.yaml",
+  "line": 197
+ },
+ "PERM-ASB-001": {
+  "file": "model/providers.yaml",
+  "line": 343
+ },
+ "PERM-ASB-002": {
+  "file": "model/providers.yaml",
+  "line": 349
+ },
+ "PERM-ASB-003": {
+  "file": "model/providers.yaml",
+  "line": 355
+ },
+ "PERM-ASB-004": {
+  "file": "model/providers.yaml",
+  "line": 361
+ },
+ "PERM-GPS-001": {
+  "file": "model/providers.yaml",
+  "line": 368
+ },
+ "PERM-GPS-002": {
+  "file": "model/providers.yaml",
+  "line": 374
+ },
+ "PERM-GPS-003": {
+  "file": "model/providers.yaml",
+  "line": 380
+ },
+ "PERM-GPS-004": {
+  "file": "model/providers.yaml",
+  "line": 386
+ },
+ "PERM-GPS-005": {
+  "file": "model/providers.yaml",
+  "line": 392
+ },
+ "PERM-RMQ-001": {
+  "file": "model/providers.yaml",
+  "line": 312
+ },
+ "PERM-RMQ-002": {
+  "file": "model/providers.yaml",
+  "line": 318
+ },
+ "PERM-RMQ-003": {
+  "file": "model/providers.yaml",
+  "line": 324
+ },
+ "PERM-RMQ-004": {
+  "file": "model/providers.yaml",
+  "line": 330
+ },
+ "PERM-RMQ-005": {
+  "file": "model/providers.yaml",
+  "line": 336
+ },
+ "PRM-API-RATE": {
+  "file": "03-requirements.md",
+  "line": 72
+ },
+ "PRM-ARCHIVE-MAX-BYTES": {
+  "file": "03-requirements.md",
+  "line": 62
+ },
+ "PRM-ARCHIVE-RETENTION": {
+  "file": "03-requirements.md",
+  "line": 61
+ },
+ "PRM-AUDIT-RETENTION": {
+  "file": "03-requirements.md",
+  "line": 59
+ },
+ "PRM-BODY-MAX-BYTES": {
+  "file": "03-requirements.md",
+  "line": 51
+ },
+ "PRM-BREAK-GLASS-ATTEMPT-WINDOW": {
+  "file": "03-requirements.md",
+  "line": 55
+ },
+ "PRM-BREAK-GLASS-MAX-ATTEMPTS": {
+  "file": "03-requirements.md",
+  "line": 54
+ },
+ "PRM-BROKER-READ-RETRIES": {
+  "file": "03-requirements.md",
+  "line": 73
+ },
+ "PRM-CAPTURE-LEDGER-WINDOW": {
+  "file": "03-requirements.md",
+  "line": 63
+ },
+ "PRM-CAPTURE-RATE": {
+  "file": "03-requirements.md",
+  "line": 68
+ },
+ "PRM-CAPTURE-SOAK-DURATION": {
+  "file": "03-requirements.md",
+  "line": 69
+ },
+ "PRM-CAPTURE-STALE-AFTER": {
+  "file": "03-requirements.md",
+  "line": 67
+ },
+ "PRM-CONFIRM-TOKEN-TTL": {
+  "file": "03-requirements.md",
+  "line": 52
+ },
+ "PRM-CONFIRM-WARNING-LEAD": {
+  "file": "03-requirements.md",
+  "line": 53
+ },
+ "PRM-CONSUMER-IMPACT-MAX": {
+  "file": "03-requirements.md",
+  "line": 71
+ },
+ "PRM-COUNTER-SAMPLE-INTERVAL": {
+  "file": "03-requirements.md",
+  "line": 64
+ },
+ "PRM-DELEGATED-CREDENTIAL-MAX-AGE": {
+  "file": "03-requirements.md",
+  "line": 57
+ },
+ "PRM-DISCARD-MAX-MESSAGES": {
+  "file": "03-requirements.md",
+  "line": 46
+ },
+ "PRM-HOUR-ROLLUP-RETENTION": {
+  "file": "03-requirements.md",
+  "line": 66
+ },
+ "PRM-IDEMPOTENCY-WINDOW": {
+  "file": "03-requirements.md",
+  "line": 58
+ },
+ "PRM-MEMORY-GROWTH-MAX": {
+  "file": "03-requirements.md",
+  "line": 70
+ },
+ "PRM-MINUTE-ROLLUP-RETENTION": {
+  "file": "03-requirements.md",
+  "line": 65
+ },
+ "PRM-PEEK-MAX-MESSAGES": {
+  "file": "03-requirements.md",
+  "line": 44
+ },
+ "PRM-PURGE-MAX-BYTES": {
+  "file": "03-requirements.md",
+  "line": 50
+ },
+ "PRM-PURGE-MAX-MESSAGES": {
+  "file": "03-requirements.md",
+  "line": 49
+ },
+ "PRM-REPLAY-MAX-MESSAGES": {
+  "file": "03-requirements.md",
+  "line": 47
+ },
+ "PRM-REPLAY-RATE": {
+  "file": "03-requirements.md",
+  "line": 48
+ },
+ "PRM-ROLLUP-RETENTION": {
+  "file": "03-requirements.md",
+  "line": 60
+ },
+ "PRM-SELECTION-LIFETIME": {
+  "file": "03-requirements.md",
+  "line": 45
+ },
+ "PRM-SESSION-MAX-AGE": {
+  "file": "03-requirements.md",
+  "line": 56
+ },
+ "SCR-ACCESS-REFUSED": {
+  "file": "08-experience.md",
+  "line": 51
+ },
+ "SCR-ARCHIVE-SEARCH": {
+  "file": "08-experience.md",
+  "line": 55
+ },
+ "SCR-ASSISTANT": {
+  "file": "08-experience.md",
+  "line": 71
+ },
+ "SCR-AUDIT": {
+  "file": "08-experience.md",
+  "line": 60
+ },
+ "SCR-BROKER": {
+  "file": "08-experience.md",
+  "line": 64
+ },
+ "SCR-BROKER-EDIT": {
+  "file": "08-experience.md",
+  "line": 65
+ },
+ "SCR-BROKERS": {
+  "file": "08-experience.md",
+  "line": 63
+ },
+ "SCR-CONFIRM": {
+  "file": "08-experience.md",
+  "line": 57
+ },
+ "SCR-CREDENTIALS": {
+  "file": "08-experience.md",
+  "line": 67
+ },
+ "SCR-MESSAGE": {
+  "file": "08-experience.md",
+  "line": 56
+ },
+ "SCR-OPERATION": {
+  "file": "08-experience.md",
+  "line": 59
+ },
+ "SCR-OPERATIONS": {
+  "file": "08-experience.md",
+  "line": 58
+ },
+ "SCR-PEEK": {
+  "file": "08-experience.md",
+  "line": 54
+ },
+ "SCR-PUBLISH": {
+  "file": "08-experience.md",
+  "line": 62
+ },
+ "SCR-QUEUE": {
+  "file": "08-experience.md",
+  "line": 53
+ },
+ "SCR-QUEUES": {
+  "file": "08-experience.md",
+  "line": 52
+ },
+ "SCR-REPORTS": {
+  "file": "08-experience.md",
+  "line": 61
+ },
+ "SCR-SETTINGS-AI": {
+  "file": "08-experience.md",
+  "line": 69
+ },
+ "SCR-SETTINGS-PARAMETERS": {
+  "file": "08-experience.md",
+  "line": 70
+ },
+ "SCR-SETTINGS-STORAGE": {
+  "file": "08-experience.md",
+  "line": 68
+ },
+ "SCR-SIGN-IN": {
+  "file": "08-experience.md",
+  "line": 50
+ },
+ "SCR-USERS": {
+  "file": "08-experience.md",
+  "line": 66
+ },
+ "SEC-001": {
+  "file": "06-security.md",
+  "line": 53
+ },
+ "SEC-002": {
+  "file": "06-security.md",
+  "line": 56
+ },
+ "SEC-003": {
+  "file": "06-security.md",
+  "line": 59
+ },
+ "SEC-004": {
+  "file": "06-security.md",
+  "line": 62
+ },
+ "SEC-005": {
+  "file": "06-security.md",
+  "line": 65
+ },
+ "SEC-006": {
+  "file": "06-security.md",
+  "line": 73
+ },
+ "SEC-007": {
+  "file": "06-security.md",
+  "line": 76
+ },
+ "SEC-008": {
+  "file": "06-security.md",
+  "line": 79
+ },
+ "SEC-009": {
+  "file": "06-security.md",
+  "line": 84
+ },
+ "SEC-010": {
+  "file": "06-security.md",
+  "line": 89
+ },
+ "SEC-011": {
+  "file": "06-security.md",
+  "line": 92
+ },
+ "SEC-012": {
+  "file": "06-security.md",
+  "line": 95
+ },
+ "SEC-013": {
+  "file": "06-security.md",
+  "line": 98
+ },
+ "SEC-014": {
+  "file": "06-security.md",
+  "line": 103
+ },
+ "SEC-015": {
+  "file": "06-security.md",
+  "line": 106
+ },
+ "SEC-016": {
+  "file": "06-security.md",
+  "line": 111
+ },
+ "SEC-017": {
+  "file": "06-security.md",
+  "line": 114
+ },
+ "SEC-018": {
+  "file": "06-security.md",
+  "line": 117
+ },
+ "SEC-019": {
+  "file": "06-security.md",
+  "line": 120
+ },
+ "SEC-020": {
+  "file": "06-security.md",
+  "line": 128
+ },
+ "SEC-021": {
+  "file": "06-security.md",
+  "line": 123
+ },
+ "SEC-022": {
+  "file": "06-security.md",
+  "line": 68
+ },
+ "SM-ARCHIVING": {
+  "file": "model/state-machines.yaml",
+  "line": 204
+ },
+ "SM-ARCHIVING.T01": {
+  "file": "model/state-machines.yaml",
+  "line": 216
+ },
+ "SM-ARCHIVING.T02": {
+  "file": "model/state-machines.yaml",
+  "line": 220
+ },
+ "SM-ARCHIVING.T03": {
+  "file": "model/state-machines.yaml",
+  "line": 224
+ },
+ "SM-ARCHIVING.T04": {
+  "file": "model/state-machines.yaml",
+  "line": 228
+ },
+ "SM-ARCHIVING.T05": {
+  "file": "model/state-machines.yaml",
+  "line": 232
+ },
+ "SM-ARCHIVING.T06": {
+  "file": "model/state-machines.yaml",
+  "line": 236
+ },
+ "SM-BROKER-READINESS": {
+  "file": "model/state-machines.yaml",
+  "line": 131
+ },
+ "SM-BROKER-READINESS.T01": {
+  "file": "model/state-machines.yaml",
+  "line": 144
+ },
+ "SM-BROKER-READINESS.T02": {
+  "file": "model/state-machines.yaml",
+  "line": 148
+ },
+ "SM-BROKER-READINESS.T03": {
+  "file": "model/state-machines.yaml",
+  "line": 152
+ },
+ "SM-BROKER-READINESS.T04": {
+  "file": "model/state-machines.yaml",
+  "line": 156
+ },
+ "SM-BROKER-READINESS.T05": {
+  "file": "model/state-machines.yaml",
+  "line": 160
+ },
+ "SM-CAPTURE": {
+  "file": "model/state-machines.yaml",
+  "line": 166
+ },
+ "SM-CAPTURE.T01": {
+  "file": "model/state-machines.yaml",
+  "line": 179
+ },
+ "SM-CAPTURE.T02": {
+  "file": "model/state-machines.yaml",
+  "line": 183
+ },
+ "SM-CAPTURE.T03": {
+  "file": "model/state-machines.yaml",
+  "line": 187
+ },
+ "SM-CAPTURE.T04": {
+  "file": "model/state-machines.yaml",
+  "line": 191
+ },
+ "SM-CAPTURE.T05": {
+  "file": "model/state-machines.yaml",
+  "line": 195
+ },
+ "SM-CAPTURE.T06": {
+  "file": "model/state-machines.yaml",
+  "line": 199
+ },
+ "SM-CONFIRMATION-TOKEN": {
+  "file": "model/state-machines.yaml",
+  "line": 109
+ },
+ "SM-CONFIRMATION-TOKEN.T01": {
+  "file": "model/state-machines.yaml",
+  "line": 120
+ },
+ "SM-CONFIRMATION-TOKEN.T02": {
+  "file": "model/state-machines.yaml",
+  "line": 125
+ },
+ "SM-DELEGATED-CREDENTIAL": {
+  "file": "model/state-machines.yaml",
+  "line": 257
+ },
+ "SM-DELEGATED-CREDENTIAL.T01": {
+  "file": "model/state-machines.yaml",
+  "line": 268
+ },
+ "SM-DELEGATED-CREDENTIAL.T02": {
+  "file": "model/state-machines.yaml",
+  "line": 269
+ },
+ "SM-MESSAGE-OUTCOME": {
+  "file": "model/state-machines.yaml",
+  "line": 63
+ },
+ "SM-MESSAGE-OUTCOME.T01": {
+  "file": "model/state-machines.yaml",
+  "line": 78
+ },
+ "SM-MESSAGE-OUTCOME.T02": {
+  "file": "model/state-machines.yaml",
+  "line": 82
+ },
+ "SM-MESSAGE-OUTCOME.T03": {
+  "file": "model/state-machines.yaml",
+  "line": 86
+ },
+ "SM-MESSAGE-OUTCOME.T04": {
+  "file": "model/state-machines.yaml",
+  "line": 91
+ },
+ "SM-MESSAGE-OUTCOME.T05": {
+  "file": "model/state-machines.yaml",
+  "line": 95
+ },
+ "SM-MESSAGE-OUTCOME.T06": {
+  "file": "model/state-machines.yaml",
+  "line": 99
+ },
+ "SM-MESSAGE-OUTCOME.T07": {
+  "file": "model/state-machines.yaml",
+  "line": 104
+ },
+ "SM-OPERATION": {
+  "file": "model/state-machines.yaml",
+  "line": 19
+ },
+ "SM-OPERATION.T01": {
+  "file": "model/state-machines.yaml",
+  "line": 33
+ },
+ "SM-OPERATION.T02": {
+  "file": "model/state-machines.yaml",
+  "line": 37
+ },
+ "SM-OPERATION.T03": {
+  "file": "model/state-machines.yaml",
+  "line": 42
+ },
+ "SM-OPERATION.T04": {
+  "file": "model/state-machines.yaml",
+  "line": 47
+ },
+ "SM-OPERATION.T05": {
+  "file": "model/state-machines.yaml",
+  "line": 52
+ },
+ "SM-OPERATION.T06": {
+  "file": "model/state-machines.yaml",
+  "line": 57
+ },
+ "SM-SESSION": {
+  "file": "model/state-machines.yaml",
+  "line": 241
+ },
+ "SM-SESSION.T01": {
+  "file": "model/state-machines.yaml",
+  "line": 253
+ },
+ "SM-SESSION.T02": {
+  "file": "model/state-machines.yaml",
+  "line": 254
+ },
+ "SM-SESSION.T03": {
+  "file": "model/state-machines.yaml",
+  "line": 255
+ },
+ "TC-A11Y-001": {
+  "file": "10-verification.md",
+  "line": 176
+ },
+ "TC-A11Y-002": {
+  "file": "10-verification.md",
+  "line": 177
+ },
+ "TC-A11Y-003": {
+  "file": "10-verification.md",
+  "line": 178
+ },
+ "TC-A11Y-101": {
+  "file": "10-verification.md",
+  "line": 218
+ },
+ "TC-A11Y-102": {
+  "file": "10-verification.md",
+  "line": 219
+ },
+ "TC-A11Y-103": {
+  "file": "10-verification.md",
+  "line": 220
+ },
+ "TC-A11Y-104": {
+  "file": "10-verification.md",
+  "line": 221
+ },
+ "TC-A11Y-105": {
+  "file": "10-verification.md",
+  "line": 222
+ },
+ "TC-A11Y-106": {
+  "file": "10-verification.md",
+  "line": 223
+ },
+ "TC-A11Y-107": {
+  "file": "10-verification.md",
+  "line": 224
+ },
+ "TC-A11Y-108": {
+  "file": "10-verification.md",
+  "line": 225
+ },
+ "TC-A11Y-109": {
+  "file": "10-verification.md",
+  "line": 226
+ },
+ "TC-A11Y-110": {
+  "file": "10-verification.md",
+  "line": 227
+ },
+ "TC-A11Y-111": {
+  "file": "10-verification.md",
+  "line": 228
+ },
+ "TC-A11Y-112": {
+  "file": "10-verification.md",
+  "line": 229
+ },
+ "TC-A11Y-113": {
+  "file": "10-verification.md",
+  "line": 230
+ },
+ "TC-A11Y-114": {
+  "file": "10-verification.md",
+  "line": 231
+ },
+ "TC-A11Y-115": {
+  "file": "10-verification.md",
+  "line": 232
+ },
+ "TC-A11Y-116": {
+  "file": "10-verification.md",
+  "line": 233
+ },
+ "TC-A11Y-117": {
+  "file": "10-verification.md",
+  "line": 234
+ },
+ "TC-A11Y-118": {
+  "file": "10-verification.md",
+  "line": 235
+ },
+ "TC-A11Y-119": {
+  "file": "10-verification.md",
+  "line": 236
+ },
+ "TC-A11Y-120": {
+  "file": "10-verification.md",
+  "line": 237
+ },
+ "TC-A11Y-121": {
+  "file": "10-verification.md",
+  "line": 238
+ },
+ "TC-A11Y-122": {
+  "file": "10-verification.md",
+  "line": 239
+ },
+ "TC-A11Y-123": {
+  "file": "10-verification.md",
+  "line": 240
+ },
+ "TC-A11Y-124": {
+  "file": "10-verification.md",
+  "line": 241
+ },
+ "TC-A11Y-125": {
+  "file": "10-verification.md",
+  "line": 242
+ },
+ "TC-A11Y-126": {
+  "file": "10-verification.md",
+  "line": 243
+ },
+ "TC-A11Y-127": {
+  "file": "10-verification.md",
+  "line": 244
+ },
+ "TC-A11Y-128": {
+  "file": "10-verification.md",
+  "line": 245
+ },
+ "TC-AI-001": {
+  "file": "10-verification.md",
+  "line": 159
+ },
+ "TC-AI-002": {
+  "file": "10-verification.md",
+  "line": 160
+ },
+ "TC-AI-003": {
+  "file": "10-verification.md",
+  "line": 161
+ },
+ "TC-AI-004": {
+  "file": "10-verification.md",
+  "line": 162
+ },
+ "TC-AI-005": {
+  "file": "10-verification.md",
+  "line": 163
+ },
+ "TC-AI-006": {
+  "file": "10-verification.md",
+  "line": 164
+ },
+ "TC-AI-007": {
+  "file": "10-verification.md",
+  "line": 165
+ },
+ "TC-AUD-001": {
+  "file": "10-verification.md",
+  "line": 137
+ },
+ "TC-AUD-002": {
+  "file": "10-verification.md",
+  "line": 138
+ },
+ "TC-AUD-003": {
+  "file": "10-verification.md",
+  "line": 139
+ },
+ "TC-AUD-004": {
+  "file": "10-verification.md",
+  "line": 140
+ },
+ "TC-AUD-005": {
+  "file": "10-verification.md",
+  "line": 141
+ },
+ "TC-BRK-001": {
+  "file": "10-verification.md",
+  "line": 104
+ },
+ "TC-BRK-002": {
+  "file": "10-verification.md",
+  "line": 105
+ },
+ "TC-BRK-003": {
+  "file": "10-verification.md",
+  "line": 106
+ },
+ "TC-BRK-004": {
+  "file": "10-verification.md",
+  "line": 107
+ },
+ "TC-BRK-005": {
+  "file": "10-verification.md",
+  "line": 108
+ },
+ "TC-CAP-001": {
+  "file": "10-verification.md",
+  "line": 142
+ },
+ "TC-CAP-002": {
+  "file": "10-verification.md",
+  "line": 143
+ },
+ "TC-CAP-003": {
+  "file": "10-verification.md",
+  "line": 144
+ },
+ "TC-CAP-004": {
+  "file": "10-verification.md",
+  "line": 145
+ },
+ "TC-CAP-005": {
+  "file": "10-verification.md",
+  "line": 146
+ },
+ "TC-CAP-006": {
+  "file": "10-verification.md",
+  "line": 147
+ },
+ "TC-CAP-007": {
+  "file": "10-verification.md",
+  "line": 148
+ },
+ "TC-CAP-008": {
+  "file": "10-verification.md",
+  "line": 149
+ },
+ "TC-CAP-009": {
+  "file": "10-verification.md",
+  "line": 150
+ },
+ "TC-CAP-010": {
+  "file": "10-verification.md",
+  "line": 151
+ },
+ "TC-CAP-901": {
+  "file": "10-verification.md",
+  "line": 254
+ },
+ "TC-CAP-902": {
+  "file": "10-verification.md",
+  "line": 255
+ },
+ "TC-CAP-903": {
+  "file": "10-verification.md",
+  "line": 256
+ },
+ "TC-CMN-001": {
+  "file": "10-verification.md",
+  "line": 166
+ },
+ "TC-CMN-002": {
+  "file": "10-verification.md",
+  "line": 167
+ },
+ "TC-CMN-003": {
+  "file": "10-verification.md",
+  "line": 168
+ },
+ "TC-CMN-901": {
+  "file": "10-verification.md",
+  "line": 257
+ },
+ "TC-CMN-902": {
+  "file": "10-verification.md",
+  "line": 258
+ },
+ "TC-CMN-903": {
+  "file": "10-verification.md",
+  "line": 259
+ },
+ "TC-CMN-904": {
+  "file": "10-verification.md",
+  "line": 260
+ },
+ "TC-CMN-905": {
+  "file": "10-verification.md",
+  "line": 261
+ },
+ "TC-CMN-906": {
+  "file": "10-verification.md",
+  "line": 262
+ },
+ "TC-CMN-907": {
+  "file": "10-verification.md",
+  "line": 263
+ },
+ "TC-IAM-001": {
+  "file": "10-verification.md",
+  "line": 97
+ },
+ "TC-IAM-002": {
+  "file": "10-verification.md",
+  "line": 98
+ },
+ "TC-IAM-003": {
+  "file": "10-verification.md",
+  "line": 99
+ },
+ "TC-IAM-004": {
+  "file": "10-verification.md",
+  "line": 100
+ },
+ "TC-IAM-005": {
+  "file": "10-verification.md",
+  "line": 101
+ },
+ "TC-IAM-006": {
+  "file": "10-verification.md",
+  "line": 102
+ },
+ "TC-IAM-007": {
+  "file": "10-verification.md",
+  "line": 103
+ },
+ "TC-MSG-001": {
+  "file": "10-verification.md",
+  "line": 114
+ },
+ "TC-MSG-002": {
+  "file": "10-verification.md",
+  "line": 115
+ },
+ "TC-MSG-003": {
+  "file": "10-verification.md",
+  "line": 116
+ },
+ "TC-MSG-004": {
+  "file": "10-verification.md",
+  "line": 117
+ },
+ "TC-MSG-005": {
+  "file": "10-verification.md",
+  "line": 118
+ },
+ "TC-OPR-001": {
+  "file": "10-verification.md",
+  "line": 119
+ },
+ "TC-OPR-002": {
+  "file": "10-verification.md",
+  "line": 120
+ },
+ "TC-OPR-003": {
+  "file": "10-verification.md",
+  "line": 121
+ },
+ "TC-OPR-004": {
+  "file": "10-verification.md",
+  "line": 122
+ },
+ "TC-OPR-005": {
+  "file": "10-verification.md",
+  "line": 123
+ },
+ "TC-OPR-006": {
+  "file": "10-verification.md",
+  "line": 124
+ },
+ "TC-OPR-007": {
+  "file": "10-verification.md",
+  "line": 125
+ },
+ "TC-OPR-008": {
+  "file": "10-verification.md",
+  "line": 126
+ },
+ "TC-OPR-009": {
+  "file": "10-verification.md",
+  "line": 127
+ },
+ "TC-OPR-010": {
+  "file": "10-verification.md",
+  "line": 128
+ },
+ "TC-OPR-011": {
+  "file": "10-verification.md",
+  "line": 129
+ },
+ "TC-OPR-012": {
+  "file": "10-verification.md",
+  "line": 130
+ },
+ "TC-OPR-013": {
+  "file": "10-verification.md",
+  "line": 131
+ },
+ "TC-OPR-014": {
+  "file": "10-verification.md",
+  "line": 132
+ },
+ "TC-OPR-015": {
+  "file": "10-verification.md",
+  "line": 133
+ },
+ "TC-OPR-016": {
+  "file": "10-verification.md",
+  "line": 134
+ },
+ "TC-OPR-017": {
+  "file": "10-verification.md",
+  "line": 136
+ },
+ "TC-OPR-018": {
+  "file": "10-verification.md",
+  "line": 135
+ },
+ "TC-OPR-901": {
+  "file": "10-verification.md",
+  "line": 253
+ },
+ "TC-OPS-001": {
+  "file": "10-verification.md",
+  "line": 179
+ },
+ "TC-OPS-002": {
+  "file": "10-verification.md",
+  "line": 180
+ },
+ "TC-OPS-003": {
+  "file": "10-verification.md",
+  "line": 181
+ },
+ "TC-PERF-001": {
+  "file": "10-verification.md",
+  "line": 174
+ },
+ "TC-PERF-002": {
+  "file": "10-verification.md",
+  "line": 175
+ },
+ "TC-QUE-001": {
+  "file": "10-verification.md",
+  "line": 109
+ },
+ "TC-QUE-002": {
+  "file": "10-verification.md",
+  "line": 110
+ },
+ "TC-QUE-003": {
+  "file": "10-verification.md",
+  "line": 111
+ },
+ "TC-QUE-004": {
+  "file": "10-verification.md",
+  "line": 112
+ },
+ "TC-QUE-005": {
+  "file": "10-verification.md",
+  "line": 113
+ },
+ "TC-REL-001": {
+  "file": "10-verification.md",
+  "line": 173
+ },
+ "TC-RPT-001": {
+  "file": "10-verification.md",
+  "line": 156
+ },
+ "TC-RPT-002": {
+  "file": "10-verification.md",
+  "line": 157
+ },
+ "TC-RPT-003": {
+  "file": "10-verification.md",
+  "line": 158
+ },
+ "TC-SEC-001": {
+  "file": "10-verification.md",
+  "line": 169
+ },
+ "TC-SEC-002": {
+  "file": "10-verification.md",
+  "line": 170
+ },
+ "TC-SEC-003": {
+  "file": "10-verification.md",
+  "line": 171
+ },
+ "TC-SEC-004": {
+  "file": "10-verification.md",
+  "line": 172
+ },
+ "TC-SEC-101": {
+  "file": "10-verification.md",
+  "line": 189
+ },
+ "TC-SEC-102": {
+  "file": "10-verification.md",
+  "line": 190
+ },
+ "TC-SEC-103": {
+  "file": "10-verification.md",
+  "line": 191
+ },
+ "TC-SEC-104": {
+  "file": "10-verification.md",
+  "line": 192
+ },
+ "TC-SEC-105": {
+  "file": "10-verification.md",
+  "line": 193
+ },
+ "TC-SEC-106": {
+  "file": "10-verification.md",
+  "line": 194
+ },
+ "TC-SEC-107": {
+  "file": "10-verification.md",
+  "line": 195
+ },
+ "TC-SEC-108": {
+  "file": "10-verification.md",
+  "line": 196
+ },
+ "TC-SEC-109": {
+  "file": "10-verification.md",
+  "line": 197
+ },
+ "TC-SEC-110": {
+  "file": "10-verification.md",
+  "line": 198
+ },
+ "TC-SEC-111": {
+  "file": "10-verification.md",
+  "line": 199
+ },
+ "TC-SEC-112": {
+  "file": "10-verification.md",
+  "line": 200
+ },
+ "TC-SEC-113": {
+  "file": "10-verification.md",
+  "line": 201
+ },
+ "TC-SEC-114": {
+  "file": "10-verification.md",
+  "line": 202
+ },
+ "TC-SEC-115": {
+  "file": "10-verification.md",
+  "line": 203
+ },
+ "TC-SEC-116": {
+  "file": "10-verification.md",
+  "line": 204
+ },
+ "TC-SEC-117": {
+  "file": "10-verification.md",
+  "line": 205
+ },
+ "TC-SEC-118": {
+  "file": "10-verification.md",
+  "line": 206
+ },
+ "TC-SEC-119": {
+  "file": "10-verification.md",
+  "line": 207
+ },
+ "TC-SEC-120": {
+  "file": "10-verification.md",
+  "line": 208
+ },
+ "TC-SEC-121": {
+  "file": "10-verification.md",
+  "line": 209
+ },
+ "TC-SEC-122": {
+  "file": "10-verification.md",
+  "line": 210
+ },
+ "TC-STO-001": {
+  "file": "10-verification.md",
+  "line": 152
+ },
+ "TC-STO-002": {
+  "file": "10-verification.md",
+  "line": 153
+ },
+ "TC-STO-003": {
+  "file": "10-verification.md",
+  "line": 154
+ },
+ "TC-STO-004": {
+  "file": "10-verification.md",
+  "line": 155
+ },
+ "THR-001": {
+  "file": "06-security.md",
+  "line": 135
+ },
+ "THR-002": {
+  "file": "06-security.md",
+  "line": 136
+ },
+ "THR-003": {
+  "file": "06-security.md",
+  "line": 137
+ },
+ "THR-004": {
+  "file": "06-security.md",
+  "line": 138
+ },
+ "THR-005": {
+  "file": "06-security.md",
+  "line": 139
+ },
+ "THR-006": {
+  "file": "06-security.md",
+  "line": 140
+ },
+ "THR-007": {
+  "file": "06-security.md",
+  "line": 141
+ },
+ "THR-008": {
+  "file": "06-security.md",
+  "line": 142
+ },
+ "THR-009": {
+  "file": "06-security.md",
+  "line": 143
+ },
+ "THR-010": {
+  "file": "06-security.md",
+  "line": 144
+ },
+ "THR-011": {
+  "file": "06-security.md",
+  "line": 145
+ },
+ "THR-012": {
+  "file": "06-security.md",
+  "line": 146
+ },
+ "THR-013": {
+  "file": "06-security.md",
+  "line": 147
+ },
+ "THR-014": {
+  "file": "06-security.md",
+  "line": 148
+ },
+ "THR-015": {
+  "file": "06-security.md",
+  "line": 149
+ },
+ "THR-016": {
+  "file": "06-security.md",
+  "line": 150
+ },
+ "THR-017": {
+  "file": "06-security.md",
+  "line": 151
+ },
+ "THR-018": {
+  "file": "06-security.md",
+  "line": 152
+ },
+ "UXT-001": {
+  "file": "08-experience.md",
+  "line": 297
+ },
+ "UXT-002": {
+  "file": "08-experience.md",
+  "line": 298
+ },
+ "UXT-003": {
+  "file": "08-experience.md",
+  "line": 299
+ },
+ "UXT-004": {
+  "file": "08-experience.md",
+  "line": 300
+ },
+ "UXT-005": {
+  "file": "08-experience.md",
+  "line": 301
+ },
+ "UXT-006": {
+  "file": "08-experience.md",
+  "line": 302
+ },
+ "UXT-007": {
+  "file": "08-experience.md",
+  "line": 303
+ },
+ "UXT-008": {
+  "file": "08-experience.md",
+  "line": 304
+ },
+ "UXT-009": {
+  "file": "08-experience.md",
+  "line": 305
+ },
+ "UXT-010": {
+  "file": "08-experience.md",
+  "line": 306
+ },
+ "UXT-011": {
+  "file": "08-experience.md",
+  "line": 307
+ },
+ "UXT-012": {
+  "file": "08-experience.md",
+  "line": 308
+ },
+ "UXT-013": {
+  "file": "08-experience.md",
+  "line": 309
+ },
+ "UXT-014": {
+  "file": "08-experience.md",
+  "line": 310
+ },
+ "UXT-015": {
+  "file": "08-experience.md",
+  "line": 311
+ },
+ "UXT-016": {
+  "file": "08-experience.md",
+  "line": 312
+ },
+ "UXT-017": {
+  "file": "08-experience.md",
+  "line": 313
+ },
+ "UXT-018": {
+  "file": "08-experience.md",
+  "line": 314
+ },
+ "UXT-019": {
+  "file": "08-experience.md",
+  "line": 315
+ },
+ "UXT-020": {
+  "file": "08-experience.md",
+  "line": 316
+ },
+ "UXT-021": {
+  "file": "08-experience.md",
+  "line": 317
+ },
+ "UXT-022": {
+  "file": "08-experience.md",
+  "line": 318
+ },
+ "UXT-023": {
+  "file": "08-experience.md",
+  "line": 319
+ },
+ "UXT-024": {
+  "file": "08-experience.md",
+  "line": 320
+ },
+ "UXT-025": {
+  "file": "08-experience.md",
+  "line": 321
+ },
+ "UXT-026": {
+  "file": "08-experience.md",
+  "line": 322
+ },
+ "UXT-027": {
+  "file": "08-experience.md",
+  "line": 323
+ },
+ "UXT-028": {
+  "file": "08-experience.md",
+  "line": 324
+ },
+ "createBrokerProfile": {
+  "file": "contract/openapi.yaml",
+  "line": 128
+ },
+ "createIdentityMapping": {
+  "file": "contract/openapi.yaml",
+  "line": 596
+ },
+ "deleteBrokerProfile": {
+  "file": "contract/openapi.yaml",
+  "line": 169
+ },
+ "deleteIdentityMapping": {
+  "file": "contract/openapi.yaml",
+  "line": 617
+ },
+ "dryRunDiscard": {
+  "file": "contract/openapi.yaml",
+  "line": 358
+ },
+ "dryRunPublish": {
+  "file": "contract/openapi.yaml",
+  "line": 402
+ },
+ "dryRunPurge": {
+  "file": "contract/openapi.yaml",
+  "line": 380
+ },
+ "dryRunReplay": {
+  "file": "contract/openapi.yaml",
+  "line": 336
+ },
+ "getAiSettings": {
+  "file": "contract/openapi.yaml",
+  "line": 543
+ },
+ "getArchiveSettings": {
+  "file": "contract/openapi.yaml",
+  "line": 519
+ },
+ "getArchivedMessage": {
+  "file": "contract/openapi.yaml",
+  "line": 324
+ },
+ "getBrokerFeatures": {
+  "file": "contract/openapi.yaml",
+  "line": 207
+ },
+ "getBrokerProfile": {
+  "file": "contract/openapi.yaml",
+  "line": 145
+ },
+ "getCapabilities": {
+  "file": "contract/openapi.yaml",
+  "line": 107
+ },
+ "getCountsReport": {
+  "file": "contract/openapi.yaml",
+  "line": 492
+ },
+ "getEvidence": {
+  "file": "contract/openapi.yaml",
+  "line": 462
+ },
+ "getOperation": {
+  "file": "contract/openapi.yaml",
+  "line": 441
+ },
+ "getQueue": {
+  "file": "contract/openapi.yaml",
+  "line": 234
+ },
+ "getQueueCounts": {
+  "file": "contract/openapi.yaml",
+  "line": 280
+ },
+ "getReportAvailability": {
+  "file": "contract/openapi.yaml",
+  "line": 507
+ },
+ "getSession": {
+  "file": "contract/openapi.yaml",
+  "line": 85
+ },
+ "issueDelegatedCredential": {
+  "file": "contract/openapi.yaml",
+  "line": 633
+ },
+ "listAllDelegatedCredentials": {
+  "file": "contract/openapi.yaml",
+  "line": 654
+ },
+ "listAuditRecords": {
+  "file": "contract/openapi.yaml",
+  "line": 471
+ },
+ "listBrokerProfiles": {
+  "file": "contract/openapi.yaml",
+  "line": 118
+ },
+ "listIdentityMappings": {
+  "file": "contract/openapi.yaml",
+  "line": 589
+ },
+ "listMessageOutcomes": {
+  "file": "contract/openapi.yaml",
+  "line": 451
+ },
+ "listOperations": {
+  "file": "contract/openapi.yaml",
+  "line": 425
+ },
+ "listOwnDelegatedCredentials": {
+  "file": "contract/openapi.yaml",
+  "line": 626
+ },
+ "listParameters": {
+  "file": "contract/openapi.yaml",
+  "line": 567
+ },
+ "listQueues": {
+  "file": "contract/openapi.yaml",
+  "line": 218
+ },
+ "listSignInOptions": {
+  "file": "contract/openapi.yaml",
+  "line": 35
+ },
+ "peekMessages": {
+  "file": "contract/openapi.yaml",
+  "line": 293
+ },
+ "revokeDelegatedCredential": {
+  "file": "contract/openapi.yaml",
+  "line": 663
+ },
+ "revokeOwnDelegatedCredential": {
+  "file": "contract/openapi.yaml",
+  "line": 645
+ },
+ "runDiscard": {
+  "file": "contract/openapi.yaml",
+  "line": 369
+ },
+ "runPreflight": {
+  "file": "contract/openapi.yaml",
+  "line": 196
+ },
+ "runPublish": {
+  "file": "contract/openapi.yaml",
+  "line": 413
+ },
+ "runPurge": {
+  "file": "contract/openapi.yaml",
+  "line": 390
+ },
+ "runReplay": {
+  "file": "contract/openapi.yaml",
+  "line": 347
+ },
+ "searchArchivedMessages": {
+  "file": "contract/openapi.yaml",
+  "line": 307
+ },
+ "sendAssistantMessage": {
+  "file": "contract/openapi.yaml",
+  "line": 674
+ },
+ "setAiSettings": {
+  "file": "contract/openapi.yaml",
+  "line": 553
+ },
+ "setArchiveSettings": {
+  "file": "contract/openapi.yaml",
+  "line": 529
+ },
+ "setBrokerSecret": {
+  "file": "contract/openapi.yaml",
+  "line": 179
+ },
+ "setCapture": {
+  "file": "contract/openapi.yaml",
+  "line": 263
+ },
+ "setDeadLetterOverride": {
+  "file": "contract/openapi.yaml",
+  "line": 246
+ },
+ "setParameter": {
+  "file": "contract/openapi.yaml",
+  "line": 577
+ },
+ "signIn": {
+  "file": "contract/openapi.yaml",
+  "line": 53
+ },
+ "signInWithBreakGlass": {
+  "file": "contract/openapi.yaml",
+  "line": 69
+ },
+ "signOut": {
+  "file": "contract/openapi.yaml",
+  "line": 95
+ },
+ "startSignIn": {
+  "file": "contract/openapi.yaml",
+  "line": 44
+ },
+ "updateBrokerProfile": {
+  "file": "contract/openapi.yaml",
+  "line": 155
+ },
+ "updateIdentityMapping": {
+  "file": "contract/openapi.yaml",
+  "line": 607
+ }
+}

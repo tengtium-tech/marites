@@ -1,0 +1,1194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marites.example/spec/model/data/entities.schema.json",
+  "title": "Marites stored records",
+  "description": "Logical schema of every stored record. Owned by DOC-DOMAIN (04-domain-and-data.md). Physical tables, columns and indexes are a variant's choice and must carry exactly this information. 'x-store' names the store that holds the record; 'x-enum-from' marks an enum that specgen generates from its owning file (CONV-004); 'x-write' is 'mutable', 'insert-only' or 'append-only'. Status of every definition: Decided (approved with DOC-DOMAIN, 2026-11-16).",
+  "x-spec-version": "0.1.0",
+  "$defs": {
+    "Uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC."
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Body hash: lower-case hex SHA-256 of the exact bytes."
+    },
+    "Bytes": {
+      "type": "string",
+      "contentEncoding": "base64"
+    },
+    "SecretCiphertext": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "description": "A secret encrypted with the master key. Never returned by the API."
+    },
+    "Provider": {
+      "type": "string",
+      "x-enum-from": "model/providers.yaml#/providers"
+    },
+    "Role": {
+      "type": "string",
+      "x-enum-from": "model/roles.yaml#/roles"
+    },
+    "Channel": {
+      "type": "string",
+      "x-enum-from": "model/roles.yaml#/channels"
+    },
+    "AccessCapability": {
+      "type": "string",
+      "x-enum-from": "model/roles.yaml#/capabilities"
+    },
+    "DeadLetterReason": {
+      "type": "string",
+      "x-enum-from": "model/providers.yaml#/deadLetterReasons"
+    },
+    "IdentityProviderKind": {
+      "type": "string",
+      "enum": [
+        "google",
+        "microsoft_entra"
+      ],
+      "description": "Machine form of the identity providers named in FR-IAM-001."
+    },
+    "RecordedOperationKind": {
+      "type": "string",
+      "enum": [
+        "replay",
+        "discard",
+        "purge",
+        "publish"
+      ]
+    },
+    "Granularity": {
+      "type": "string",
+      "enum": [
+        "hour",
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year"
+      ],
+      "description": "Granularities offered by the API (DR-013). Weeks start on Monday; all periods are UTC. The internal one-minute tier is not a value here."
+    },
+    "Principal": {
+      "description": "Who acted. Either a user identified by their identity mapping, or the break-glass admin.",
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "user",
+            "break_glass"
+          ]
+        },
+        "identityMappingId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "roleAtTime": {
+          "$ref": "#/$defs/Role",
+          "description": "The role the principal held when it acted."
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "user"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "identityMappingId",
+          "roleAtTime"
+        ]
+      }
+    },
+    "ProviderMessageIdentifier": {
+      "description": "The provider's own identifier(s) for a message. Which fields a provider fills is owned by model/providers.yaml.",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string"
+        },
+        "sequenceNumber": {
+          "type": "string"
+        },
+        "ackId": {
+          "type": "string"
+        },
+        "deliveryTag": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "StoredBody": {
+      "description": "A body stored whole (FR-OPR-013, FR-AUD-002).",
+      "type": "object",
+      "required": [
+        "bytes",
+        "bodyHash",
+        "sizeBytes"
+      ],
+      "properties": {
+        "bytes": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "bodyHash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contentType": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object",
+          "description": "Message properties exactly as read, provider metadata included."
+        }
+      }
+    },
+    "IdentityMapping": {
+      "x-id": "ENT-IdentityMapping",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "type": "object",
+      "required": [
+        "id",
+        "identityProvider",
+        "subject",
+        "role",
+        "createdAt",
+        "createdBy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "identityProvider": {
+          "$ref": "#/$defs/IdentityProviderKind"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "createdBy": {
+          "$ref": "#/$defs/Principal"
+        }
+      }
+    },
+    "Session": {
+      "x-id": "ENT-Session",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "type": "object",
+      "required": [
+        "id",
+        "principal",
+        "createdAt",
+        "expiresAt",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "principal": {
+          "$ref": "#/$defs/Principal"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "state": {
+          "type": "string",
+          "x-enum-from": "model/state-machines.yaml#/machines/SM-SESSION/states"
+        }
+      }
+    },
+    "DelegatedCredential": {
+      "x-id": "ENT-DelegatedCredential",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "type": "object",
+      "required": [
+        "id",
+        "identityMappingId",
+        "channel",
+        "label",
+        "secretHash",
+        "createdAt",
+        "expiresAt",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "identityMappingId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "channel": {
+          "$ref": "#/$defs/Channel",
+          "description": "Never the web UI channel."
+        },
+        "label": {
+          "type": "string",
+          "description": "Chosen by the user, e.g. the MCP client's name."
+        },
+        "secretHash": {
+          "type": "string",
+          "description": "A one-way hash of the credential. The credential itself is shown once, at issue."
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "state": {
+          "type": "string",
+          "x-enum-from": "model/state-machines.yaml#/machines/SM-DELEGATED-CREDENTIAL/states"
+        }
+      }
+    },
+    "BrokerProfile": {
+      "x-id": "ENT-BrokerProfile",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "provider",
+        "environment",
+        "connection",
+        "revision",
+        "readiness"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Unique within the installation."
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "connection": {
+          "type": "object",
+          "description": "Non-secret connection settings. Shape per provider is owned by model/providers.yaml."
+        },
+        "secretCiphertext": {
+          "$ref": "#/$defs/SecretCiphertext"
+        },
+        "secretReference": {
+          "type": "string",
+          "description": "Used instead of secretCiphertext when the secret comes from a secret reference (NFR-SEC-002)."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "readiness": {
+          "type": "string",
+          "x-enum-from": "model/state-machines.yaml#/machines/SM-BROKER-READINESS/states"
+        },
+        "lastPreflightAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "secretCiphertext"
+          ]
+        },
+        {
+          "required": [
+            "secretReference"
+          ]
+        }
+      ]
+    },
+    "PreflightResult": {
+      "x-id": "ENT-PreflightResult",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "description": "The latest preflight of one broker profile. A new run replaces it; the run itself is audited.",
+      "type": "object",
+      "required": [
+        "brokerProfileId",
+        "ranAt",
+        "checks"
+      ],
+      "properties": {
+        "brokerProfileId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "ranAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "permissionRow",
+              "result"
+            ],
+            "properties": {
+              "permissionRow": {
+                "type": "string",
+                "pattern": "^PERM-[A-Z]+-[0-9]{3}$"
+              },
+              "result": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              },
+              "missing": {
+                "type": "string",
+                "description": "On fail: the missing permission or setting."
+              },
+              "disablesFeature": {
+                "type": "string",
+                "x-enum-from": "model/providers.yaml#/features"
+              }
+            }
+          }
+        }
+      }
+    },
+    "QueueSetting": {
+      "x-id": "ENT-QueueSetting",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "description": "Exists only for a queue that has a dead-letter override, capture, or archiving. Queues themselves are read live and not stored.",
+      "type": "object",
+      "required": [
+        "queueId",
+        "brokerProfileId",
+        "coordinates",
+        "captureState",
+        "archivingState",
+        "revision"
+      ],
+      "properties": {
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "brokerProfileId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "coordinates": {
+          "type": "object",
+          "description": "The provider's address of the queue. Shape per provider is owned by model/providers.yaml."
+        },
+        "deadLetterOverride": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "null: follow the provider rule. true or false: set by an Admin (FR-QUE-004)."
+        },
+        "captureState": {
+          "type": "string",
+          "x-enum-from": "model/state-machines.yaml#/machines/SM-CAPTURE/states"
+        },
+        "captureStartedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "archivingState": {
+          "type": "string",
+          "x-enum-from": "model/state-machines.yaml#/machines/SM-ARCHIVING/states"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "PeekSelection": {
+      "x-id": "ENT-PeekSelection",
+      "x-store": "marites-database",
+      "x-write": "insert-only",
+      "description": "What a peek showed, so that a later discard or replay can name messages by Marites message id (FR-MSG-001, FR-OPR-009). Holds no body.",
+      "type": "object",
+      "required": [
+        "maritesMessageId",
+        "queueId",
+        "bodyHash",
+        "peekedBy",
+        "peekedAt",
+        "expiresAt"
+      ],
+      "properties": {
+        "maritesMessageId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "providerMessageIdentifier": {
+          "$ref": "#/$defs/ProviderMessageIdentifier"
+        },
+        "bodyHash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "positionAtPeek": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 is the head of the queue."
+        },
+        "peekedBy": {
+          "$ref": "#/$defs/Principal"
+        },
+        "peekedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "ConfirmationToken": {
+      "x-id": "ENT-ConfirmationToken",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "type": "object",
+      "required": [
+        "id",
+        "principal",
+        "queueId",
+        "operationKind",
+        "parametersHash",
+        "observedState",
+        "issuedAt",
+        "expiresAt",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "principal": {
+          "$ref": "#/$defs/Principal"
+        },
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "operationKind": {
+          "$ref": "#/$defs/RecordedOperationKind"
+        },
+        "parametersHash": {
+          "$ref": "#/$defs/Sha256",
+          "description": "Hash of the canonical request parameters, excluding the typed confirmation."
+        },
+        "observedState": {
+          "$ref": "#/$defs/ObservedQueueState"
+        },
+        "issuedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "state": {
+          "type": "string",
+          "x-enum-from": "model/state-machines.yaml#/machines/SM-CONFIRMATION-TOKEN/states"
+        }
+      }
+    },
+    "ObservedQueueState": {
+      "description": "What the dry run saw, and what must still hold for the token to be accepted (DOC-DOMAIN §5).",
+      "type": "object",
+      "required": [
+        "queueIdentityHash"
+      ],
+      "properties": {
+        "queueIdentityHash": {
+          "$ref": "#/$defs/Sha256",
+          "description": "Hash of the queue's identity and the queue settings that change which operations are safe. Which settings count is owned by model/providers.yaml."
+        },
+        "messages": {
+          "type": "array",
+          "description": "The exact messages the operation will act on. Absent for a purge.",
+          "items": {
+            "type": "object",
+            "required": [
+              "bodyHash"
+            ],
+            "properties": {
+              "maritesMessageId": {
+                "$ref": "#/$defs/Uuid"
+              },
+              "providerMessageIdentifier": {
+                "$ref": "#/$defs/ProviderMessageIdentifier"
+              },
+              "bodyHash": {
+                "$ref": "#/$defs/Sha256"
+              }
+            }
+          }
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Shown to the user. Not compared when the token is used."
+        }
+      }
+    },
+    "OperationRecord": {
+      "x-id": "ENT-OperationRecord",
+      "x-store": "marites-database",
+      "x-write": "append-only",
+      "description": "Created when the confirmation token is consumed, before any message is touched (FR-OPR-005). Its state and counts are derived from its transitions and outcome entries; nothing is overwritten.",
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "queueId",
+        "brokerProfileId",
+        "principal",
+        "channel",
+        "idempotencyKey",
+        "parameters",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "kind": {
+          "$ref": "#/$defs/RecordedOperationKind"
+        },
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "brokerProfileId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "principal": {
+          "$ref": "#/$defs/Principal"
+        },
+        "channel": {
+          "$ref": "#/$defs/Channel"
+        },
+        "assistantRequest": {
+          "type": "string",
+          "description": "The request to the assistant that led to this operation, when one did (FR-AI-004)."
+        },
+        "idempotencyKey": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "The confirmed request parameters, without the typed confirmation."
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "OperationTransition": {
+      "x-id": "ENT-OperationTransition",
+      "x-store": "marites-database",
+      "x-write": "append-only",
+      "type": "object",
+      "required": [
+        "operationId",
+        "sequence",
+        "to",
+        "transition",
+        "at"
+      ],
+      "properties": {
+        "operationId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "to": {
+          "type": "string",
+          "x-enum-from": "model/state-machines.yaml#/machines/SM-OPERATION/states"
+        },
+        "transition": {
+          "type": "string",
+          "pattern": "^SM-OPERATION\\.T[0-9]{2}$"
+        },
+        "at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "remainingInQueue": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Purge only: depth read when the run ended."
+        }
+      }
+    },
+    "MessageOutcomeEntry": {
+      "x-id": "ENT-MessageOutcomeEntry",
+      "x-store": "marites-database",
+      "x-write": "append-only",
+      "description": "One entry per outcome change of one message in one operation. The latest entry is the current per-message outcome.",
+      "type": "object",
+      "required": [
+        "operationId",
+        "maritesMessageId",
+        "sequence",
+        "outcome",
+        "transition",
+        "at"
+      ],
+      "properties": {
+        "operationId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "maritesMessageId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcome": {
+          "type": "string",
+          "x-enum-from": "model/state-machines.yaml#/machines/SM-MESSAGE-OUTCOME/states"
+        },
+        "transition": {
+          "type": "string",
+          "pattern": "^SM-MESSAGE-OUTCOME\\.T[0-9]{2}$"
+        },
+        "at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "errorCode": {
+          "type": "string",
+          "pattern": "^ERR-[A-Z]+-[0-9]{3}$"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "object",
+          "description": "Replay and publish: where the message was sent. Shape per provider is owned by model/providers.yaml."
+        }
+      }
+    },
+    "HeldMessage": {
+      "x-id": "ENT-HeldMessage",
+      "x-store": "marites-database",
+      "x-write": "insert-only",
+      "description": "A held message. Becomes audit evidence when its outcome is succeeded or unresolved (DOC-DOMAIN §6).",
+      "type": "object",
+      "required": [
+        "maritesMessageId",
+        "operationId",
+        "queueId",
+        "body",
+        "heldAt"
+      ],
+      "properties": {
+        "maritesMessageId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "operationId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "providerMessageIdentifier": {
+          "$ref": "#/$defs/ProviderMessageIdentifier"
+        },
+        "body": {
+          "$ref": "#/$defs/StoredBody",
+          "description": "The body as read from the queue (replay: before any edit; publish: the body to send)."
+        },
+        "editedBody": {
+          "$ref": "#/$defs/StoredBody",
+          "description": "Replay only: the body after the user's edit (FR-OPR-008)."
+        },
+        "deadLetterReason": {
+          "$ref": "#/$defs/DeadLetterReason"
+        },
+        "nativeReason": {
+          "type": "string"
+        },
+        "heldAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "AuditRecord": {
+      "x-id": "ENT-AuditRecord",
+      "x-store": "marites-database",
+      "x-write": "insert-only",
+      "type": "object",
+      "required": [
+        "id",
+        "at",
+        "principal",
+        "channel",
+        "action",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "principal": {
+          "$ref": "#/$defs/Principal",
+          "description": "For a refused sign-in: the identity provider and subject presented, in 'details'."
+        },
+        "channel": {
+          "$ref": "#/$defs/Channel"
+        },
+        "action": {
+          "$ref": "#/$defs/AuditAction"
+        },
+        "brokerProfileId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "operationId": {
+          "$ref": "#/$defs/Uuid",
+          "description": "For a recorded operation. Its audit evidence is the held messages of that operation (DOC-DOMAIN §6)."
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "succeeded",
+            "refused",
+            "failed",
+            "see_operation"
+          ],
+          "description": "see_operation: a recorded operation, whose result is the final state of the operation record named by operationId (DOC-DOMAIN §4)."
+        },
+        "errorCode": {
+          "type": "string",
+          "pattern": "^ERR-[A-Z]+-[0-9]{3}$"
+        },
+        "assistantRequest": {
+          "type": "string"
+        },
+        "messageCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Peek and recorded operations: how many messages were shown or touched."
+        },
+        "details": {
+          "type": "object",
+          "description": "Action-specific, never a secret and never a body."
+        }
+      }
+    },
+    "AuditAction": {
+      "description": "Machine form of the audited actions listed in FR-AUD-001. specgen check: every action listed there maps to at least one value, and every value maps to one listed action.",
+      "type": "string",
+      "enum": [
+        "sign_in",
+        "sign_in_refused",
+        "sign_out",
+        "break_glass_sign_in",
+        "identity_mapping_change",
+        "broker_profile_change",
+        "preflight",
+        "dead_letter_override_change",
+        "peek",
+        "replay",
+        "discard",
+        "purge",
+        "publish",
+        "capture_change",
+        "archive_settings_change",
+        "ai_settings_change",
+        "delegated_credential_issue",
+        "delegated_credential_revoke",
+        "parameter_change"
+      ]
+    },
+    "IdempotencyEntry": {
+      "x-id": "ENT-IdempotencyEntry",
+      "x-store": "marites-database",
+      "x-write": "insert-only",
+      "type": "object",
+      "required": [
+        "key",
+        "principal",
+        "apiOperation",
+        "requestHash",
+        "responseStatus",
+        "createdAt",
+        "expiresAt"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "principal": {
+          "$ref": "#/$defs/Principal"
+        },
+        "apiOperation": {
+          "type": "string",
+          "description": "The operationId in contract/openapi.yaml."
+        },
+        "requestHash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "responseStatus": {
+          "type": "integer"
+        },
+        "responseBody": {
+          "type": "string"
+        },
+        "operationId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "Rollup": {
+      "x-id": "ENT-Rollup",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "description": "Counts for one queue, one period, one granularity (FR-CAP-003). Rewriting a period replaces it with recomputed totals (INV-009).",
+      "type": "object",
+      "required": [
+        "queueId",
+        "granularity",
+        "periodStart",
+        "periodEnd",
+        "counts",
+        "capturedSeconds"
+      ],
+      "properties": {
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "granularity": {
+          "type": "string",
+          "enum": [
+            "minute",
+            "hour",
+            "day"
+          ],
+          "description": "Stored tiers (DR-013, DOC-ARCH §6)."
+        },
+        "periodStart": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "periodEnd": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "capturedSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How much of the period capture was live. Less than the period length means the counts are incomplete (FR-CAP-007, FR-RPT-003)."
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "in",
+            "out",
+            "deadLettered",
+            "expiredOrDropped",
+            "operatorSent",
+            "operatorRemoved",
+            "depthChange",
+            "unaccounted"
+          ],
+          "properties": {
+            "in": {
+              "$ref": "#/$defs/Count"
+            },
+            "out": {
+              "$ref": "#/$defs/Count"
+            },
+            "deadLettered": {
+              "$ref": "#/$defs/Count"
+            },
+            "expiredOrDropped": {
+              "$ref": "#/$defs/Count"
+            },
+            "operatorSent": {
+              "$ref": "#/$defs/Count"
+            },
+            "operatorRemoved": {
+              "$ref": "#/$defs/Count"
+            },
+            "depthChange": {
+              "$ref": "#/$defs/Count"
+            },
+            "unaccounted": {
+              "$ref": "#/$defs/Count"
+            }
+          }
+        }
+      }
+    },
+    "Count": {
+      "type": "object",
+      "required": [
+        "value",
+        "exactness"
+      ],
+      "properties": {
+        "value": {
+          "type": "integer",
+          "description": "May be negative only for depthChange and unaccounted."
+        },
+        "exactness": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "approximate",
+            "unavailable"
+          ]
+        },
+        "errorRange": {
+          "type": "string",
+          "description": "Required when approximate. Wording owned by model/providers.yaml."
+        },
+        "includesExpiredOrDropped": {
+          "type": "boolean",
+          "description": "Unaccounted count only: true when expired-or-dropped was unavailable and counted as zero (DR-003)."
+        }
+      }
+    },
+    "Setting": {
+      "x-id": "ENT-Setting",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "description": "An Admin-settable parameter or installation setting. Each change is audited.",
+      "type": "object",
+      "required": [
+        "key",
+        "value",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "A PRM- ID, or a setting name from DOC-ARCH."
+        },
+        "value": {},
+        "updatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "updatedBy": {
+          "$ref": "#/$defs/Principal"
+        }
+      }
+    },
+    "ArchiveSettings": {
+      "x-id": "ENT-ArchiveSettings",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "adapter": {
+          "type": "string",
+          "description": "Which archive adapter. v1 has one; the list is owned by DOC-ARCH."
+        },
+        "connection": {
+          "type": "object",
+          "description": "Non-secret settings."
+        },
+        "secretCiphertext": {
+          "$ref": "#/$defs/SecretCiphertext"
+        },
+        "secretReference": {
+          "type": "string"
+        }
+      }
+    },
+    "AiSettings": {
+      "x-id": "ENT-AiSettings",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "shareBodies": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether message bodies may be sent to the AI provider (DR-009, FR-AI-007)."
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "secretCiphertext": {
+          "$ref": "#/$defs/SecretCiphertext"
+        },
+        "secretReference": {
+          "type": "string"
+        }
+      }
+    },
+    "ArchivedMessage": {
+      "x-id": "ENT-ArchivedMessage",
+      "x-store": "message-archive",
+      "x-write": "insert-only",
+      "type": "object",
+      "required": [
+        "maritesMessageId",
+        "queueId",
+        "capturedAt",
+        "body"
+      ],
+      "properties": {
+        "maritesMessageId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "providerMessageIdentifier": {
+          "$ref": "#/$defs/ProviderMessageIdentifier"
+        },
+        "body": {
+          "$ref": "#/$defs/StoredBody"
+        },
+        "deadLetterReason": {
+          "$ref": "#/$defs/DeadLetterReason"
+        },
+        "nativeReason": {
+          "type": "string"
+        }
+      }
+    },
+    "CaptureLedgerEntry": {
+      "x-id": "ENT-CaptureLedgerEntry",
+      "x-store": "marites-database",
+      "x-write": "insert-only",
+      "description": "One observed event, kept for PRM-CAPTURE-LEDGER-WINDOW so that a repeat is not counted again (DR-012).",
+      "type": "object",
+      "required": [
+        "queueId",
+        "key",
+        "kind",
+        "observedAt"
+      ],
+      "properties": {
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "key": {
+          "type": "string",
+          "description": "Provider identity of the event (DOC-ARCH §5.2)."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "in",
+            "operator_sent",
+            "dead_lettered"
+          ]
+        },
+        "maritesMessageId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "observedAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "CounterSample": {
+      "x-id": "ENT-CounterSample",
+      "x-store": "marites-database",
+      "x-write": "insert-only",
+      "description": "One reading of one broker counter for one queue (DR-012).",
+      "type": "object",
+      "required": [
+        "queueId",
+        "counter",
+        "value",
+        "readAt"
+      ],
+      "properties": {
+        "queueId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "counter": {
+          "type": "string",
+          "description": "Which counter, as named in model/providers.yaml counts, or 'depth'."
+        },
+        "value": {
+          "type": "integer"
+        },
+        "readAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    }
+  }
+}

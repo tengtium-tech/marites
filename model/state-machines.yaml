@@ -1,0 +1,269 @@
+# State machines. Owned by DOC-DOMAIN (04-domain-and-data.md).
+# Every state value and every allowed transition is stated here and nowhere else (CONV-003).
+# A transition not listed here is forbidden.
+# Wire enums for these states are generated from this file into contract/openapi.yaml (CONV-004).
+#
+# Fields:
+#   status      Proposed | Decided | Verified (CONV-012)
+#   entity      the ENT- whose field holds the state
+#   field       the field name in model/data/entities.schema.json
+#   initial     the state a new instance starts in
+#   final       states with no transition out of them
+#   states      value -> meaning
+#   transitions id, from (one state or a list), to, trigger, guard (optional), effect (optional)
+
+version: 0.1.0
+
+machines:
+
+  SM-OPERATION:
+    status: Decided
+    entity: ENT-OperationRecord
+    field: state
+    initial: pending
+    final: [completed, partially_completed, unresolved, failed]
+    states:
+      pending: The operation record exists and no message has been touched.
+      running: Messages are being processed.
+      completed: Every message in scope has the outcome succeeded. A purge run that stopped at its cap with every removed message succeeded is completed.
+      partially_completed: At least one message succeeded, at least one did not, and none is unresolved.
+      unresolved: At least one message has the outcome unresolved.
+      failed: No message succeeded and none is unresolved.
+    transitions:
+      - id: SM-OPERATION.T01
+        from: pending
+        to: running
+        trigger: The confirmation token is consumed and processing of the first message begins.
+      - id: SM-OPERATION.T02
+        from: pending
+        to: failed
+        trigger: Processing cannot begin (broker unreachable, queue gone, feature degraded), or Marites restarts and finds the operation still pending.
+        effect: Every message in scope gets the outcome not_attempted.
+      - id: SM-OPERATION.T03
+        from: running
+        to: completed
+        trigger: Processing ends, or reconciliation at restart ends.
+        guard: Every message in scope has the outcome succeeded.
+      - id: SM-OPERATION.T04
+        from: running
+        to: partially_completed
+        trigger: Processing ends, or reconciliation at restart ends.
+        guard: At least one succeeded, at least one failed, skipped or not_attempted, and none unresolved.
+      - id: SM-OPERATION.T05
+        from: running
+        to: unresolved
+        trigger: Processing ends, or reconciliation at restart ends.
+        guard: At least one message has the outcome unresolved.
+      - id: SM-OPERATION.T06
+        from: running
+        to: failed
+        trigger: Processing ends, or reconciliation at restart ends.
+        guard: No message succeeded and none is unresolved.
+
+  SM-MESSAGE-OUTCOME:
+    status: Decided
+    entity: ENT-MessageOutcomeEntry
+    field: outcome
+    initial: pending
+    final: [succeeded, failed, skipped, unresolved, not_attempted]
+    states:
+      pending: The message is in scope and has not been processed.
+      held: The message has been held.
+      succeeded: "The intended effect happened and was confirmed. Discard or purge: the message was removed. Replay: the message was accepted and routed at the destination and removed from the dead-letter queue. Publish: the message was accepted and routed."
+      failed: The intended effect did not happen, and the message is unchanged on the broker.
+      skipped: The message was not found in the queue, or its body hash no longer matched, so it was not acted on.
+      unresolved: Marites cannot tell whether the intended effect happened.
+      not_attempted: The operation ended before this message was processed.
+    transitions:
+      - id: SM-MESSAGE-OUTCOME.T01
+        from: pending
+        to: held
+        trigger: The message is read from the queue and stored as an ENT-HeldMessage. Storing it is also storing its audit evidence (DOC-DOMAIN §6).
+      - id: SM-MESSAGE-OUTCOME.T02
+        from: pending
+        to: skipped
+        trigger: The message is not found, or its provider message identifier is found with a different body hash.
+      - id: SM-MESSAGE-OUTCOME.T03
+        from: pending
+        to: failed
+        trigger: The body exceeds PRM-BODY-MAX-BYTES, or the hold (and so the audit evidence) cannot be stored.
+        effect: The message is left unchanged on the broker. A failed hold also stops the operation (FR-OPR-006).
+      - id: SM-MESSAGE-OUTCOME.T04
+        from: pending
+        to: not_attempted
+        trigger: The operation stops or is ended by reconciliation before this message is processed.
+      - id: SM-MESSAGE-OUTCOME.T05
+        from: held
+        to: succeeded
+        trigger: The broker confirms the intended effect, and the audit evidence is stored.
+      - id: SM-MESSAGE-OUTCOME.T06
+        from: held
+        to: failed
+        trigger: The broker refuses the command, or the destination routes the message nowhere.
+        effect: The message is left unchanged on the broker.
+      - id: SM-MESSAGE-OUTCOME.T07
+        from: held
+        to: unresolved
+        trigger: A command was issued and its effect cannot be confirmed (no broker confirmation, connection lost, or a replay was sent but its removal from the dead-letter queue was not confirmed), including when reconciliation at restart cannot establish the effect.
+
+  SM-CONFIRMATION-TOKEN:
+    status: Decided
+    entity: ENT-ConfirmationToken
+    field: state
+    initial: issued
+    final: [consumed, expired]
+    states:
+      issued: Issued by a dry run and not yet used.
+      consumed: Used once by the matching recorded operation. It cannot be used again.
+      expired: PRM-CONFIRM-TOKEN-TTL passed while it was issued.
+    transitions:
+      - id: SM-CONFIRMATION-TOKEN.T01
+        from: issued
+        to: consumed
+        trigger: A request presents it with matching user, channel ui, queue, operation, parameters, typed confirmation and observed state.
+        effect: The operation record and the operation's audit record are created in the same step (SM-OPERATION initial state).
+      - id: SM-CONFIRMATION-TOKEN.T02
+        from: issued
+        to: expired
+        trigger: PRM-CONFIRM-TOKEN-TTL passes.
+    notes: A presentation that does not match is refused (ERR-OPR-001, ERR-OPR-005, ERR-OPR-006 or ERR-IAM-003) and does not change the state.
+
+  SM-BROKER-READINESS:
+    status: Decided
+    entity: ENT-BrokerProfile
+    field: readiness
+    initial: unchecked
+    final: []
+    states:
+      unchecked: No preflight has run since the profile was created or its credentials were last entered.
+      ready: The last preflight passed every check.
+      degraded: The last preflight failed at least one check. The features those checks name are degraded features.
+      unreachable: The broker could not be reached at the last attempt.
+      credentials_required: The stored secret cannot be used, because the master key cannot decrypt it or the broker rejects it.
+    transitions:
+      - id: SM-BROKER-READINESS.T01
+        from: [unchecked, ready, degraded, unreachable]
+        to: ready
+        trigger: A preflight passes every check.
+      - id: SM-BROKER-READINESS.T02
+        from: [unchecked, ready, degraded, unreachable]
+        to: degraded
+        trigger: A preflight fails at least one check while the broker is reachable and accepts the credentials.
+      - id: SM-BROKER-READINESS.T03
+        from: [unchecked, ready, degraded]
+        to: unreachable
+        trigger: A preflight or any request cannot reach the broker.
+      - id: SM-BROKER-READINESS.T04
+        from: [unchecked, ready, degraded, unreachable]
+        to: credentials_required
+        trigger: At startup the master key cannot decrypt the stored secret, or the broker rejects the stored credentials.
+      - id: SM-BROKER-READINESS.T05
+        from: credentials_required
+        to: unchecked
+        trigger: An Admin enters the credentials again.
+        effect: A preflight runs.
+
+  SM-CAPTURE:
+    status: Decided
+    entity: ENT-QueueSetting
+    field: captureState
+    initial: "off"
+    final: []
+    states:
+      "off": Capture of this queue is off.
+      starting: Capture was turned on and has not yet made progress.
+      live: Capture is making progress.
+      stale: Capture has made no progress for longer than PRM-CAPTURE-STALE-AFTER while the broker reports messages entering the queue.
+      unavailable: Capture cannot run, because the broker is unreachable or the capture preflight check fails.
+    transitions:
+      - id: SM-CAPTURE.T01
+        from: "off"
+        to: starting
+        trigger: An Admin turns capture on while the capture preflight check passes (FR-CAP-001).
+      - id: SM-CAPTURE.T02
+        from: [starting, stale]
+        to: live
+        trigger: Capture makes progress.
+      - id: SM-CAPTURE.T03
+        from: [starting, live]
+        to: stale
+        trigger: No progress for longer than PRM-CAPTURE-STALE-AFTER while the broker reports messages entering the queue.
+      - id: SM-CAPTURE.T04
+        from: [starting, live, stale]
+        to: unavailable
+        trigger: The broker becomes unreachable, or the capture preflight check fails.
+      - id: SM-CAPTURE.T05
+        from: unavailable
+        to: starting
+        trigger: The broker is reachable and the capture preflight check passes.
+      - id: SM-CAPTURE.T06
+        from: [starting, live, stale, unavailable]
+        to: "off"
+        trigger: An Admin turns capture off, or the broker profile is deleted.
+
+  SM-ARCHIVING:
+    status: Decided
+    entity: ENT-QueueSetting
+    field: archivingState
+    initial: "off"
+    final: []
+    states:
+      "off": Bodies of this queue's captured messages are not archived.
+      "on": Bodies are archived.
+      paused_full: Archiving is paused because the message archive reached PRM-ARCHIVE-MAX-BYTES. Counting continues.
+      paused_unreachable: Archiving is paused because the message archive cannot be reached. Counting continues.
+    transitions:
+      - id: SM-ARCHIVING.T01
+        from: "off"
+        to: "on"
+        trigger: An Admin turns archiving on for a captured queue while the message archive is on (FR-STO-003).
+      - id: SM-ARCHIVING.T02
+        from: "on"
+        to: paused_full
+        trigger: The message archive reaches PRM-ARCHIVE-MAX-BYTES.
+      - id: SM-ARCHIVING.T03
+        from: paused_full
+        to: "on"
+        trigger: The message archive falls below PRM-ARCHIVE-MAX-BYTES.
+      - id: SM-ARCHIVING.T04
+        from: ["on", paused_full]
+        to: paused_unreachable
+        trigger: A write to the message archive fails because it cannot be reached.
+      - id: SM-ARCHIVING.T05
+        from: paused_unreachable
+        to: "on"
+        trigger: The message archive can be reached again.
+      - id: SM-ARCHIVING.T06
+        from: ["on", paused_full, paused_unreachable]
+        to: "off"
+        trigger: An Admin turns archiving off for the queue, turns the message archive off, or turns capture off.
+
+  SM-SESSION:
+    status: Decided
+    entity: ENT-Session
+    field: state
+    initial: active
+    final: [ended, expired, revoked]
+    states:
+      active: The session can be used.
+      ended: The user signed out.
+      expired: PRM-SESSION-MAX-AGE passed.
+      revoked: The user's identity mapping was removed.
+    transitions:
+      - {id: SM-SESSION.T01, from: active, to: ended, trigger: The user signs out.}
+      - {id: SM-SESSION.T02, from: active, to: expired, trigger: PRM-SESSION-MAX-AGE passes.}
+      - {id: SM-SESSION.T03, from: active, to: revoked, trigger: An Admin removes the user's identity mapping.}
+
+  SM-DELEGATED-CREDENTIAL:
+    status: Decided
+    entity: ENT-DelegatedCredential
+    field: state
+    initial: active
+    final: [revoked, expired]
+    states:
+      active: The credential can be used.
+      revoked: The user or an Admin revoked it, or the user's identity mapping was removed.
+      expired: PRM-DELEGATED-CREDENTIAL-MAX-AGE passed.
+    transitions:
+      - {id: SM-DELEGATED-CREDENTIAL.T01, from: active, to: revoked, trigger: The user or an Admin revokes it, or an Admin removes the user's identity mapping.}
+      - {id: SM-DELEGATED-CREDENTIAL.T02, from: active, to: expired, trigger: PRM-DELEGATED-CREDENTIAL-MAX-AGE passes.}

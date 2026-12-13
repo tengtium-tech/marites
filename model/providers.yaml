@@ -1,0 +1,397 @@
+# Providers: capability matrix, counting sources, permission table and provider shapes.
+# Owned by DOC-PROVIDERS (05-providers.md). Every value here is stated nowhere else (CONV-003).
+# Mechanism terms (shadow queue, requeue, publisher confirm, delivery limit) are allowed in this file.
+# Every capability row and permission row states its own status (CONV-012). Other sections take the status of DOC-PROVIDERS.
+
+version: 0.1.0
+
+# ---------------------------------------------------------------- providers
+providers:
+  rabbitmq:          {code: RMQ, displayName: RabbitMQ,          stage: S1, supportedVersions: "3.13.x and 4.x"}
+  azure_service_bus: {code: ASB, displayName: Azure Service Bus, stage: S6, supportedVersions: "Standard and Premium tiers"}
+  google_pubsub:     {code: GPS, displayName: Google Pub/Sub,    stage: S7, supportedVersions: "current GA API"}
+
+# ---------------------------------------------------------------- features
+# A feature can be on, degraded or not supported per broker profile (FR-BRK-004, FR-CMN-001).
+features:
+  metadata: Live queue metadata and dead-letter queue recognition (FR-QUE-001, FR-QUE-003).
+  peek:     Peek (FR-MSG-001).
+  discard:  Discard (FR-OPR-009).
+  replay:   Replay (FR-OPR-007, FR-OPR-010).
+  purge:    Purge (FR-OPR-012).
+  publish:  Publish (FR-OPR-017).
+  capture:  Capture and counting (the FR-CAP requirements), and archiving of captured bodies.
+
+# ---------------------------------------------------------------- dead-letter reasons
+# Normalised values. Each provider maps its own text to one value and keeps the text as the native reason.
+deadLetterReasons:
+  rejected:       A consumer refused the message without returning it to the queue.
+  expired:        The message's time to live passed.
+  overflow:       The queue was full and pushed the message out.
+  delivery_limit: The message was delivered more times than the queue allows.
+  application:    The consuming application dead-lettered it explicitly, with its own reason.
+  other:          Any reason the provider gives that no value above covers.
+
+deadLetterReasonMapping:
+  rabbitmq:          {rejected: rejected, expired: expired, maxlen: overflow, delivery_limit: delivery_limit, "*": other}
+  azure_service_bus: {MaxDeliveryCountExceeded: delivery_limit, TTLExpiredException: expired, HeaderSizeExceeded: other, "*": application}
+  google_pubsub:     {"*": delivery_limit}
+
+# ---------------------------------------------------------------- connection (non-secret) and secrets
+connection:
+  rabbitmq:
+    fields:
+      amqpUri:        {required: true,  description: "amqp:// or amqps:// URI without user or password"}
+      managementUri:  {required: true,  description: "Base URL of the management HTTP API"}
+      vhost:          {required: true,  description: "Virtual host; '/' for the default"}
+      tlsCaBundlePem: {required: false}
+    secretKinds:
+      basic: {fields: [amqpUsername, amqpPassword, managementUsername, managementPassword], note: "The AMQP user and the management user may be different users."}
+  azure_service_bus:
+    fields:
+      namespace:      {required: true, description: "Fully qualified namespace, e.g. example.servicebus.windows.net"}
+      subscriptionId: {required: false, description: "Azure subscription, for metrics"}
+      resourceGroup:  {required: false, description: "For metrics"}
+    secretKinds:
+      sas_key:                 {fields: [keyName, key]}
+      entra_service_principal: {fields: [tenantId, clientId, clientSecret]}
+      managed_identity:        {fields: [], note: "No secret is stored; the identity of the Marites host is used."}
+  google_pubsub:
+    fields:
+      projectId: {required: true}
+    secretKinds:
+      service_account_json: {fields: [json]}
+      workload_identity:    {fields: [], note: "No secret is stored; the identity of the Marites host is used."}
+
+# ---------------------------------------------------------------- queue coordinates
+# Canonical coordinates feed the queue id (DOC-DOMAIN §3). Each part is percent-encoded (RFC 3986, upper-case hex).
+coordinates:
+  rabbitmq:          {fields: [vhost, queue],                     canonical: "vhost=<vhost>;queue=<queue>"}
+  azure_service_bus: {fields: [entityPath, subqueue],             canonical: "entity=<queue, or topic/Subscriptions/subscription>;subqueue=<none|deadletter>"}
+  google_pubsub:     {fields: [subscription],                     canonical: "subscription=<subscription id>"}
+
+destinations:
+  rabbitmq:          {fields: [exchange, routingKey], note: "The default exchange is the empty string."}
+  azure_service_bus: {fields: [entityPath], note: "A queue or a topic."}
+  google_pubsub:     {fields: [topic]}
+
+providerMessageIdentifier:
+  rabbitmq:          {fields: [messageId, deliveryTag], note: "messageId is set by the publisher and may be absent. deliveryTag is valid only on the channel that received the message."}
+  azure_service_bus: {fields: [messageId, sequenceNumber], note: "sequenceNumber is unique per entity and always present."}
+  google_pubsub:     {fields: [messageId, ackId], note: "messageId is unique per topic and always present. ackId is valid for one delivery."}
+
+# ---------------------------------------------------------------- dead-letter queue recognition (FR-QUE-003)
+deadLetterQueueRule:
+  rabbitmq: >-
+    A queue is a dead-letter queue when it is bound to an exchange that some other queue on the same vhost
+    names as its dead-letter exchange, by the x-dead-letter-exchange argument or by a policy's
+    dead-letter-exchange key, and the binding matches that queue's dead-letter routing key
+    (x-dead-letter-routing-key if set, otherwise any routing key the original queue receives).
+  azure_service_bus: Every entity's dead-letter subqueue ($deadletterqueue) is a dead-letter queue. Nothing else is.
+  google_pubsub: >-
+    A subscription is a dead-letter queue when its topic is named as deadLetterPolicy.deadLetterTopic by some
+    other subscription in the project.
+
+noDeadLetterRouting:
+  rabbitmq: The queue has neither an x-dead-letter-exchange argument nor a policy that sets dead-letter-exchange.
+  azure_service_bus: Never; every entity has a dead-letter subqueue.
+  google_pubsub: The subscription has no deadLetterPolicy.
+
+# ---------------------------------------------------------------- queue identity hash (DOC-DOMAIN §5)
+# The settings that change which operations are safe. A change in any of them refuses a confirmation token (ERR-OPR-006).
+identityHashSettings:
+  rabbitmq:          [queue type, effective delivery limit (argument or policy), effective dead-letter exchange]
+  azure_service_bus: [requiresSession, maxDeliveryCount, entity status]
+  google_pubsub:     [deadLetterPolicy, enableExactlyOnceDelivery, filter]
+
+# ---------------------------------------------------------------- marker property (DR-006, FR-OPR-018)
+# The one property Marites adds to every message it sends by replay or publish. Its value is the operation id.
+markerProperty:
+  rabbitmq:          {kind: header,               name: x-marites-operation-id}
+  azure_service_bus: {kind: application property, name: x-marites-operation-id}
+  google_pubsub:     {kind: attribute,            name: marites-operation-id}
+
+# ---------------------------------------------------------------- live metadata (FR-QUE-001)
+metadata:
+  rabbitmq:          {depth: reported, consumers: reported, unacknowledged: reported, rates: reported, source: management API}
+  azure_service_bus: {depth: reported, consumers: not_reported, unacknowledged: not_reported, rates: reported, source: "entity runtime properties; rates from Azure Monitor metrics (one-minute delay)"}
+  google_pubsub:     {depth: reported, consumers: not_reported, unacknowledged: not_reported, rates: reported, source: "Cloud Monitoring metrics (about one-minute delay)"}
+
+# ---------------------------------------------------------------- limits
+limits:
+  rabbitmq:          {maxBodyBytes: "the broker's max_message_size; 128 MiB by default on 3.13, 16 MiB on 4.x"}
+  azure_service_bus: {maxBodyBytes: "256 KiB on Standard; up to 100 MiB on Premium"}
+  google_pubsub:     {maxBodyBytes: "10 MB"}
+
+# ---------------------------------------------------------------- return safety
+# Whether returning a message to the queue (requeue, abandon, nack) can change it beyond its position.
+# FR-OPR-011 refuses peek, discard, replay and purge on a queue marked unsafe (DR-004, DR-007).
+returnSafety:
+  rabbitmq:
+    safe: [classic queues]
+    unsafe: [quorum queues]
+    notSupported: [streams]
+    rule: >-
+      Quorum queues stay unsafe until the quorum measurement case in DOC-VERIFY passes on RabbitMQ 3.13 and 4.x
+      with the dead-letter exchange set by argument and by policy. Its result may change this row by a DR.
+  azure_service_bus:
+    safe: [dead-letter subqueues]
+    unsafe: [queues and subscriptions, because abandon increases the delivery count towards maxDeliveryCount]
+  google_pubsub:
+    safe: [subscriptions without a deadLetterPolicy]
+    unsafe: [subscriptions with a deadLetterPolicy, because a nack counts as a delivery attempt]
+
+# ---------------------------------------------------------------- capability matrix
+# support: "yes" | conditional | no.  needsReturn: whether the operation returns messages to the queue.
+# reconcile: what shows, after a restart, that an effect happened (DOC-DOMAIN §4). Anything else is unresolved.
+capabilities:
+
+  # ---- RabbitMQ
+  - id: PCAP-RMQ-metadata
+    status: Decided
+    support: "yes"
+    mechanism: Management HTTP API (queues, bindings, policies, permissions).
+  - id: PCAP-RMQ-peek
+    status: Decided
+    support: conditional
+    condition: The queue is return-safe (returnSafety.rabbitmq).
+    needsReturn: true
+    mechanism: basic.get without auto-ack for up to the limit, then basic.nack with requeue for all of them together, so each message is read once.
+    notes: The read messages are unavailable to other consumers until they are returned, and are marked redelivered.
+  - id: PCAP-RMQ-discard
+    status: Decided
+    support: conditional
+    condition: The queue is return-safe (DR-007).
+    needsReturn: "for non-selected messages read past, and for a failed hold"
+    mechanism: basic.get until each selected message is found and matched; hold; basic.ack the selected; basic.nack with requeue the others.
+    reconcile: "A held message found again in the queue (where peek is allowed) is failed. Otherwise unresolved."
+  - id: PCAP-RMQ-replay
+    status: Decided
+    support: conditional
+    condition: The dead-letter queue is return-safe (DR-004).
+    needsReturn: "for a message whose send fails, and for non-head selection"
+    mechanism: "basic.get; hold; basic.publish with mandatory set on a confirm channel; on publisher confirm without basic.return, basic.ack the source; on basic.return, the outcome is failed and the source is returned with basic.nack requeue."
+    destination: "The first x-death entry's exchange and routing key, unless the user chooses a destination."
+    reconcile: "A publisher confirm recorded before the stop shows the send. A source ack is never confirmed by AMQP, so a sent message whose removal was not recorded is unresolved."
+  - id: PCAP-RMQ-purge
+    status: Decided
+    support: conditional
+    condition: The queue is return-safe (DR-007).
+    needsReturn: "for a failed hold"
+    mechanism: basic.get; hold; basic.ack, one message at a time, up to the purge parameters. queue.purge is never used.
+    reconcile: A held message whose ack was not recorded is unresolved.
+  - id: PCAP-RMQ-publish
+    status: Decided
+    support: "yes"
+    mechanism: basic.publish with mandatory set on a confirm channel.
+    reconcile: A publisher confirm recorded before the stop shows the send; otherwise unresolved.
+  - id: PCAP-RMQ-capture
+    status: Decided
+    support: conditional
+    condition: The broker profile passes the capture preflight checks.
+    mechanism: >-
+      A shadow queue per captured queue, named marites.capture.<queue id>, with x-max-length and x-message-ttl set,
+      bound to every exchange binding of the captured queue; and a shadow queue bound to the captured queue's
+      dead-letter exchange for the dead-lettered count.
+    notes: Messages published to the default exchange straight to the queue cannot be copied by a binding. They are not observed, and show in the unaccounted count.
+  - {id: PCAP-RMQ-streams, status: Decided, support: "no", notes: "Stream queues get metadata only in v1. Every other feature is not supported."}
+
+  # ---- Azure Service Bus
+  - {id: PCAP-ASB-metadata, status: Decided, support: "yes", mechanism: "Administration client runtime properties; Azure Monitor metrics for rates."}
+  - id: PCAP-ASB-peek
+    status: Decided
+    support: "yes"
+    needsReturn: false
+    mechanism: Native peek by sequence number. Changes nothing.
+  - id: PCAP-ASB-discard
+    status: Decided
+    support: conditional
+    condition: The queue is return-safe, which for Service Bus means a dead-letter subqueue (DR-007). Not supported on session-enabled entities in v1.
+    needsReturn: "for non-selected messages read past, and for a failed hold"
+    mechanism: Receive in peek-lock until each selected sequence number is found; hold; complete the selected; abandon the others.
+    reconcile: "A held message found again by peek is failed. Otherwise unresolved."
+  - id: PCAP-ASB-replay
+    status: Decided
+    support: conditional
+    condition: Not supported on session-enabled entities in v1.
+    needsReturn: "only for a message whose send fails, and for non-head selection"
+    mechanism: Receive from the dead-letter subqueue in peek-lock; hold; send to the parent entity (or the chosen destination); on send success, complete the source.
+    destination: The entity that owns the dead-letter subqueue, unless the user chooses a destination.
+    notes: A send to a topic with no matching subscription succeeds and the message is dropped. Marites cannot report it as not routed (FR-OPR-007.AC2 does not hold for topics).
+    reconcile: A recorded send acknowledgement shows the send. A held message found again by peek was not removed.
+  - id: PCAP-ASB-purge
+    status: Decided
+    support: conditional
+    condition: The queue is return-safe, which for Service Bus means a dead-letter subqueue (DR-007). Not supported on session-enabled entities in v1.
+    needsReturn: "for a failed hold"
+    mechanism: Receive in peek-lock; hold; complete, one message at a time. Receive-and-delete mode is never used.
+    reconcile: A held message found again by peek is failed. Otherwise unresolved.
+  - id: PCAP-ASB-publish
+    status: Decided
+    support: "yes"
+    mechanism: Send to the queue or topic.
+    notes: Same topic caveat as replay.
+  - id: PCAP-ASB-capture
+    status: Decided
+    support: conditional
+    condition: "Topic subscriptions only. A plain queue cannot be copied without consuming from it: its counts come from broker metrics only, and its bodies cannot be archived."
+    mechanism: A shadow subscription per captured subscription, named marites-capture-<queue id>, on the same topic with the same filter and a message time to live.
+
+  # ---- Google Pub/Sub
+  - {id: PCAP-GPS-metadata, status: Decided, support: "yes", mechanism: "Pub/Sub admin API; Cloud Monitoring metrics."}
+  - id: PCAP-GPS-peek
+    status: Decided
+    support: conditional
+    condition: The subscription is return-safe (returnSafety.google_pubsub).
+    needsReturn: true
+    mechanism: Pull without ack, then modifyAckDeadline to 0 for each message.
+    notes: Pub/Sub has no native peek. Read messages are unavailable to other subscribers until their deadline is reset, and ordering is not kept.
+  - id: PCAP-GPS-discard
+    status: Decided
+    support: conditional
+    condition: The subscription is return-safe (DR-007).
+    needsReturn: "for non-selected messages read past, and for a failed hold"
+    mechanism: Pull until each selected messageId is found; hold; acknowledge the selected; modifyAckDeadline 0 for the others.
+    reconcile: Unresolved unless an acknowledgement was confirmed (exactly-once delivery subscriptions) and recorded.
+  - id: PCAP-GPS-replay
+    status: Decided
+    support: conditional
+    condition: The dead-letter subscription is return-safe (DR-004).
+    needsReturn: "for a message whose send fails"
+    mechanism: Pull from the dead-letter subscription; hold; publish to the original topic and wait for its message id; acknowledge the source.
+    destination: The topic of the subscription named in the CloudPubSubDeadLetterSourceSubscription attribute, unless the user chooses a destination.
+    notes: Publishing to the original topic delivers the message to every subscription of that topic, not only to the one it failed on. The dry run names them all (DR-005, FR-OPR-001.AC3).
+    reconcile: A recorded publish message id shows the send. An acknowledgement is shown only on exactly-once delivery subscriptions.
+  - id: PCAP-GPS-purge
+    status: Decided
+    support: conditional
+    condition: The subscription is return-safe (DR-007).
+    needsReturn: "for a failed hold"
+    mechanism: Pull; hold; acknowledge, one message at a time. Seek is never used (NG-008).
+    reconcile: As for discard.
+  - id: PCAP-GPS-publish
+    status: Decided
+    support: "yes"
+    mechanism: Publish to the topic and wait for its message id.
+    notes: A topic with no subscription accepts the message and drops it. Marites cannot report it as not routed.
+  - id: PCAP-GPS-capture
+    status: Decided
+    support: "yes"
+    mechanism: A shadow subscription per captured subscription, named marites-capture-<queue id>, on the same topic with the same filter, plus a shadow subscription on its dead-letter topic.
+
+# ---------------------------------------------------------------- counts (FR-CAP-003, FR-CAP-006, DOC-DOMAIN §7)
+# source: observed | broker-reported | unavailable.  exactness: exact | approximate | unavailable.
+# acceptedError: the error the PO accepts for an approximate count. Until measured, it names the DOC-VERIFY case whose first recorded run sets it (DR-022).
+counts:
+  rabbitmq:
+    in:               {source: observed,        exactness: exact,       note: "Exact for messages routed through exchange bindings. Default-exchange publishes are not observed (PCAP-RMQ-capture). A minute with two identical redelivered copies that carry no message id is marked approximate (DOC-ARCH §5.2; DR-018)."}
+    out:              {source: broker-reported, exactness: approximate, acceptedError: "set from TC-CAP-901", note: "Queue ack counter from the management API, minus Marites's own acknowledgements."}
+    deadLettered:     {source: observed,        exactness: exact,       note: "Copies on the dead-letter exchange whose x-death names this queue."}
+    expiredOrDropped: {source: unavailable,     exactness: unavailable, note: "RabbitMQ reports no per-queue counter. See DR-003."}
+    depthChange:      {source: broker-reported, exactness: approximate, acceptedError: "set from TC-CAP-901"}
+  azure_service_bus:
+    in:               {source: "observed (topic subscriptions) or broker-reported (queues)", exactness: "exact (topic subscriptions) or approximate (queues)", acceptedError: "set from TC-CAP-902"}
+    out:              {source: broker-reported, exactness: approximate, acceptedError: "set from TC-CAP-902", note: "CompletedMessages metric."}
+    deadLettered:     {source: broker-reported, exactness: approximate, acceptedError: "set from TC-CAP-902", note: "DeadletteredMessages metric, or dead-letter subqueue count change."}
+    expiredOrDropped: {source: unavailable,     exactness: unavailable, note: "Expired messages without dead-lettering on expiry are not counted by the broker. See DR-003."}
+    depthChange:      {source: broker-reported, exactness: approximate, acceptedError: "set from TC-CAP-902"}
+  google_pubsub:
+    in:               {source: observed,        exactness: exact,       note: "De-duplicated by messageId, because delivery is at least once."}
+    out:              {source: broker-reported, exactness: approximate, acceptedError: "set from TC-CAP-903", note: "subscription/ack_message_count metric, minus Marites's own acknowledgements."}
+    deadLettered:     {source: observed,        exactness: exact,       note: "Copies on the dead-letter topic whose source-subscription attribute names this subscription."}
+    expiredOrDropped: {source: unavailable,     exactness: unavailable, note: "Messages past the subscription's retention are not counted. See DR-003."}
+    depthChange:      {source: broker-reported, exactness: approximate, acceptedError: "set from TC-CAP-903", note: "subscription/num_undelivered_messages."}
+  allProviders:
+    operatorSent:     {source: observed, exactness: exact, note: "From per-message outcomes; capture recognises these messages by markerProperty (DR-006)."}
+    operatorRemoved:  {source: observed, exactness: exact, note: "From per-message outcomes (DR-002)."}
+
+# ---------------------------------------------------------------- permission table (FR-BRK-003)
+# One preflight check per row. A failed row degrades exactly the features it lists.
+permissions:
+
+  - id: PERM-RMQ-001
+    status: Decided
+    grant: Management API access with the user tag `monitoring`
+    scope: The broker
+    features: [metadata]
+    check: The management user can read queues, bindings, exchanges and policies on the vhost.
+  - id: PERM-RMQ-002
+    status: Decided
+    grant: "`read` permission matching each queue Marites reads from"
+    scope: The vhost
+    features: [peek, discard, replay, purge]
+    check: The AMQP user's read pattern matches the queues listed.
+  - id: PERM-RMQ-003
+    status: Decided
+    grant: "`write` permission matching each exchange Marites sends to"
+    scope: The vhost
+    features: [replay, publish]
+    check: The AMQP user's write pattern matches the destination exchanges, including the dead-letter sources.
+  - id: PERM-RMQ-004
+    status: Decided
+    grant: "`configure`, `write` and `read` matching `^marites\\.`"
+    scope: The vhost
+    features: [capture]
+    check: The AMQP user can declare, bind, consume from and delete a temporary queue named marites.preflight.<random>.
+  - id: PERM-RMQ-005
+    status: Decided
+    grant: "`read` permission matching each exchange that routes to a captured queue, and each dead-letter exchange"
+    scope: The vhost
+    features: [capture]
+    check: The AMQP user's read pattern matches those exchanges, so the shadow queue can be bound to them.
+
+  - id: PERM-ASB-001
+    status: Decided
+    grant: "Manage rights (SAS Manage claim, or the Azure Service Bus Data Owner role)"
+    scope: The namespace
+    features: [metadata, capture]
+    check: Marites can read entity runtime properties and create and delete a temporary subscription named marites-preflight-<random>.
+  - id: PERM-ASB-002
+    status: Decided
+    grant: "Listen rights (SAS Listen claim, or the Azure Service Bus Data Receiver role)"
+    scope: The entities Marites reads from
+    features: [peek, discard, replay, purge, capture]
+    check: Marites can peek one message from a listed entity.
+  - id: PERM-ASB-003
+    status: Decided
+    grant: "Send rights (SAS Send claim, or the Azure Service Bus Data Sender role)"
+    scope: The entities Marites sends to
+    features: [replay, publish]
+    check: The credential holds the Send claim or role on the namespace or the destination.
+  - id: PERM-ASB-004
+    status: Decided
+    grant: The Monitoring Reader role
+    scope: The namespace resource
+    features: [metadata, capture]
+    check: Marites can read the IncomingMessages metric of the namespace.
+
+  - id: PERM-GPS-001
+    status: Decided
+    grant: "`roles/pubsub.viewer`"
+    scope: The project
+    features: [metadata]
+    check: Marites can list topics and subscriptions.
+  - id: PERM-GPS-002
+    status: Decided
+    grant: "`roles/pubsub.subscriber`"
+    scope: The subscriptions Marites reads from
+    features: [peek, discard, replay, purge]
+    check: The service account holds pubsub.subscriptions.consume on a listed subscription (testIamPermissions).
+  - id: PERM-GPS-003
+    status: Decided
+    grant: "`roles/pubsub.publisher`"
+    scope: The topics Marites sends to
+    features: [replay, publish]
+    check: The service account holds pubsub.topics.publish on the destination topics (testIamPermissions).
+  - id: PERM-GPS-004
+    status: Decided
+    grant: "`pubsub.subscriptions.create` and `pubsub.subscriptions.delete` on the project, and `pubsub.topics.attachSubscription` on the captured topics"
+    scope: The project and the captured topics
+    features: [capture]
+    check: Marites can create and delete a temporary subscription named marites-preflight-<random>.
+  - id: PERM-GPS-005
+    status: Decided
+    grant: "`roles/monitoring.viewer`"
+    scope: The project
+    features: [metadata, capture]
+    check: Marites can read the subscription/num_undelivered_messages metric.

@@ -1,0 +1,1435 @@
+openapi: 3.1.0
+# Owned by DOC-API (07-api.md). Conventions that apply to every operation are in 07-api.md and are not repeated per operation.
+# Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
+info:
+  title: Marites API
+  version: 0.1.0
+  description: >-
+    The HTTP contract every Marites backend implements and every frontend is generated from.
+    Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.
+servers:
+  - url: /api/v1
+
+tags:
+  - {name: Auth}
+  - {name: Capabilities}
+  - {name: Brokers}
+  - {name: Queues}
+  - {name: Messages}
+  - {name: Operations}
+  - {name: Audit}
+  - {name: Counts}
+  - {name: Settings}
+  - {name: Identity}
+  - {name: Assistant}
+
+security:
+  - session: []
+  - delegated: []
+
+paths:
+
+  # ------------------------------------------------------------------ auth
+  /auth/options:
+    get:
+      operationId: listSignInOptions
+      tags: [Auth]
+      security: []
+      summary: Which sign-in methods are enabled (FR-IAM-001)
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/SignInOptions'}}}}
+  /auth/sign-in/start:
+    post:
+      operationId: startSignIn
+      tags: [Auth]
+      security: []
+      summary: Get a nonce to pass to the identity provider (SEC-001)
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/SignInStart'}}}}
+  /auth/sign-in:
+    post:
+      operationId: signIn
+      tags: [Auth]
+      security: []
+      summary: Exchange an identity-provider ID token for a session (FR-IAM-001, FR-IAM-002)
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/SignInRequest'}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: Signed in. Sets the session cookie.
+          headers: {Set-Cookie: {schema: {type: string}}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/Session'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /auth/break-glass:
+    post:
+      operationId: signInWithBreakGlass
+      tags: [Auth]
+      security: []
+      summary: Sign in as the break-glass admin (FR-IAM-006)
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/BreakGlassRequest'}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: Signed in. Sets the session cookie.
+          headers: {Set-Cookie: {schema: {type: string}}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/Session'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /auth/session:
+    get:
+      operationId: getSession
+      tags: [Auth]
+      security: [{session: []}]
+      summary: The current session
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Session'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /auth/sign-out:
+    post:
+      operationId: signOut
+      tags: [Auth]
+      security: [{session: []}]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '204': {description: Signed out}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ capabilities
+  /capabilities:
+    get:
+      operationId: getCapabilities
+      tags: [Capabilities]
+      summary: What the caller may do, and what this backend supports (FR-CMN-002)
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Capabilities'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ brokers
+  /brokers:
+    get:
+      operationId: listBrokerProfiles
+      tags: [Brokers]
+      parameters:
+        - {name: environment, in: query, schema: {type: string}}
+        - {name: provider, in: query, schema: {$ref: '#/components/schemas/Provider'}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/BrokerProfile'}}}}}
+        default: {$ref: '#/components/responses/Problem'}
+    post:
+      operationId: createBrokerProfile
+      tags: [Brokers]
+      summary: Check the broker, then save the profile (FR-BRK-002)
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/CreateBrokerProfile'}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '201':
+          description: Saved. The preflight result is included; it may contain failing checks (FR-BRK-002.AC3).
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/BrokerProfileWithPreflight'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /brokers/{brokerId}:
+    parameters: [{$ref: '#/components/parameters/BrokerId'}]
+    get:
+      operationId: getBrokerProfile
+      tags: [Brokers]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: OK
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/BrokerProfile'}}}
+        default: {$ref: '#/components/responses/Problem'}
+    patch:
+      operationId: updateBrokerProfile
+      tags: [Brokers]
+      parameters: [{$ref: '#/components/parameters/IfMatch'}, {$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/UpdateBrokerProfile'}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: Updated
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/BrokerProfile'}}}
+        default: {$ref: '#/components/responses/Problem'}
+    delete:
+      operationId: deleteBrokerProfile
+      tags: [Brokers]
+      parameters: [{$ref: '#/components/parameters/IfMatch'}, {$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '204': {description: Deleted}
+        default: {$ref: '#/components/responses/Problem'}
+  /brokers/{brokerId}/secret:
+    parameters: [{$ref: '#/components/parameters/BrokerId'}]
+    put:
+      operationId: setBrokerSecret
+      tags: [Brokers]
+      summary: Enter or replace the broker's secret (SM-BROKER-READINESS.T05)
+      parameters: [{$ref: '#/components/parameters/IfMatch'}, {$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/SecretInput'}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: Stored; a preflight has run.
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/BrokerProfileWithPreflight'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /brokers/{brokerId}/preflight:
+    parameters: [{$ref: '#/components/parameters/BrokerId'}]
+    post:
+      operationId: runPreflight
+      tags: [Brokers]
+      summary: Run a preflight (FR-BRK-003)
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/PreflightResult'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /brokers/{brokerId}/features:
+    parameters: [{$ref: '#/components/parameters/BrokerId'}]
+    get:
+      operationId: getBrokerFeatures
+      tags: [Brokers]
+      summary: Each feature's state for this broker profile (FR-BRK-004, FR-CMN-002)
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/BrokerFeatures'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ queues
+  /queues:
+    get:
+      operationId: listQueues
+      tags: [Queues]
+      summary: Queues with live metadata (FR-QUE-001)
+      parameters:
+        - {name: brokerId, in: query, schema: {type: string, format: uuid}}
+        - {name: deadLetterQueue, in: query, schema: {type: boolean}}
+        - {name: search, in: query, schema: {type: string}}
+        - {$ref: '#/components/parameters/Cursor'}
+        - {$ref: '#/components/parameters/Limit'}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/QueuePage'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    get:
+      operationId: getQueue
+      tags: [Queues]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: OK
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/Queue'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/dead-letter-override:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    put:
+      operationId: setDeadLetterOverride
+      tags: [Queues]
+      summary: Mark or unmark a queue as a dead-letter queue, or clear the override (FR-QUE-004)
+      parameters: [{$ref: '#/components/parameters/IfMatch'}, {$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/DeadLetterOverride'}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: OK
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/Queue'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/capture:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    put:
+      operationId: setCapture
+      tags: [Queues]
+      summary: Turn capture and archiving on or off for a queue (FR-CAP-001, FR-STO-003)
+      parameters: [{$ref: '#/components/parameters/IfMatch'}, {$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/CaptureSetting'}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: OK
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/Queue'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/counts:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    get:
+      operationId: getQueueCounts
+      tags: [Counts]
+      summary: Counts per period for one queue (FR-CAP-003)
+      parameters: [{$ref: '#/components/parameters/From'}, {$ref: '#/components/parameters/To'}, {$ref: '#/components/parameters/GranularityParam'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/QueueCounts'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ messages
+  /queues/{queueId}/peek:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    post:
+      operationId: peekMessages
+      tags: [Messages]
+      summary: Show messages without removing them (FR-MSG-001)
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/PeekRequest'}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/PeekResult'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/archived-messages:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    get:
+      operationId: searchArchivedMessages
+      tags: [Messages]
+      summary: Find archived messages, newest first (FR-MSG-004)
+      parameters:
+        - {$ref: '#/components/parameters/From'}
+        - {$ref: '#/components/parameters/To'}
+        - {name: deadLetterReason, in: query, schema: {$ref: '#/components/schemas/DeadLetterReason'}}
+        - {name: property, in: query, description: "Match on a message property, as name:value. May repeat.", schema: {type: array, items: {type: string}}, style: form, explode: true}
+        - {$ref: '#/components/parameters/Cursor'}
+        - {$ref: '#/components/parameters/Limit'}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/ArchivedMessagePage'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /archived-messages/{maritesMessageId}:
+    parameters: [{$ref: '#/components/parameters/MaritesMessageId'}]
+    get:
+      operationId: getArchivedMessage
+      tags: [Messages]
+      summary: One archived message with its body (FR-MSG-005)
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/ArchivedMessage'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ recorded operations
+  /queues/{queueId}/replay/dry-run:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    post:
+      operationId: dryRunReplay
+      tags: [Operations]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ReplayParameters'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/DryRunResult'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/replay:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    post:
+      operationId: runReplay
+      tags: [Operations]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/RunReplay'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '202': {$ref: '#/components/responses/OperationStarted'}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/discard/dry-run:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    post:
+      operationId: dryRunDiscard
+      tags: [Operations]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/DiscardParameters'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/DryRunResult'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/discard:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    post:
+      operationId: runDiscard
+      tags: [Operations]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/RunDiscard'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '202': {$ref: '#/components/responses/OperationStarted'}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/purge/dry-run:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    post:
+      operationId: dryRunPurge
+      tags: [Operations]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/DryRunResult'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /queues/{queueId}/purge:
+    parameters: [{$ref: '#/components/parameters/QueueId'}]
+    post:
+      operationId: runPurge
+      tags: [Operations]
+      summary: Run one purge run (FR-OPR-012)
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Confirmation'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '202': {$ref: '#/components/responses/OperationStarted'}
+        default: {$ref: '#/components/responses/Problem'}
+  /brokers/{brokerId}/publish/dry-run:
+    parameters: [{$ref: '#/components/parameters/BrokerId'}]
+    post:
+      operationId: dryRunPublish
+      tags: [Operations]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/PublishParameters'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/DryRunResult'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /brokers/{brokerId}/publish:
+    parameters: [{$ref: '#/components/parameters/BrokerId'}]
+    post:
+      operationId: runPublish
+      tags: [Operations]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/RunPublish'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '202': {$ref: '#/components/responses/OperationStarted'}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ operation records and audit
+  /operations:
+    get:
+      operationId: listOperations
+      tags: [Audit]
+      parameters:
+        - {name: queueId, in: query, schema: {type: string, format: uuid}}
+        - {name: state, in: query, schema: {$ref: '#/components/schemas/OperationState'}}
+        - {$ref: '#/components/parameters/From'}
+        - {$ref: '#/components/parameters/To'}
+        - {$ref: '#/components/parameters/Cursor'}
+        - {$ref: '#/components/parameters/Limit'}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/OperationPage'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /operations/{operationId}:
+    parameters: [{$ref: '#/components/parameters/OperationId'}]
+    get:
+      operationId: getOperation
+      tags: [Audit]
+      summary: An operation record (FR-AUD-005)
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Operation'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /operations/{operationId}/outcomes:
+    parameters: [{$ref: '#/components/parameters/OperationId'}]
+    get:
+      operationId: listMessageOutcomes
+      tags: [Audit]
+      summary: Per-message outcomes, a page at a time (FR-AUD-005.AC2)
+      parameters: [{$ref: '#/components/parameters/Cursor'}, {$ref: '#/components/parameters/Limit'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/MessageOutcomePage'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /operations/{operationId}/evidence/{maritesMessageId}:
+    parameters: [{$ref: '#/components/parameters/OperationId'}, {$ref: '#/components/parameters/MaritesMessageId'}]
+    get:
+      operationId: getEvidence
+      tags: [Audit]
+      summary: The audit evidence of one message, with its bodies (FR-AUD-002)
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Evidence'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /audit:
+    get:
+      operationId: listAuditRecords
+      tags: [Audit]
+      summary: Audit records, newest first (FR-AUD-004)
+      parameters:
+        - {$ref: '#/components/parameters/From'}
+        - {$ref: '#/components/parameters/To'}
+        - {name: identityMappingId, in: query, schema: {type: string, format: uuid}}
+        - {name: channel, in: query, schema: {$ref: '#/components/schemas/Channel'}}
+        - {name: brokerId, in: query, schema: {type: string, format: uuid}}
+        - {name: queueId, in: query, schema: {type: string, format: uuid}}
+        - {name: action, in: query, schema: {$ref: '#/components/schemas/AuditAction'}}
+        - {$ref: '#/components/parameters/Cursor'}
+        - {$ref: '#/components/parameters/Limit'}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/AuditPage'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ reporting
+  /reports/counts:
+    get:
+      operationId: getCountsReport
+      tags: [Counts]
+      summary: Counts per period for a set of queues or broker profiles (FR-RPT-001)
+      parameters:
+        - {name: brokerId, in: query, schema: {type: array, items: {type: string, format: uuid}}, style: form, explode: true}
+        - {name: queueId, in: query, schema: {type: array, items: {type: string, format: uuid}}, style: form, explode: true}
+        - {$ref: '#/components/parameters/From'}
+        - {$ref: '#/components/parameters/To'}
+        - {$ref: '#/components/parameters/GranularityParam'}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/CountsReport'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /reports/availability:
+    get:
+      operationId: getReportAvailability
+      tags: [Counts]
+      summary: Which granularities exist for a range (FR-RPT-003)
+      parameters: [{$ref: '#/components/parameters/From'}, {$ref: '#/components/parameters/To'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/ReportAvailability'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ settings
+  /settings/archive:
+    get:
+      operationId: getArchiveSettings
+      tags: [Settings]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: OK
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/ArchiveSettings'}}}
+        default: {$ref: '#/components/responses/Problem'}
+    put:
+      operationId: setArchiveSettings
+      tags: [Settings]
+      summary: Turn the message archive on or off, and set its connection (FR-STO-001)
+      parameters: [{$ref: '#/components/parameters/IfMatch'}, {$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ArchiveSettingsInput'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: OK
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/ArchiveSettings'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /settings/ai:
+    get:
+      operationId: getAiSettings
+      tags: [Settings]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: OK
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/AiSettings'}}}
+        default: {$ref: '#/components/responses/Problem'}
+    put:
+      operationId: setAiSettings
+      tags: [Settings]
+      summary: Connect an AI provider, or turn the assistant off; set body sharing (FR-AI-001, FR-AI-007)
+      parameters: [{$ref: '#/components/parameters/IfMatch'}, {$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/AiSettingsInput'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: OK
+          headers: {ETag: {$ref: '#/components/headers/ETag'}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/AiSettings'}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /settings/parameters:
+    get:
+      operationId: listParameters
+      tags: [Settings]
+      summary: Admin-settable parameters with their values and ranges
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Parameter'}}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /settings/parameters/{parameterId}:
+    parameters: [{name: parameterId, in: path, required: true, schema: {type: string, pattern: '^PRM-[A-Z0-9-]+$'}}]
+    put:
+      operationId: setParameter
+      tags: [Settings]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ParameterValue'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Parameter'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ identity mappings and credentials
+  /identity-mappings:
+    get:
+      operationId: listIdentityMappings
+      tags: [Identity]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/IdentityMapping'}}}}}
+        default: {$ref: '#/components/responses/Problem'}
+    post:
+      operationId: createIdentityMapping
+      tags: [Identity]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/CreateIdentityMapping'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/IdentityMapping'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /identity-mappings/{identityMappingId}:
+    parameters: [{name: identityMappingId, in: path, required: true, schema: {type: string, format: uuid}}]
+    patch:
+      operationId: updateIdentityMapping
+      tags: [Identity]
+      summary: Change a person's role (FR-IAM-005)
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/UpdateIdentityMapping'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/IdentityMapping'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+    delete:
+      operationId: deleteIdentityMapping
+      tags: [Identity]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '204': {description: Deleted. The person's sessions and delegated credentials end.}
+        default: {$ref: '#/components/responses/Problem'}
+  /me/delegated-credentials:
+    get:
+      operationId: listOwnDelegatedCredentials
+      tags: [Identity]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/DelegatedCredential'}}}}}
+        default: {$ref: '#/components/responses/Problem'}
+    post:
+      operationId: issueDelegatedCredential
+      tags: [Identity]
+      summary: Issue a delegated credential for an MCP client. The value is returned once.
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/IssueDelegatedCredential'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '201': {description: Issued, content: {application/json: {schema: {$ref: '#/components/schemas/IssuedDelegatedCredential'}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /me/delegated-credentials/{credentialId}:
+    parameters: [{$ref: '#/components/parameters/CredentialId'}]
+    delete:
+      operationId: revokeOwnDelegatedCredential
+      tags: [Identity]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '204': {description: Revoked}
+        default: {$ref: '#/components/responses/Problem'}
+  /delegated-credentials:
+    get:
+      operationId: listAllDelegatedCredentials
+      tags: [Identity]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200': {description: OK, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/DelegatedCredential'}}}}}
+        default: {$ref: '#/components/responses/Problem'}
+  /delegated-credentials/{credentialId}:
+    parameters: [{$ref: '#/components/parameters/CredentialId'}]
+    delete:
+      operationId: revokeDelegatedCredential
+      tags: [Identity]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '204': {description: Revoked}
+        default: {$ref: '#/components/responses/Problem'}
+
+  # ------------------------------------------------------------------ assistant
+  /assistant/messages:
+    post:
+      operationId: sendAssistantMessage
+      tags: [Assistant]
+      summary: Ask the assistant; the answer streams as server-sent events (FR-AI-002, FR-AI-003)
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/AssistantMessage'}}}}
+      responses:
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '200':
+          description: >-
+            A stream of server-sent events. Each event's `event` field is one of the AssistantEvent kinds,
+            and its `data` field is the JSON of that kind's schema.
+          content: {text/event-stream: {schema: {$ref: '#/components/schemas/AssistantEvent'}}}
+        default: {$ref: '#/components/responses/Problem'}
+
+# ====================================================================== components
+components:
+
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: marites_session
+      description: Web UI session (channel ui). State-changing requests also carry X-CSRF-Token.
+    delegated:
+      type: http
+      scheme: bearer
+      description: Delegated credential (channel assistant or mcp).
+
+  headers:
+    ETag:
+      description: The resource's revision, as a strong ETag. Send it back in If-Match.
+      schema: {type: string}
+
+  parameters:
+    BrokerId:         {name: brokerId, in: path, required: true, schema: {type: string, format: uuid}}
+    QueueId:          {name: queueId, in: path, required: true, schema: {type: string, format: uuid}}
+    OperationId:      {name: operationId, in: path, required: true, schema: {type: string, format: uuid}}
+    MaritesMessageId: {name: maritesMessageId, in: path, required: true, schema: {type: string, format: uuid}}
+    CredentialId:     {name: credentialId, in: path, required: true, schema: {type: string, format: uuid}}
+    IdempotencyKey:   {name: Idempotency-Key, in: header, required: true, schema: {type: string, minLength: 8, maxLength: 128}}
+    IfMatch:          {name: If-Match, in: header, required: true, schema: {type: string}}
+    CsrfToken:        {name: X-CSRF-Token, in: header, required: false, description: "Required when the request is authenticated by the session cookie (SEC-004).", schema: {type: string}}
+    Cursor:           {name: cursor, in: query, schema: {type: string}}
+    Limit:            {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 200, default: 50}}
+    From:             {name: from, in: query, schema: {type: string, format: date-time}}
+    To:               {name: to, in: query, schema: {type: string, format: date-time}}
+    GranularityParam: {name: granularity, in: query, required: true, schema: {$ref: '#/components/schemas/Granularity'}}
+
+  responses:
+    TooManyRequests:
+      description: The caller passed its request rate limit (SEC-022). The code is ERR-CMN-009.
+      headers: {Retry-After: {schema: {type: integer, minimum: 1}, description: "Seconds to wait before trying again."}}
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}
+    Problem:
+      description: An error (RFC 9457). The code is listed in contract/errors.yaml.
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}
+    OperationStarted:
+      description: The operation record exists and processing has started or will start. Read its progress with getOperation.
+      headers: {Location: {schema: {type: string}, description: "The URL of the operation record."}}
+      content: {application/json: {schema: {$ref: '#/components/schemas/Operation'}}}
+
+  schemas:
+
+    # ---------------------------------------------------------------- generated enums
+    Role:
+      # generated from model/roles.yaml#roles — do not edit
+      type: string
+      enum: ["Viewer", "Support", "Admin"]
+    Channel:
+      # generated from model/roles.yaml#channels — do not edit
+      type: string
+      enum: ["ui", "assistant", "mcp"]
+    AccessCapability:
+      # generated from model/roles.yaml#capabilities — do not edit
+      type: string
+      enum: ["queues.read", "brokers.read", "counts.read", "messages.read", "operations.peek", "operations.discard", "operations.replay", "operations.purge", "operations.publish", "audit.read", "brokers.manage", "queues.manage", "storage.manage", "ai.manage", "users.manage", "settings.manage", "assistant.use", "credentials.manage_own", "credentials.manage_all"]
+    Provider:
+      # generated from model/providers.yaml#providers — do not edit
+      type: string
+      enum: ["rabbitmq", "azure_service_bus", "google_pubsub"]
+    Feature:
+      # generated from model/providers.yaml#features — do not edit
+      type: string
+      enum: ["metadata", "peek", "discard", "replay", "purge", "publish", "capture"]
+    DeadLetterReason:
+      # generated from model/providers.yaml#deadLetterReasons — do not edit
+      type: string
+      enum: ["rejected", "expired", "overflow", "delivery_limit", "application", "other"]
+    OperationState:
+      # generated from model/state-machines.yaml#machines.SM-OPERATION.states — do not edit
+      type: string
+      enum: ["pending", "running", "completed", "partially_completed", "unresolved", "failed"]
+    MessageOutcome:
+      # generated from model/state-machines.yaml#machines.SM-MESSAGE-OUTCOME.states — do not edit
+      type: string
+      enum: ["pending", "held", "succeeded", "failed", "skipped", "unresolved", "not_attempted"]
+    BrokerReadiness:
+      # generated from model/state-machines.yaml#machines.SM-BROKER-READINESS.states — do not edit
+      type: string
+      enum: ["unchecked", "ready", "degraded", "unreachable", "credentials_required"]
+    CaptureState:
+      # generated from model/state-machines.yaml#machines.SM-CAPTURE.states — do not edit
+      type: string
+      enum: ["off", "starting", "live", "stale", "unavailable"]
+    ArchivingState:
+      # generated from model/state-machines.yaml#machines.SM-ARCHIVING.states — do not edit
+      type: string
+      enum: ["off", "on", "paused_full", "paused_unreachable"]
+    DelegatedCredentialState:
+      # generated from model/state-machines.yaml#machines.SM-DELEGATED-CREDENTIAL.states — do not edit
+      type: string
+      enum: ["active", "revoked", "expired"]
+    ErrorCode:
+      # generated from contract/errors.yaml#errors — do not edit
+      type: string
+      enum: ["ERR-CMN-001", "ERR-CMN-002", "ERR-CMN-003", "ERR-CMN-004", "ERR-CMN-005", "ERR-CMN-006", "ERR-CMN-007", "ERR-CMN-008", "ERR-CMN-009", "ERR-IAM-001", "ERR-IAM-002", "ERR-IAM-003", "ERR-IAM-004", "ERR-IAM-005", "ERR-IAM-006", "ERR-BRK-001", "ERR-BRK-002", "ERR-BRK-003", "ERR-BRK-004", "ERR-BRK-005", "ERR-CAP-001", "ERR-OPR-001", "ERR-OPR-002", "ERR-OPR-003", "ERR-OPR-005", "ERR-OPR-006", "ERR-OPR-007", "ERR-OPR-008", "ERR-OPR-009", "ERR-OPR-010", "ERR-STO-001", "ERR-STO-002", "ERR-RPT-001", "ERR-AI-001", "ERR-AI-002"]
+    ErrorOutcome:
+      # generated from contract/errors.yaml#outcomes — do not edit
+      type: string
+      enum: ["rejected", "denied", "not_found", "conflict", "unavailable", "too_many"]
+    AuditAction:
+      # generated from model/data/entities.schema.json#$defs.AuditAction.enum — do not edit
+      type: string
+      enum: ["sign_in", "sign_in_refused", "sign_out", "break_glass_sign_in", "identity_mapping_change", "broker_profile_change", "preflight", "dead_letter_override_change", "peek", "replay", "discard", "purge", "publish", "capture_change", "archive_settings_change", "ai_settings_change", "delegated_credential_issue", "delegated_credential_revoke", "parameter_change"]
+    RecordedOperationKind:
+      # generated from model/data/entities.schema.json#$defs.RecordedOperationKind.enum — do not edit
+      type: string
+      enum: ["replay", "discard", "purge", "publish"]
+    IdentityProviderKind:
+      # generated from model/data/entities.schema.json#$defs.IdentityProviderKind.enum — do not edit
+      type: string
+      enum: ["google", "microsoft_entra"]
+    Granularity:
+      # generated from model/data/entities.schema.json#$defs.Granularity.enum — do not edit
+      type: string
+      enum: ["hour", "day", "week", "month", "quarter", "year"]
+
+    # ---------------------------------------------------------------- common
+    Problem:
+      type: object
+      required: [type, title, status, code, outcome, retryable]
+      properties:
+        type: {type: string, description: "A URI naming the code, e.g. https://marites.example/errors/ERR-OPR-001."}
+        title: {type: string}
+        status: {type: integer}
+        code: {$ref: '#/components/schemas/ErrorCode'}
+        outcome: {$ref: '#/components/schemas/ErrorOutcome'}
+        retryable: {type: boolean}
+        detail: {type: string, description: "Human-readable. Clients do not parse it."}
+        remedy: {type: string}
+        field: {type: string, description: "ERR-CMN-001: the field that failed validation, as a JSON pointer."}
+        identityProvider: {$ref: '#/components/schemas/IdentityProviderKind', description: "ERR-IAM-002 at sign-in: the identity an Admin needs to map (FR-IAM-002.AC1)."}
+        subject: {type: string, description: "ERR-IAM-002 at sign-in: as above."}
+        availableGranularities: {type: array, items: {$ref: '#/components/schemas/Granularity'}, description: "ERR-RPT-001 only."}
+        failingChecks: {type: array, items: {type: string}, description: "ERR-BRK-001 only: the permission rows (PERM-…) whose checks failed."}
+    Uuid: {type: string, format: uuid}
+    Base64: {type: string, contentEncoding: base64}
+    Sha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+    Page:
+      type: object
+      required: [items]
+      properties:
+        nextCursor: {type: string, description: "Absent on the last page."}
+    Principal:
+      type: object
+      required: [kind]
+      properties:
+        kind: {type: string, enum: [user, break_glass]}
+        identityMappingId: {$ref: '#/components/schemas/Uuid'}
+        displayName: {type: string}
+        role: {$ref: '#/components/schemas/Role'}
+
+    # ---------------------------------------------------------------- auth
+    SignInOptions:
+      type: object
+      required: [identityProviders, breakGlass]
+      properties:
+        identityProviders:
+          type: array
+          items:
+            type: object
+            required: [kind, clientId]
+            properties:
+              kind: {$ref: '#/components/schemas/IdentityProviderKind'}
+              clientId: {type: string, description: "The public client id the web UI passes to the identity provider."}
+              tenantId: {type: string, description: "Microsoft Entra ID only."}
+        breakGlass: {type: boolean, description: "Whether a break-glass secret is configured."}
+    SignInStart:
+      type: object
+      required: [nonce, expiresAt]
+      properties:
+        nonce: {type: string}
+        expiresAt: {type: string, format: date-time}
+    SignInRequest:
+      type: object
+      required: [identityProvider, idToken]
+      properties:
+        identityProvider: {$ref: '#/components/schemas/IdentityProviderKind'}
+        idToken: {type: string, writeOnly: true}
+    BreakGlassRequest:
+      type: object
+      required: [secret]
+      properties:
+        secret: {type: string, writeOnly: true}
+    Session:
+      type: object
+      required: [principal, capabilities, csrfToken, expiresAt]
+      properties:
+        principal: {$ref: '#/components/schemas/Principal'}
+        email: {type: string}
+        capabilities: {type: array, items: {$ref: '#/components/schemas/AccessCapability'}}
+        csrfToken: {type: string, description: "Send in X-CSRF-Token on every state-changing request."}
+        expiresAt: {type: string, format: date-time}
+
+    Capabilities:
+      type: object
+      required: [apiVersion, channel, capabilities, providers]
+      properties:
+        apiVersion: {type: string, description: "The spec version this backend implements."}
+        principal: {$ref: '#/components/schemas/Principal'}
+        channel: {$ref: '#/components/schemas/Channel'}
+        capabilities: {type: array, items: {$ref: '#/components/schemas/AccessCapability'}, description: "The caller's role capabilities, minus its channel's restrictions."}
+        providers: {type: array, items: {$ref: '#/components/schemas/Provider'}, description: "Providers this backend supports."}
+        assistantOn: {type: boolean}
+        archiveOn: {type: boolean}
+
+    # ---------------------------------------------------------------- brokers
+    SecretInput:
+      type: object
+      description: Exactly one of `values` and `reference`. Never returned.
+      required: [kind]
+      properties:
+        kind: {type: string, description: "A secret kind of the provider (model/providers.yaml connection.<provider>.secretKinds)."}
+        values: {type: object, additionalProperties: {type: string}, writeOnly: true}
+        reference: {type: string, pattern: '^file:/', description: "A secret reference (DR-010)."}
+      oneOf: [{required: [values]}, {required: [reference]}]
+    CreateBrokerProfile:
+      type: object
+      required: [name, provider, environment, connection, secret]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 64}
+        provider: {$ref: '#/components/schemas/Provider'}
+        environment: {type: string, minLength: 1, maxLength: 32}
+        connection: {type: object, description: "Fields per provider: model/providers.yaml connection.<provider>.fields."}
+        secret: {$ref: '#/components/schemas/SecretInput'}
+    UpdateBrokerProfile:
+      type: object
+      properties:
+        name: {type: string, minLength: 1, maxLength: 64}
+        environment: {type: string, minLength: 1, maxLength: 32}
+        connection: {type: object}
+    BrokerProfile:
+      type: object
+      required: [id, name, provider, environment, connection, secretKind, secretSource, readiness, revision]
+      properties:
+        id: {$ref: '#/components/schemas/Uuid'}
+        name: {type: string}
+        provider: {$ref: '#/components/schemas/Provider'}
+        environment: {type: string}
+        isProduction: {type: boolean, description: "True when environment is prod."}
+        connection: {type: object}
+        secretKind: {type: string}
+        secretSource: {type: string, enum: [stored, reference]}
+        readiness: {$ref: '#/components/schemas/BrokerReadiness'}
+        lastPreflightAt: {type: string, format: date-time}
+        revision: {type: integer, minimum: 1}
+    PreflightResult:
+      type: object
+      required: [brokerId, ranAt, checks]
+      properties:
+        brokerId: {$ref: '#/components/schemas/Uuid'}
+        ranAt: {type: string, format: date-time}
+        checks:
+          type: array
+          items:
+            type: object
+            required: [permissionRow, result]
+            properties:
+              permissionRow: {type: string, pattern: '^PERM-[A-Z]+-[0-9]{3}$'}
+              result: {type: string, enum: [pass, fail]}
+              missing: {type: string}
+              disablesFeatures: {type: array, items: {$ref: '#/components/schemas/Feature'}}
+    BrokerProfileWithPreflight:
+      allOf:
+        - {$ref: '#/components/schemas/BrokerProfile'}
+        - {type: object, required: [preflight], properties: {preflight: {$ref: '#/components/schemas/PreflightResult'}}}
+    BrokerFeatures:
+      type: object
+      required: [brokerId, features]
+      properties:
+        brokerId: {$ref: '#/components/schemas/Uuid'}
+        features:
+          type: array
+          items:
+            type: object
+            required: [feature, state]
+            properties:
+              feature: {$ref: '#/components/schemas/Feature'}
+              state: {type: string, enum: [available, degraded, not_supported]}
+              failingChecks: {type: array, items: {type: string}}
+              conditions: {type: string, description: "For a conditional provider row: the condition, e.g. which queues it applies to."}
+
+    # ---------------------------------------------------------------- queues
+    Queue:
+      type: object
+      required: [id, brokerId, provider, coordinates, displayName, isDeadLetterQueue, deadLetterMonitoring, returnSafe, captureState, archivingState]
+      properties:
+        id: {$ref: '#/components/schemas/Uuid'}
+        brokerId: {$ref: '#/components/schemas/Uuid'}
+        provider: {$ref: '#/components/schemas/Provider'}
+        coordinates: {type: object, description: "model/providers.yaml coordinates.<provider>."}
+        displayName: {type: string}
+        isDeadLetterQueue: {type: boolean}
+        deadLetterOverride: {type: [boolean, 'null']}
+        deadLetterMonitoring: {type: string, enum: [available, unavailable], description: "unavailable: the queue has no dead-letter routing (FR-QUE-005). No dead-lettered count is reported."}
+        returnSafe: {type: boolean, description: "model/providers.yaml returnSafety for this queue."}
+        metadata:
+          type: object
+          description: Absent fields are not reported by the provider (FR-QUE-001.AC2).
+          properties:
+            depth: {type: integer, minimum: 0}
+            consumers: {type: integer, minimum: 0}
+            unacknowledged: {type: integer, minimum: 0}
+            inRatePerSecond: {type: number}
+            outRatePerSecond: {type: number}
+            readAt: {type: string, format: date-time}
+        captureState: {$ref: '#/components/schemas/CaptureState'}
+        archivingState: {$ref: '#/components/schemas/ArchivingState'}
+        revision: {type: integer, minimum: 1, description: "Present once the queue has a setting (ENT-QueueSetting)."}
+    QueuePage:
+      allOf:
+        - {$ref: '#/components/schemas/Page'}
+        - {type: object, properties: {items: {type: array, items: {$ref: '#/components/schemas/Queue'}}}}
+    DeadLetterOverride:
+      type: object
+      required: [value]
+      properties:
+        value: {type: [boolean, 'null'], description: "true: mark; false: unmark; null: follow the provider rule."}
+    CaptureSetting:
+      type: object
+      required: [capture, archiving]
+      properties:
+        capture: {type: boolean}
+        archiving: {type: boolean}
+
+    # ---------------------------------------------------------------- counts
+    Count:
+      type: object
+      required: [exactness]
+      properties:
+        value: {type: integer, description: "Absent when exactness is unavailable."}
+        exactness: {type: string, enum: [exact, approximate, unavailable]}
+        errorRange: {type: string}
+        includesExpiredOrDropped: {type: boolean}
+    PeriodCounts:
+      type: object
+      required: [start, end, capturedSeconds, counts]
+      properties:
+        start: {type: string, format: date-time}
+        end: {type: string, format: date-time}
+        capturedSeconds: {type: integer, minimum: 0, description: "Less than the period length: incomplete. Zero: no data (FR-RPT-003)."}
+        counts:
+          type: object
+          required: [in, out, deadLettered, expiredOrDropped, operatorSent, operatorRemoved, depthChange, unaccounted]
+          properties:
+            in: {$ref: '#/components/schemas/Count'}
+            out: {$ref: '#/components/schemas/Count'}
+            deadLettered: {$ref: '#/components/schemas/Count'}
+            expiredOrDropped: {$ref: '#/components/schemas/Count'}
+            operatorSent: {$ref: '#/components/schemas/Count'}
+            operatorRemoved: {$ref: '#/components/schemas/Count'}
+            depthChange: {$ref: '#/components/schemas/Count'}
+            unaccounted: {$ref: '#/components/schemas/Count'}
+    QueueCounts:
+      type: object
+      required: [queueId, granularity, periods]
+      properties:
+        queueId: {$ref: '#/components/schemas/Uuid'}
+        granularity: {$ref: '#/components/schemas/Granularity'}
+        periods: {type: array, items: {$ref: '#/components/schemas/PeriodCounts'}}
+    CountsReport:
+      type: object
+      required: [granularity, queues, totals]
+      properties:
+        granularity: {$ref: '#/components/schemas/Granularity'}
+        queues: {type: array, items: {$ref: '#/components/schemas/QueueCounts'}}
+        totals: {type: array, items: {$ref: '#/components/schemas/PeriodCounts'}, description: "Per period, the sum over the queues."}
+    ReportAvailability:
+      type: object
+      required: [granularities]
+      properties:
+        granularities: {type: array, items: {$ref: '#/components/schemas/Granularity'}}
+
+    # ---------------------------------------------------------------- messages
+    MessageBody:
+      type: object
+      required: [bytes, bodyHash, sizeBytes, isText]
+      properties:
+        bytes: {$ref: '#/components/schemas/Base64'}
+        bodyHash: {$ref: '#/components/schemas/Sha256'}
+        sizeBytes: {type: integer, minimum: 0}
+        isText: {type: boolean, description: "A text body (FR-MSG-003)."}
+        contentType: {type: string}
+    ProviderMessageIdentifier:
+      type: object
+      properties:
+        messageId: {type: string}
+        sequenceNumber: {type: string}
+    PeekRequest:
+      type: object
+      properties:
+        limit: {type: integer, minimum: 1, description: "At most PRM-PEEK-MAX-MESSAGES."}
+    PeekedMessage:
+      type: object
+      required: [maritesMessageId, position, body, properties]
+      properties:
+        maritesMessageId: {$ref: '#/components/schemas/Uuid'}
+        providerMessageIdentifier: {$ref: '#/components/schemas/ProviderMessageIdentifier'}
+        position: {type: integer, minimum: 0, description: "0 is the head of the queue."}
+        body: {$ref: '#/components/schemas/MessageBody'}
+        properties: {type: object}
+        deadLetterReason: {$ref: '#/components/schemas/DeadLetterReason'}
+        nativeReason: {type: string}
+    PeekResult:
+      type: object
+      required: [messages, selectionExpiresAt]
+      properties:
+        messages: {type: array, items: {$ref: '#/components/schemas/PeekedMessage'}}
+        selectionExpiresAt: {type: string, format: date-time, description: "Until when the Marites message ids can be used in a discard or replay (PRM-SELECTION-LIFETIME)."}
+    ArchivedMessage:
+      type: object
+      required: [maritesMessageId, queueId, capturedAt, body, properties]
+      properties:
+        maritesMessageId: {$ref: '#/components/schemas/Uuid'}
+        queueId: {$ref: '#/components/schemas/Uuid'}
+        capturedAt: {type: string, format: date-time}
+        providerMessageIdentifier: {$ref: '#/components/schemas/ProviderMessageIdentifier'}
+        body: {$ref: '#/components/schemas/MessageBody'}
+        properties: {type: object}
+        deadLetterReason: {$ref: '#/components/schemas/DeadLetterReason'}
+        nativeReason: {type: string}
+    ArchivedMessagePage:
+      allOf:
+        - {$ref: '#/components/schemas/Page'}
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                type: object
+                description: A search result without the body bytes.
+                required: [maritesMessageId, capturedAt, bodyHash, sizeBytes]
+                properties:
+                  maritesMessageId: {$ref: '#/components/schemas/Uuid'}
+                  capturedAt: {type: string, format: date-time}
+                  bodyHash: {$ref: '#/components/schemas/Sha256'}
+                  sizeBytes: {type: integer}
+                  deadLetterReason: {$ref: '#/components/schemas/DeadLetterReason'}
+
+    # ---------------------------------------------------------------- recorded operations
+    Destination:
+      type: object
+      description: "model/providers.yaml destinations.<provider>."
+    Selection:
+      type: object
+      description: Exactly one of the two.
+      properties:
+        maritesMessageIds: {type: array, minItems: 1, items: {$ref: '#/components/schemas/Uuid'}}
+        first: {type: integer, minimum: 1, description: "The first n messages of the queue (FR-OPR-010)."}
+      oneOf: [{required: [maritesMessageIds]}, {required: [first]}]
+    ReplayParameters:
+      type: object
+      required: [selection]
+      properties:
+        selection: {$ref: '#/components/schemas/Selection'}
+        destination: {$ref: '#/components/schemas/Destination', description: "Absent: each message's original destination."}
+        ratePerMinute: {type: integer, minimum: 1, description: "At most the PRM-REPLAY-RATE range; default PRM-REPLAY-RATE."}
+        edits:
+          type: array
+          description: Edited text bodies (FR-OPR-008).
+          items:
+            type: object
+            required: [maritesMessageId, body]
+            properties:
+              maritesMessageId: {$ref: '#/components/schemas/Uuid'}
+              body: {$ref: '#/components/schemas/Base64'}
+    DiscardParameters:
+      type: object
+      required: [maritesMessageIds]
+      properties:
+        maritesMessageIds: {type: array, minItems: 1, items: {$ref: '#/components/schemas/Uuid'}, description: "At most PRM-DISCARD-MAX-MESSAGES."}
+    PublishParameters:
+      type: object
+      required: [destination, body]
+      properties:
+        destination: {$ref: '#/components/schemas/Destination'}
+        body: {$ref: '#/components/schemas/Base64'}
+        contentType: {type: string}
+        properties: {type: object}
+    Confirmation:
+      type: object
+      required: [confirmationToken, typedConfirmation]
+      properties:
+        confirmationToken: {type: string}
+        typedConfirmation: {type: string, description: "The queue name as typed (FR-OPR-002). For publish: the destination name."}
+        environmentConfirmation: {type: string, description: "Required when the broker is a production broker."}
+    RunReplay:
+      allOf: [{$ref: '#/components/schemas/ReplayParameters'}, {$ref: '#/components/schemas/Confirmation'}]
+    RunDiscard:
+      allOf: [{$ref: '#/components/schemas/DiscardParameters'}, {$ref: '#/components/schemas/Confirmation'}]
+    RunPublish:
+      allOf: [{$ref: '#/components/schemas/PublishParameters'}, {$ref: '#/components/schemas/Confirmation'}]
+    DryRunResult:
+      type: object
+      required: [kind, environment, isProduction, warnings]
+      properties:
+        kind: {$ref: '#/components/schemas/RecordedOperationKind'}
+        queueId: {$ref: '#/components/schemas/Uuid'}
+        environment: {type: string}
+        isProduction: {type: boolean, description: "When true, the run needs environmentConfirmation."}
+        typedConfirmationTarget: {type: string, description: "What the user types to confirm."}
+        messages:
+          type: array
+          description: The exact messages the run will act on (DOC-DOMAIN §5). Absent for a purge.
+          items:
+            type: object
+            required: [maritesMessageId, bodyHash, sizeBytes]
+            properties:
+              maritesMessageId: {$ref: '#/components/schemas/Uuid'}
+              bodyHash: {$ref: '#/components/schemas/Sha256'}
+              sizeBytes: {type: integer}
+              deadLetterReason: {$ref: '#/components/schemas/DeadLetterReason'}
+              destination: {$ref: '#/components/schemas/Destination'}
+              receivers: {type: array, items: {type: string}, description: "Queues that will receive the message, where the provider can list them (FR-OPR-001.AC3)."}
+        purge:
+          type: object
+          required: [depth, maxMessages, maxBytes, estimatedRuns]
+          properties:
+            depth: {type: integer}
+            maxMessages: {type: integer}
+            maxBytes: {type: integer}
+            estimatedRuns: {type: integer}
+        warnings: {type: array, items: {type: string}}
+        confirmationToken:
+          type: object
+          description: Absent for a delegated credential (FR-OPR-004.AC1).
+          required: [token, expiresAt]
+          properties:
+            token: {type: string}
+            expiresAt: {type: string, format: date-time}
+    OperationCounts:
+      type: object
+      required: [total, succeeded, failed, skipped, unresolved, remaining]
+      properties:
+        total: {type: integer}
+        succeeded: {type: integer}
+        failed: {type: integer}
+        skipped: {type: integer}
+        unresolved: {type: integer}
+        remaining: {type: integer}
+    Operation:
+      type: object
+      required: [id, kind, queueId, brokerId, startedBy, channel, state, counts, createdAt]
+      properties:
+        id: {$ref: '#/components/schemas/Uuid'}
+        kind: {$ref: '#/components/schemas/RecordedOperationKind'}
+        queueId: {$ref: '#/components/schemas/Uuid'}
+        brokerId: {$ref: '#/components/schemas/Uuid'}
+        startedBy: {$ref: '#/components/schemas/Principal'}
+        channel: {$ref: '#/components/schemas/Channel'}
+        assistantRequest: {type: string}
+        state: {$ref: '#/components/schemas/OperationState'}
+        counts: {$ref: '#/components/schemas/OperationCounts'}
+        createdAt: {type: string, format: date-time}
+        finishedAt: {type: string, format: date-time}
+    OperationPage:
+      allOf:
+        - {$ref: '#/components/schemas/Page'}
+        - {type: object, properties: {items: {type: array, items: {$ref: '#/components/schemas/Operation'}}}}
+    MessageOutcomeEntry:
+      type: object
+      required: [maritesMessageId, outcome, at]
+      properties:
+        maritesMessageId: {$ref: '#/components/schemas/Uuid'}
+        outcome: {$ref: '#/components/schemas/MessageOutcome'}
+        at: {type: string, format: date-time}
+        errorCode: {$ref: '#/components/schemas/ErrorCode'}
+        reason: {type: string}
+        destination: {$ref: '#/components/schemas/Destination'}
+    MessageOutcomePage:
+      allOf:
+        - {$ref: '#/components/schemas/Page'}
+        - {type: object, properties: {items: {type: array, items: {$ref: '#/components/schemas/MessageOutcomeEntry'}}}}
+    Evidence:
+      type: object
+      required: [operationId, maritesMessageId, body, properties]
+      properties:
+        operationId: {$ref: '#/components/schemas/Uuid'}
+        maritesMessageId: {$ref: '#/components/schemas/Uuid'}
+        body: {$ref: '#/components/schemas/MessageBody', description: "Before any edit; for a publish, the sent body."}
+        editedBody: {$ref: '#/components/schemas/MessageBody', description: "Replay only: after the edit."}
+        properties: {type: object}
+
+    # ---------------------------------------------------------------- audit
+    AuditRecord:
+      type: object
+      required: [id, at, principal, channel, action, result]
+      properties:
+        id: {$ref: '#/components/schemas/Uuid'}
+        at: {type: string, format: date-time}
+        principal: {$ref: '#/components/schemas/Principal'}
+        channel: {$ref: '#/components/schemas/Channel'}
+        action: {$ref: '#/components/schemas/AuditAction'}
+        brokerId: {$ref: '#/components/schemas/Uuid'}
+        queueId: {$ref: '#/components/schemas/Uuid'}
+        operationId: {$ref: '#/components/schemas/Uuid'}
+        result: {type: string, enum: [succeeded, refused, failed, see_operation]}
+        errorCode: {$ref: '#/components/schemas/ErrorCode'}
+        assistantRequest: {type: string}
+        messageCount: {type: integer}
+        details: {type: object}
+    AuditPage:
+      allOf:
+        - {$ref: '#/components/schemas/Page'}
+        - {type: object, properties: {items: {type: array, items: {$ref: '#/components/schemas/AuditRecord'}}}}
+
+    # ---------------------------------------------------------------- settings
+    ArchiveSettings:
+      type: object
+      required: [enabled, revision]
+      properties:
+        enabled: {type: boolean}
+        adapter: {type: string, description: "Supported adapters: DOC-ARCH."}
+        connection: {type: object}
+        secretSource: {type: string, enum: [stored, reference]}
+        sizeBytes: {type: integer, description: "Current size, for PRM-ARCHIVE-MAX-BYTES."}
+        revision: {type: integer, minimum: 1}
+    ArchiveSettingsInput:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: {type: boolean}
+        adapter: {type: string}
+        connection: {type: object}
+        secret: {$ref: '#/components/schemas/SecretInput'}
+    AiSettings:
+      type: object
+      required: [enabled, shareBodies, revision]
+      properties:
+        enabled: {type: boolean}
+        shareBodies: {type: boolean}
+        endpoint: {type: string}
+        model: {type: string}
+        secretSource: {type: string, enum: [stored, reference, none]}
+        revision: {type: integer, minimum: 1}
+    AiSettingsInput:
+      type: object
+      required: [enabled, shareBodies]
+      properties:
+        enabled: {type: boolean}
+        shareBodies: {type: boolean}
+        endpoint: {type: string}
+        model: {type: string}
+        secret: {$ref: '#/components/schemas/SecretInput'}
+    Parameter:
+      type: object
+      required: [id, value, default, unit]
+      properties:
+        id: {type: string}
+        value: {type: integer}
+        default: {type: integer}
+        minimum: {type: integer}
+        maximum: {type: integer}
+        unit: {type: string}
+    ParameterValue:
+      type: object
+      required: [value]
+      properties:
+        value: {type: integer}
+
+    # ---------------------------------------------------------------- identity
+    IdentityMapping:
+      type: object
+      required: [id, identityProvider, subject, role, createdAt]
+      properties:
+        id: {$ref: '#/components/schemas/Uuid'}
+        identityProvider: {$ref: '#/components/schemas/IdentityProviderKind'}
+        subject: {type: string}
+        role: {$ref: '#/components/schemas/Role'}
+        displayName: {type: string}
+        email: {type: string}
+        createdAt: {type: string, format: date-time}
+    CreateIdentityMapping:
+      type: object
+      required: [identityProvider, subject, role]
+      properties:
+        identityProvider: {$ref: '#/components/schemas/IdentityProviderKind'}
+        subject: {type: string, minLength: 1}
+        role: {$ref: '#/components/schemas/Role'}
+        displayName: {type: string}
+        email: {type: string}
+    UpdateIdentityMapping:
+      type: object
+      required: [role]
+      properties:
+        role: {$ref: '#/components/schemas/Role'}
+    DelegatedCredential:
+      type: object
+      required: [id, identityMappingId, channel, label, createdAt, expiresAt, state]
+      properties:
+        id: {$ref: '#/components/schemas/Uuid'}
+        identityMappingId: {$ref: '#/components/schemas/Uuid'}
+        channel: {$ref: '#/components/schemas/Channel'}
+        label: {type: string}
+        createdAt: {type: string, format: date-time}
+        expiresAt: {type: string, format: date-time}
+        state: {$ref: '#/components/schemas/DelegatedCredentialState'}
+    IssueDelegatedCredential:
+      type: object
+      required: [label]
+      properties:
+        label: {type: string, minLength: 1, maxLength: 64}
+        expiresInDays: {type: integer, minimum: 1, description: "At most PRM-DELEGATED-CREDENTIAL-MAX-AGE."}
+    IssuedDelegatedCredential:
+      allOf:
+        - {$ref: '#/components/schemas/DelegatedCredential'}
+        - type: object
+          required: [credential]
+          properties:
+            credential: {type: string, description: "Shown once. Marites keeps only its hash (SEC-006)."}
+
+    # ---------------------------------------------------------------- assistant
+    AssistantMessage:
+      type: object
+      required: [text]
+      properties:
+        conversationId: {$ref: '#/components/schemas/Uuid'}
+        text: {type: string, minLength: 1}
+        context:
+          type: object
+          properties:
+            brokerId: {$ref: '#/components/schemas/Uuid'}
+            queueId: {$ref: '#/components/schemas/Uuid'}
+    AssistantEvent:
+      description: One server-sent event. The event name is the property set in `kind`.
+      type: object
+      required: [kind]
+      properties:
+        kind: {type: string, enum: [text, call, proposal, done, error]}
+        conversationId: {$ref: '#/components/schemas/Uuid'}
+        text: {type: string, description: "kind text: the next part of the answer."}
+        call: {type: object, description: "kind call: an API operation the assistant called, as {operationId, summary}.", properties: {operationId: {type: string}, summary: {type: string}}}
+        proposal:
+          type: object
+          description: "kind proposal: a recorded operation the assistant prepared. The web UI runs its own dry run on the ui channel and asks the human to confirm (FR-AI-003)."
+          required: [kind, parameters]
+          properties:
+            kind: {$ref: '#/components/schemas/RecordedOperationKind'}
+            queueId: {$ref: '#/components/schemas/Uuid'}
+            brokerId: {$ref: '#/components/schemas/Uuid'}
+            parameters: {type: object}
+        error: {$ref: '#/components/schemas/Problem'}

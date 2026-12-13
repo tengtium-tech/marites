@@ -1,0 +1,126 @@
+# Roles, channels, access capabilities and the role -> capability matrix.
+# Owned by DOC-SECURITY (06-security.md). Stated here and nowhere else (CONV-003).
+# Wire enums for roles, channels and capabilities are generated from this file into contract/openapi.yaml (CONV-004).
+# Every entry states its own status (CONV-012).
+
+version: 0.1.0
+
+roles:
+  Viewer:  {status: Decided}
+  Support: {status: Decided}
+  Admin:   {status: Decided}
+
+channels:
+  ui:        {status: Decided, meaning: "A request made with a session, from the web UI."}
+  assistant: {status: Decided, meaning: "A request made with a delegated credential issued to the assistant."}
+  mcp:       {status: Decided, meaning: "A request made with a delegated credential issued to an MCP client."}
+
+# The closed set of access capabilities (FR-IAM-003). Each API operation needs exactly one.
+capabilities:
+  queues.read:                  {status: Decided, meaning: "List brokers' queues and read live metadata, dead-letter status, capture state and what is available (FR-QUE-*, FR-CMN-002)."}
+  brokers.read:                 {status: Decided, meaning: "Read broker profiles, without secrets, and their last preflight."}
+  counts.read:                  {status: Decided, meaning: "Read counts and rollups, and the reporting dashboard (FR-CAP-003, FR-RPT-*)."}
+  messages.read:                {status: Decided, meaning: "Read message bodies: archived messages (FR-MSG-004, FR-MSG-005) and the bodies held as audit evidence."}
+  operations.peek:              {status: Decided, meaning: "Peek (FR-MSG-001). Returns bodies."}
+  operations.discard:           {status: Decided, meaning: "Dry-run and run a discard."}
+  operations.replay:            {status: Decided, meaning: "Dry-run and run a replay, including editing a text body."}
+  operations.purge:             {status: Decided, meaning: "Dry-run and run a purge run."}
+  operations.publish:           {status: Decided, meaning: "Dry-run and run a publish."}
+  audit.read:                   {status: Decided, meaning: "Read audit records and operation records, without bodies (FR-AUD-004, FR-AUD-005)."}
+  brokers.manage:               {status: Decided, meaning: "Create, update and delete broker profiles; run a preflight."}
+  queues.manage:                {status: Decided, meaning: "Set a dead-letter override; turn capture and archiving on or off for a queue."}
+  storage.manage:               {status: Decided, meaning: "Change the message archive settings."}
+  ai.manage:                    {status: Decided, meaning: "Change the AI provider settings."}
+  users.manage:                 {status: Decided, meaning: "Create, change and remove identity mappings."}
+  settings.manage:              {status: Decided, meaning: "Change Admin-settable parameters."}
+  assistant.use:                {status: Decided, meaning: "Use the assistant in the web UI."}
+  credentials.manage_own:       {status: Decided, meaning: "Issue and revoke one's own delegated credentials."}
+  credentials.manage_all:       {status: Decided, meaning: "Revoke any user's delegated credentials."}
+
+# Role -> capability matrix. A role holds exactly the capabilities listed.
+matrix:
+  Viewer:
+    status: Decided
+    holds: [queues.read, brokers.read, counts.read, assistant.use, credentials.manage_own]
+  Support:
+    status: Decided
+    holds: [queues.read, brokers.read, counts.read, messages.read,
+            operations.peek, operations.discard, operations.replay, operations.publish,
+            audit.read, assistant.use, credentials.manage_own]
+  Admin:
+    status: Decided
+    holds: [queues.read, brokers.read, counts.read, messages.read,
+            operations.peek, operations.discard, operations.replay, operations.purge, operations.publish,
+            audit.read, brokers.manage, queues.manage, storage.manage, ai.manage, users.manage, settings.manage,
+            assistant.use, credentials.manage_own, credentials.manage_all]
+
+# Capabilities a delegated credential never uses, whatever its user's role holds (SEC-006, SEC-007).
+# Decided by the PO, 2026-11-16.
+channelRestrictions:
+  status: Decided
+  assistant:
+    neverHolds: [brokers.manage, queues.manage, storage.manage, ai.manage, users.manage, settings.manage,
+                 credentials.manage_own, credentials.manage_all]
+  mcp:
+    neverHolds: [brokers.manage, queues.manage, storage.manage, ai.manage, users.manage, settings.manage,
+                 credentials.manage_own, credentials.manage_all, assistant.use]
+
+# The break-glass admin holds the Admin row, on the ui channel only.
+breakGlass:
+  status: Decided
+  role: Admin
+  channels: [ui]
+
+# API operation -> capability (FR-IAM-003, SEC-005). Status: Decided (approved with DOC-API, 2026-11-16).
+# specgen check: every operationId in contract/openapi.yaml appears exactly once, here or in signInOperations.
+signInOperations: [listSignInOptions, startSignIn, signIn, signInWithBreakGlass, getSession, signOut]
+
+operations:
+  getCapabilities:              queues.read
+  listBrokerProfiles:           brokers.read
+  getBrokerProfile:             brokers.read
+  createBrokerProfile:          brokers.manage
+  updateBrokerProfile:          brokers.manage
+  deleteBrokerProfile:          brokers.manage
+  setBrokerSecret:              brokers.manage
+  runPreflight:                 brokers.manage
+  getBrokerFeatures:            queues.read
+  listQueues:                   queues.read
+  getQueue:                     queues.read
+  setDeadLetterOverride:        queues.manage
+  setCapture:                   queues.manage
+  getQueueCounts:               counts.read
+  getCountsReport:              counts.read
+  getReportAvailability:        counts.read
+  peekMessages:                 operations.peek
+  searchArchivedMessages:       messages.read
+  getArchivedMessage:           messages.read
+  dryRunReplay:                 operations.replay
+  runReplay:                    operations.replay
+  dryRunDiscard:                operations.discard
+  runDiscard:                   operations.discard
+  dryRunPurge:                  operations.purge
+  runPurge:                     operations.purge
+  dryRunPublish:                operations.publish
+  runPublish:                   operations.publish
+  listOperations:               audit.read
+  getOperation:                 audit.read
+  listMessageOutcomes:          audit.read
+  getEvidence:                  messages.read
+  listAuditRecords:             audit.read
+  getArchiveSettings:           storage.manage
+  setArchiveSettings:           storage.manage
+  getAiSettings:                ai.manage
+  setAiSettings:                ai.manage
+  listParameters:               settings.manage
+  setParameter:                 settings.manage
+  listIdentityMappings:         users.manage
+  createIdentityMapping:        users.manage
+  updateIdentityMapping:        users.manage
+  deleteIdentityMapping:        users.manage
+  listOwnDelegatedCredentials:  credentials.manage_own
+  issueDelegatedCredential:     credentials.manage_own
+  revokeOwnDelegatedCredential: credentials.manage_own
+  listAllDelegatedCredentials:  credentials.manage_all
+  revokeDelegatedCredential:    credentials.manage_all
+  sendAssistantMessage:         assistant.use

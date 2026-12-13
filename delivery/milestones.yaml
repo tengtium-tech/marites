@@ -1,0 +1,111 @@
+# Milestones for building the first variant. Owned by DOC-PRODUCT (stages are split into milestones here; DR-019).
+# tools/specgen.py turns this file into one GitHub-issue-ready file per milestone in generated/milestones/,
+# and checks that every requirement, security control, UX task and test case belongs to exactly one milestone.
+#
+# How items are assigned:
+#   requirements  a requirement goes to the milestone whose `stage` equals its Stage and whose `areas` include its
+#                 area code, unless another milestone lists it under `requirements`.
+#   security      SEC controls are listed explicitly.
+#   uxTasks       a UX task goes to the milestone that holds its first requirement.
+#   cases         a test case goes to the milestone that holds the first requirement, control or UX task it covers,
+#                 unless a milestone lists it under `cases`.
+#   rerun         S6 and S7 add no requirements. They run the listed levels again against their provider (DOC-VERIFY §4).
+# Every milestone also keeps every earlier milestone's cases passing.
+
+version: 0.1.0
+
+milestones:
+
+  - id: M0
+    title: Foundations
+    stage: S1
+    goal: >-
+      Both repositories exist with the spec as a submodule; the backend image starts with its four entrypoints,
+      validates its settings, migrates the Marites database with the three accounts, and answers health checks;
+      the frontend builds from the generated client; the conformance suite runs in CI against the `core` profile; the spec repository's CI runs specgen and the contract check.
+    areas: [OPS]
+    security: [SEC-014, SEC-015, SEC-016]
+    cases: [TC-CMN-902, TC-CMN-903, TC-CMN-904, TC-CMN-906]
+
+  - id: M1
+    title: Sign-in, roles and access
+    stage: S1
+    goal: >-
+      People sign in with Google, Microsoft Entra ID or the break-glass secret; identity mappings decide roles;
+      every API operation is refused or allowed exactly as model/roles.yaml says; the web UI shell, navigation and
+      sign-in screens meet the accessibility requirements.
+    areas: [IAM]
+    requirements: [NFR-A11Y-001, NFR-A11Y-002]
+    security: [SEC-001, SEC-002, SEC-003, SEC-004, SEC-005, SEC-006, SEC-007, SEC-008, SEC-009, SEC-021, SEC-022]
+    cases: [TC-CMN-905]
+
+  - id: M2
+    title: Broker profiles, preflight and live queues
+    stage: S1
+    goal: >-
+      An Admin connects a RabbitMQ broker with an encrypted secret; preflight reports each missing permission and
+      the feature it degrades; Support sees every queue with live metadata and dead-letter status, and the client
+      knows which features are available.
+    areas: [BRK, QUE, CMN, SEC]
+    requirements: [NFR-OPS-001]
+    security: [SEC-010, SEC-011, SEC-012, SEC-013, SEC-017, SEC-020]
+    cases: [TC-CMN-907]
+
+  - id: M3
+    title: Peek, recorded operations and audit
+    stage: S1
+    goal: >-
+      Support peeks, discards and replays, and an Admin purges, each through a dry run, a typed confirmation and a
+      confirmation token; every message is held and its audit evidence stored before it is removed; operation
+      records survive restarts; audit records and operation records can be read.
+    areas: [MSG, OPR, AUD, REL]
+    requirements: [FR-CMN-003, NFR-A11Y-003, NFR-OPS-003]
+    security: [SEC-019]
+    cases: [TC-OPR-901]
+
+  - id: M4
+    title: Capture, counting and the message archive
+    stage: S2
+    goal: >-
+      An Admin turns capture on for a queue; Marites counts in, out, dead-lettered, operator-sent, operator-removed,
+      depth change and unaccounted per minute, exactly across restarts; the optional message archive keeps bodies
+      and Support can search it.
+    areas: [CAP, STO, MSG, PERF]
+    cases: [TC-CAP-901]
+
+  - id: M5
+    title: Reporting dashboard
+    stage: S3
+    goal: Viewer reports message volume over any range at every offered granularity, with honest gaps.
+    areas: [RPT]
+
+  - id: M6
+    title: Publish
+    stage: S4
+    goal: Support writes a message in the UI and publishes it as a recorded operation.
+    areas: [OPR]
+
+  - id: M7
+    title: Assistant and MCP server
+    stage: S5
+    goal: >-
+      The assistant in the web UI and MCP clients act through delegated credentials with exactly their user's
+      rights; the assistant prepares, the human confirms.
+    areas: [AI]
+    security: [SEC-018]
+
+  - id: M8
+    title: Azure Service Bus
+    stage: S6
+    goal: Every feature of S1 to S5 works on Azure Service Bus as far as model/providers.yaml says it can.
+    areas: []
+    cases: [TC-CAP-902, TC-CMN-901]
+    rerun: {provider: azure_service_bus, levels: [provider-integration]}
+
+  - id: M9
+    title: Google Pub/Sub
+    stage: S7
+    goal: Every feature of S1 to S5 works on Google Pub/Sub as far as model/providers.yaml says it can.
+    areas: []
+    cases: [TC-CAP-903]
+    rerun: {provider: google_pubsub, levels: [provider-integration]}
