@@ -3,7 +3,7 @@
 # Wire enums for roles, channels and capabilities are generated from this file into contract/openapi.yaml (CONV-004).
 # Every entry states its own status (CONV-012).
 
-version: 0.9.1
+version: 0.10.0
 
 roles:
   Viewer:  {status: Decided}

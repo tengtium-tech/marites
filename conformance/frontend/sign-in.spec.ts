@@ -1,20 +1,9 @@
-// The sign-in screens and the shell (DOC-UX §1, §2, SCR-SIGN-IN, SCR-ACCESS-REFUSED; DR-032). The browser signs in through
-// the stand-ins of identity-providers.ts; the backend verifies every ID token as in production.
-import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type APIRequestContext, type Locator, type Page } from '@playwright/test'
+// The sign-in screens and the shell (DOC-UX §1, §2, SCR-SIGN-IN, SCR-ACCESS-REFUSED; DR-032).
+import { expect, test } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
-import { BREAK_GLASS_SECRET, playEntra, playGoogle, type Person } from './identity-providers'
+import { BREAK_GLASS_SECRET } from './identity-providers'
+import { MAIN, NO_BREAK_GLASS, NO_ENTRA, NO_GOOGLE, PROVIDERS, at, checkScreen, map, navigation, play, signInWith, tabTo } from './marites'
 
-const MAIN = 8080
-const NO_BREAK_GLASS = 8082
-const NO_GOOGLE = 8083
-const NO_ENTRA = 8084
-const at = (port: number, path = '') => `http://localhost:${port}${path}`
-const PROVIDERS = [
-  { kind: 'microsoft_entra', button: 'Sign in with Microsoft', name: 'Microsoft Entra ID' },
-  { kind: 'google', button: 'Sign in with Google', name: 'Google' },
-] as const
-type Provider = (typeof PROVIDERS)[number]
 const NOT_BUILT = 'This page is not available in this version of Marites yet.'
 
 // DOC-UX §1 and §2: each navigation item and the capability of its screen.
@@ -25,62 +14,6 @@ const NAVIGATION: Record<string, string> = {
 }
 
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
-
-/** An Admin (the break-glass admin) creates an identity mapping. */
-async function map(request: APIRequestContext, provider: Provider, role: string, fields: Record<string, string> = {}) {
-  const subject = `person-${randomUUID()}`
-  const admin = await request.post(at(MAIN, '/api/v1/auth/break-glass'), { data: { secret: BREAK_GLASS_SECRET } })
-  expect(admin.status(), await admin.text()).toBe(200)
-  const made = await request.post(at(MAIN, '/api/v1/identity-mappings'), {
-    headers: { 'X-CSRF-Token': (await admin.json()).csrfToken, 'Idempotency-Key': randomUUID() },
-    data: { identityProvider: provider.kind, subject, role, ...fields },
-  })
-  expect(made.status(), await made.text()).toBe(201)
-  await request.post(at(MAIN, '/api/v1/auth/sign-out'), { headers: { 'X-CSRF-Token': (await admin.json()).csrfToken } })
-  return subject
-}
-
-/** Both identity providers answer for `person`; their refusals must stay empty. */
-async function play(page: Page, person: Person) {
-  const refusals = [...(await playEntra(page, () => person)), ...(await playGoogle(page, () => person))]
-  return () => expect(refusals, 'the stand-ins refused a request of the web UI').toEqual([])
-}
-
-/** Presses Tab until `target` (or something inside it) has the focus, if it has not already: it is reachable in reading order. */
-async function tabTo(page: Page, target: Locator) {
-  await expect(target).toBeVisible()
-  for (let i = 0; i < 60; i++) {
-    if (await target.evaluate((element) => element.contains(document.activeElement))) return
-    await page.keyboard.press('Tab')
-  }
-  throw new Error(`${target} cannot be reached with the Tab key`)
-}
-
-/** The automated WCAG 2.2 audit (NFR-A11Y-001.AC1) and, at 320 pixels, no horizontal page scrolling (NFR-A11Y-002.AC1). */
-async function checkScreen(page: Page, screen: string) {
-  const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
-  expect(audit.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`), `WCAG violations on ${screen}`).toEqual([])
-  const scrolls = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
-  expect(scrolls, `horizontal page scrolling on ${screen}`).toBe(false)
-}
-
-/** Opens a menu that hides the navigation on a narrow screen (DOC-UX §6), if there is one. */
-async function navigation(page: Page) {
-  const nav = page.getByRole('navigation')
-  if (!(await nav.isVisible())) await page.getByRole('button', { name: /menu/i }).click()
-  await expect(nav).toBeVisible()
-  return nav
-}
-
-async function signInWith(page: Page, provider: Provider, keyboard: boolean) {
-  const button = page.getByRole('button', { name: provider.button })
-  if (keyboard) {
-    await tabTo(page, button)
-    await page.keyboard.press('Enter')
-  } else {
-    await button.click()
-  }
-}
 
 // ---------------------------------------------------------------- TC-IAM-001
 

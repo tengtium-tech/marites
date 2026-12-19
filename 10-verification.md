@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.9.1
+version: 0.10.0
 status: Decided
 ---
 
@@ -188,8 +188,8 @@ Status of every case in this doc: Decided (doc default). A case becomes evidence
 | TC-REL-001 | No recorded operation without the Marites database | backend-http | NFR-REL-001: AC1 | core, faults |  |
 | TC-PERF-001 | Capture rate | provider-integration | NFR-PERF-001: AC1 | core (performance host) |  |
 | TC-PERF-002 | Capture does not slow the adopter's consumers | provider-integration | NFR-PERF-002: AC1 | core (performance host) |  |
-| TC-A11Y-001 | WCAG 2.2 AA and keyboard-only use | frontend-e2e | NFR-A11Y-001: AC1, AC2 | core |  |
-| TC-A11Y-002 | Reflow at 320 pixels | frontend-e2e | NFR-A11Y-002: AC1 | core |  |
+| TC-A11Y-001 | WCAG 2.2 AA and keyboard-only use | frontend-e2e | NFR-A11Y-001: AC1, AC2 | core | Visits every page route of DOC-UX §2 as an Admin, a made-up identifier where the route has one, and signed out SCR-SIGN-IN and SCR-ACCESS-REFUSED; a placeholder counts as the screen. On each: the audit reports no level A or AA violation, and every control is reached with Tab, in reading order, with a visible focus indicator. AC2 for each task is shown by the UX-task cases (§7; DR-033) |
+| TC-A11Y-002 | Reflow at 320 pixels | frontend-e2e | NFR-A11Y-002: AC1 | core | The pages of TC-A11Y-001 at 320 CSS pixels: no horizontal page scrolling, and the side navigation is collapsed into the menu. Each task at that width is shown by the UX-task cases (§7; DR-033) |
 | TC-A11Y-003 | Warn before a confirmation token expires | frontend-e2e | NFR-A11Y-003: AC1, AC2 | core |  |
 | TC-OPS-001 | Runs from the reference compose setup | backend-http | NFR-OPS-001: AC1 | core |  |
 | TC-OPS-002 | Schema changes are a separate step | backend-http | NFR-OPS-002: AC1 | core |  |
@@ -336,3 +336,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.6.1 | 2026-12-19 | Patch: the spec's CI sets MARITES_CLOCK_DIR; TC-SEC-103 has no placeholder test for the part that needs identity mappings (no change in meaning) | Patch, no DR needed |
 | 0.9.0 | 2026-12-20 | §2: the frontend cases play the Microsoft Entra ID authority in the browser; two more backends, one per disabled identity provider; the web UI on every gateway port | DR-032 |
 | 0.9.1 | 2026-12-20 | Patch: `conformance/run.py` installs the browser the frontend cases need; the version lines of `model/`, `contract/errors.yaml` and `delivery/milestones.yaml` that 0.9.0 missed | Patch, no DR needed |
+| 0.10.0 | 2026-12-20 | §5: the pages TC-A11Y-001 and TC-A11Y-002 visit, and what they check | DR-033 |

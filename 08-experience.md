@@ -1,7 +1,7 @@
 ---
 id: DOC-UX
 title: Experience
-version: 0.9.1
+version: 0.10.0
 status: Decided
 ---
 
@@ -169,9 +169,10 @@ Specified in §4.
 - **On save:** `ERR-BRK-002` or `ERR-BRK-004` keep the form filled, show the error panel, and move focus to it (FR-BRK-002). A `201` shows the preflight result before leaving the screen.
 
 ### SCR-USERS
-- **Calls:** `listIdentityMappings`, `createIdentityMapping`, `updateIdentityMapping`, `deleteIdentityMapping`; with `credentials.manage_all`, `listAllDelegatedCredentials` and `revokeDelegatedCredential`.
-- **Shows:** identity provider, subject, name, email, role. Add (identity provider, subject, role), change role, remove — remove with a confirmation that names the person. `ERR-IAM-005` explains that another Admin must exist first.
-- **Delegated credentials** (`credentials.manage_all`): per person, their active delegated credentials, with label, channel and expiry, and a Revoke action.
+- **Calls:** `listIdentityMappings`, `createIdentityMapping`, `updateIdentityMapping`, `deleteIdentityMapping`; from S5, with `credentials.manage_all`, `listAllDelegatedCredentials` and `revokeDelegatedCredential`.
+- **Shows:** identity provider, subject, name, email, role. Add (identity provider, subject, role, and optionally display name and email), change role, remove — remove with a confirmation that names the person. `ERR-IAM-005` explains that another Admin must exist first.
+- **Naming a person:** the display name; without one, the email; without either, "<identity provider> subject <subject>" (DR-033).
+- **Delegated credentials** (`credentials.manage_all`, from S5 with SCR-CREDENTIALS; DR-033): per person, their active delegated credentials, with label, channel and expiry, and a Revoke action.
 
 ### SCR-CREDENTIALS (S5)
 - **Calls:** `listOwnDelegatedCredentials`, `issueDelegatedCredential`, `revokeOwnDelegatedCredential`.
@@ -342,3 +343,4 @@ Decision records approved with this doc: DR-011 (UX task IDs).
 | 0.3.0 | 2026-12-19 | SCR-OPERATION shows the correlation id | DR-026 |
 | 0.5.0 | 2026-12-19 | SCR-SIGN-IN: what the page may load from an identity provider | DR-028 |
 | 0.9.0 | 2026-12-20 | §1: the navigation follows `getSession`; a placeholder for a screen not built yet; the name in the header. §2: the refused route before SCR-QUEUES is built | DR-032 |
+| 0.10.0 | 2026-12-20 | SCR-USERS: the Add form's optional name and email, how a person is named, delegated credentials from S5 | DR-033 |

@@ -1,7 +1,7 @@
 ---
 id: DOC-PRODUCT
 title: Product
-version: 0.9.1
+version: 0.10.0
 status: Decided
 ---
 
