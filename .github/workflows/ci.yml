@@ -38,3 +38,4 @@ jobs:
         env:
           MARITES_BACKEND_IMAGE: backend
           MARITES_FRONTEND_IMAGE: frontend
+          MARITES_CLOCK_DIR: /tmp/clock

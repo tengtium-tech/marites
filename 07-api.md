@@ -1,7 +1,7 @@
 ---
 id: DOC-API
 title: API
-version: 0.6.0
+version: 0.6.1
 status: Decided
 ---
 
