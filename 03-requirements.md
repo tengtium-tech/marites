@@ -1,7 +1,7 @@
 ---
 id: DOC-REQ
 title: Requirements
-version: 0.2.0
+version: 0.3.0
 status: Decided
 ---
 
@@ -524,10 +524,11 @@ The system MUST let a user whose role allows it read audit records, filtered by 
 Status: Decided · Priority: MUST · Stage: S1 · Goals: G-4 · Source: PO decision 2026-11-16
 Parameters: none
 
-The system MUST return, for an operation id, the operation record's state, who started it and through which channel, its counts of total, succeeded, failed, unresolved and remaining messages, and its per-message outcomes, a page at a time.
+The system MUST return, for an operation id, the operation record's state, who started it and through which channel, its counts of total, succeeded, failed, unresolved and remaining messages, the correlation id of the request that started it, and its per-message outcomes, a page at a time.
 
 - **FR-AUD-005.AC1** — Given a purge run that removed 10 of 25 messages, When its operation record is read, Then it reports total 25, succeeded 10, remaining 15, and its per-message outcomes list 10 entries.
 - **FR-AUD-005.AC2** — Given a recorded operation that touched more messages than one page holds, When its per-message outcomes are read page by page, Then every outcome appears exactly once.
+- **FR-AUD-005.AC3** — Given a recorded operation started by a request, When its operation record is read, Then its correlation id equals the `Correlation-Id` header of the response to that request. *(DR-026)*
 
 *Any user whose role holds `audit.read` may read every operation record (DR-008).*
 
@@ -916,3 +917,4 @@ None open.
 | 0.1.0 | 2026-12-12 | FR-OPR-011 statement; FR-AUD-001 audits refusals; FR-STO-004.AC2; FR-OPR-002 typed confirmation for publish (unreleased, no bump) | DR-018 |
 | 0.1.0 | 2026-12-13 | PRM-API-RATE and PRM-BROKER-READ-RETRIES added (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | §1 parameter sources and FR-IAM-006.AC2 cite the PO decision instead of retired OQ IDs; open-questions section (unreleased, no bump) | DR-022 |
+| 0.3.0 | 2026-12-19 | FR-AUD-005 returns the correlation id; AC3 added | DR-026 |

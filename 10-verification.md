@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.2.0
+version: 0.3.0
 status: Decided
 ---
 
@@ -138,7 +138,7 @@ Status of every case in this doc: Decided (doc default). A case becomes evidence
 | TC-AUD-002 | Audit evidence | backend-http | FR-AUD-002: AC1, AC2 | core |  |
 | TC-AUD-003 | Audit records are append-only | backend-http | FR-AUD-003: AC1, AC2, AC3 | core |  |
 | TC-AUD-004 | Read the audit | backend-http | FR-AUD-004: AC1 | core |  |
-| TC-AUD-005 | Read an operation record | backend-http | FR-AUD-005: AC1, AC2 | core |  |
+| TC-AUD-005 | Read an operation record | backend-http | FR-AUD-005: AC1, AC2, AC3 | core |  |
 | TC-CAP-001 | Turn capture on and off | backend-http | FR-CAP-001: AC1, AC2 | core |  |
 | TC-CAP-002 | Capture does not disturb the adopter | provider-integration | FR-CAP-002: AC1 | core |  |
 | TC-CAP-003 | Counts per queue and period | provider-integration | FR-CAP-003: AC1, AC2 | core |  |
@@ -310,3 +310,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.1.0 | 2026-12-13 | TC-SEC-121, TC-SEC-122, TC-CMN-906 and TC-CMN-907 added (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | §2 *Known risks*; measurement cases no longer cite retired OQ IDs; open-questions section (unreleased, no bump) | DR-022 |
 | 0.2.0 | 2026-12-19 | §9 and §10 no longer name `variants/` | DR-025 |
+| 0.3.0 | 2026-12-19 | TC-AUD-005 covers FR-AUD-005.AC3 | DR-026 |

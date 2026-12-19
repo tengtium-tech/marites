@@ -271,6 +271,10 @@
   "file": "decisions/DR-025-variant-docs-live-with-the-variant.md",
   "line": 1
  },
+ "DR-026": {
+  "file": "decisions/DR-026-trace-id-on-operations-and-migrate-connection.md",
+  "line": 1
+ },
  "ENT-AiSettings": {
   "file": "04-domain-and-data.md",
   "line": 63
@@ -497,79 +501,79 @@
  },
  "FR-AI-001": {
   "file": "03-requirements.md",
-  "line": 700
+  "line": 701
  },
  "FR-AI-001.AC1": {
   "file": "03-requirements.md",
-  "line": 706
+  "line": 707
  },
  "FR-AI-002": {
   "file": "03-requirements.md",
-  "line": 708
+  "line": 709
  },
  "FR-AI-002.AC1": {
   "file": "03-requirements.md",
-  "line": 714
+  "line": 715
  },
  "FR-AI-002.AC2": {
   "file": "03-requirements.md",
-  "line": 715
+  "line": 716
  },
  "FR-AI-002.AC3": {
   "file": "03-requirements.md",
-  "line": 716
+  "line": 717
  },
  "FR-AI-003": {
   "file": "03-requirements.md",
-  "line": 718
+  "line": 719
  },
  "FR-AI-003.AC1": {
   "file": "03-requirements.md",
-  "line": 724
+  "line": 725
  },
  "FR-AI-003.AC2": {
   "file": "03-requirements.md",
-  "line": 725
+  "line": 726
  },
  "FR-AI-004": {
   "file": "03-requirements.md",
-  "line": 727
+  "line": 728
  },
  "FR-AI-004.AC1": {
   "file": "03-requirements.md",
-  "line": 733
+  "line": 734
  },
  "FR-AI-005": {
   "file": "03-requirements.md",
-  "line": 735
+  "line": 736
  },
  "FR-AI-005.AC1": {
   "file": "03-requirements.md",
-  "line": 741
+  "line": 742
  },
  "FR-AI-006": {
   "file": "03-requirements.md",
-  "line": 743
+  "line": 744
  },
  "FR-AI-006.AC1": {
   "file": "03-requirements.md",
-  "line": 749
+  "line": 750
  },
  "FR-AI-006.AC2": {
   "file": "03-requirements.md",
-  "line": 750
+  "line": 751
  },
  "FR-AI-007": {
   "file": "03-requirements.md",
-  "line": 752
+  "line": 753
  },
  "FR-AI-007.AC1": {
   "file": "03-requirements.md",
-  "line": 758
+  "line": 759
  },
  "FR-AI-007.AC2": {
   "file": "03-requirements.md",
-  "line": 759
+  "line": 760
  },
  "FR-AUD-001": {
   "file": "03-requirements.md",
@@ -630,6 +634,10 @@
  "FR-AUD-005.AC2": {
   "file": "03-requirements.md",
   "line": 530
+ },
+ "FR-AUD-005.AC3": {
+  "file": "03-requirements.md",
+  "line": 531
  },
  "FR-BRK-001": {
   "file": "03-requirements.md",
@@ -701,127 +709,127 @@
  },
  "FR-CAP-001": {
   "file": "03-requirements.md",
-  "line": 538
+  "line": 539
  },
  "FR-CAP-001.AC1": {
   "file": "03-requirements.md",
-  "line": 544
+  "line": 545
  },
  "FR-CAP-001.AC2": {
   "file": "03-requirements.md",
-  "line": 545
+  "line": 546
  },
  "FR-CAP-002": {
   "file": "03-requirements.md",
-  "line": 547
+  "line": 548
  },
  "FR-CAP-002.AC1": {
   "file": "03-requirements.md",
-  "line": 553
+  "line": 554
  },
  "FR-CAP-003": {
   "file": "03-requirements.md",
-  "line": 555
+  "line": 556
  },
  "FR-CAP-003.AC1": {
   "file": "03-requirements.md",
-  "line": 561
+  "line": 562
  },
  "FR-CAP-003.AC2": {
   "file": "03-requirements.md",
-  "line": 562
+  "line": 563
  },
  "FR-CAP-004": {
   "file": "03-requirements.md",
-  "line": 566
+  "line": 567
  },
  "FR-CAP-004.AC1": {
   "file": "03-requirements.md",
-  "line": 572
+  "line": 573
  },
  "FR-CAP-005": {
   "file": "03-requirements.md",
-  "line": 574
+  "line": 575
  },
  "FR-CAP-005.AC1": {
   "file": "03-requirements.md",
-  "line": 580
+  "line": 581
  },
  "FR-CAP-005.AC2": {
   "file": "03-requirements.md",
-  "line": 581
+  "line": 582
  },
  "FR-CAP-006": {
   "file": "03-requirements.md",
-  "line": 583
+  "line": 584
  },
  "FR-CAP-006.AC1": {
   "file": "03-requirements.md",
-  "line": 589
+  "line": 590
  },
  "FR-CAP-006.AC2": {
   "file": "03-requirements.md",
-  "line": 590
+  "line": 591
  },
  "FR-CAP-007": {
   "file": "03-requirements.md",
-  "line": 592
+  "line": 593
  },
  "FR-CAP-007.AC1": {
   "file": "03-requirements.md",
-  "line": 598
+  "line": 599
  },
  "FR-CAP-008": {
   "file": "03-requirements.md",
-  "line": 600
+  "line": 601
  },
  "FR-CAP-008.AC1": {
   "file": "03-requirements.md",
-  "line": 606
+  "line": 607
  },
  "FR-CAP-009": {
   "file": "03-requirements.md",
-  "line": 608
+  "line": 609
  },
  "FR-CAP-009.AC1": {
   "file": "03-requirements.md",
-  "line": 614
+  "line": 615
  },
  "FR-CAP-010": {
   "file": "03-requirements.md",
-  "line": 616
+  "line": 617
  },
  "FR-CAP-010.AC1": {
   "file": "03-requirements.md",
-  "line": 622
+  "line": 623
  },
  "FR-CMN-001": {
   "file": "03-requirements.md",
-  "line": 765
+  "line": 766
  },
  "FR-CMN-001.AC1": {
   "file": "03-requirements.md",
-  "line": 771
+  "line": 772
  },
  "FR-CMN-002": {
   "file": "03-requirements.md",
-  "line": 773
+  "line": 774
  },
  "FR-CMN-002.AC1": {
   "file": "03-requirements.md",
-  "line": 779
+  "line": 780
  },
  "FR-CMN-002.AC2": {
   "file": "03-requirements.md",
-  "line": 780
+  "line": 781
  },
  "FR-CMN-003": {
   "file": "03-requirements.md",
-  "line": 782
+  "line": 783
  },
  "FR-CMN-003.AC1": {
   "file": "03-requirements.md",
-  "line": 788
+  "line": 789
  },
  "FR-IAM-001": {
   "file": "03-requirements.md",
@@ -1309,75 +1317,75 @@
  },
  "FR-RPT-001": {
   "file": "03-requirements.md",
-  "line": 669
+  "line": 670
  },
  "FR-RPT-001.AC1": {
   "file": "03-requirements.md",
-  "line": 675
+  "line": 676
  },
  "FR-RPT-002": {
   "file": "03-requirements.md",
-  "line": 677
+  "line": 678
  },
  "FR-RPT-002.AC1": {
   "file": "03-requirements.md",
-  "line": 683
+  "line": 684
  },
  "FR-RPT-003": {
   "file": "03-requirements.md",
-  "line": 685
+  "line": 686
  },
  "FR-RPT-003.AC1": {
   "file": "03-requirements.md",
-  "line": 691
+  "line": 692
  },
  "FR-RPT-003.AC2": {
   "file": "03-requirements.md",
-  "line": 692
+  "line": 693
  },
  "FR-STO-001": {
   "file": "03-requirements.md",
-  "line": 628
+  "line": 629
  },
  "FR-STO-001.AC1": {
   "file": "03-requirements.md",
-  "line": 634
+  "line": 635
  },
  "FR-STO-001.AC2": {
   "file": "03-requirements.md",
-  "line": 635
+  "line": 636
  },
  "FR-STO-002": {
   "file": "03-requirements.md",
-  "line": 637
+  "line": 638
  },
  "FR-STO-002.AC1": {
   "file": "03-requirements.md",
-  "line": 643
+  "line": 644
  },
  "FR-STO-002.AC2": {
   "file": "03-requirements.md",
-  "line": 644
+  "line": 645
  },
  "FR-STO-003": {
   "file": "03-requirements.md",
-  "line": 646
+  "line": 647
  },
  "FR-STO-003.AC1": {
   "file": "03-requirements.md",
-  "line": 652
+  "line": 653
  },
  "FR-STO-004": {
   "file": "03-requirements.md",
-  "line": 654
+  "line": 655
  },
  "FR-STO-004.AC1": {
   "file": "03-requirements.md",
-  "line": 660
+  "line": 661
  },
  "FR-STO-004.AC2": {
   "file": "03-requirements.md",
-  "line": 661
+  "line": 662
  },
  "G-1": {
   "file": "02-product.md",
@@ -1461,123 +1469,123 @@
  },
  "NFR-A11Y-001": {
   "file": "03-requirements.md",
-  "line": 852
+  "line": 853
  },
  "NFR-A11Y-001.AC1": {
   "file": "03-requirements.md",
-  "line": 858
+  "line": 859
  },
  "NFR-A11Y-001.AC2": {
   "file": "03-requirements.md",
-  "line": 859
+  "line": 860
  },
  "NFR-A11Y-002": {
   "file": "03-requirements.md",
-  "line": 861
+  "line": 862
  },
  "NFR-A11Y-002.AC1": {
   "file": "03-requirements.md",
-  "line": 867
+  "line": 868
  },
  "NFR-A11Y-003": {
   "file": "03-requirements.md",
-  "line": 869
+  "line": 870
  },
  "NFR-A11Y-003.AC1": {
   "file": "03-requirements.md",
-  "line": 875
+  "line": 876
  },
  "NFR-A11Y-003.AC2": {
   "file": "03-requirements.md",
-  "line": 876
+  "line": 877
  },
  "NFR-OPS-001": {
   "file": "03-requirements.md",
-  "line": 878
+  "line": 879
  },
  "NFR-OPS-001.AC1": {
   "file": "03-requirements.md",
-  "line": 884
+  "line": 885
  },
  "NFR-OPS-002": {
   "file": "03-requirements.md",
-  "line": 886
+  "line": 887
  },
  "NFR-OPS-002.AC1": {
   "file": "03-requirements.md",
-  "line": 892
+  "line": 893
  },
  "NFR-OPS-003": {
   "file": "03-requirements.md",
-  "line": 894
+  "line": 895
  },
  "NFR-OPS-003.AC1": {
   "file": "03-requirements.md",
-  "line": 900
+  "line": 901
  },
  "NFR-PERF-001": {
   "file": "03-requirements.md",
-  "line": 836
+  "line": 837
  },
  "NFR-PERF-001.AC1": {
   "file": "03-requirements.md",
-  "line": 842
+  "line": 843
  },
  "NFR-PERF-002": {
   "file": "03-requirements.md",
-  "line": 844
+  "line": 845
  },
  "NFR-PERF-002.AC1": {
   "file": "03-requirements.md",
-  "line": 850
+  "line": 851
  },
  "NFR-REL-001": {
   "file": "03-requirements.md",
-  "line": 828
+  "line": 829
  },
  "NFR-REL-001.AC1": {
   "file": "03-requirements.md",
-  "line": 834
+  "line": 835
  },
  "NFR-SEC-001": {
   "file": "03-requirements.md",
-  "line": 794
+  "line": 795
  },
  "NFR-SEC-001.AC1": {
   "file": "03-requirements.md",
-  "line": 800
+  "line": 801
  },
  "NFR-SEC-001.AC2": {
   "file": "03-requirements.md",
-  "line": 801
+  "line": 802
  },
  "NFR-SEC-002": {
   "file": "03-requirements.md",
-  "line": 803
+  "line": 804
  },
  "NFR-SEC-002.AC1": {
   "file": "03-requirements.md",
-  "line": 809
+  "line": 810
  },
  "NFR-SEC-002.AC2": {
   "file": "03-requirements.md",
-  "line": 810
+  "line": 811
  },
  "NFR-SEC-003": {
   "file": "03-requirements.md",
-  "line": 812
+  "line": 813
  },
  "NFR-SEC-003.AC1": {
   "file": "03-requirements.md",
-  "line": 818
+  "line": 819
  },
  "NFR-SEC-004": {
   "file": "03-requirements.md",
-  "line": 820
+  "line": 821
  },
  "NFR-SEC-004.AC1": {
   "file": "03-requirements.md",
-  "line": 826
+  "line": 827
  },
  "NG-001": {
   "file": "02-product.md",

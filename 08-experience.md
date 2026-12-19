@@ -1,7 +1,7 @@
 ---
 id: DOC-UX
 title: Experience
-version: 0.2.0
+version: 0.3.0
 status: Decided
 ---
 
@@ -132,7 +132,7 @@ Specified in §4.
 
 ### SCR-OPERATION
 - **Calls:** `getOperation`, `listMessageOutcomes`, `getEvidence`.
-- **Shows:** kind, queue, broker profile, who started it, channel, the assistant request if any, state, counts (total, succeeded, failed, skipped, unresolved, remaining), start and finish times.
+- **Shows:** kind, queue, broker profile, who started it, channel, the assistant request if any, state, counts (total, succeeded, failed, skipped, unresolved, remaining), start and finish times, and the correlation id, which can be copied.
 - **Progress:** while the state is not final, the screen reads `getOperation` at most once a second and announces state changes politely (§6).
 - **Outcomes:** a paged table of per-message outcomes with the error code and reason. A row opens the evidence: body before and, for an edited replay, body after, with a text difference (FR-AUD-002.AC1).
 - **Unresolved:** when any outcome is `unresolved`, a prominent notice: "Marites cannot tell whether these messages were affected. Check the broker before acting on them again." Never a retry action.
@@ -337,3 +337,4 @@ Decision records approved with this doc: DR-011 (UX task IDs).
 | 0.1.0 | 2026-12-12 | Patch: SCR-QUEUE counts are by hour; open-questions section brought up to date (wording only, Phase 5 review) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | *Depends on* names DOC-DESIGN (unreleased, no bump) | DR-021 |
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
+| 0.3.0 | 2026-12-19 | SCR-OPERATION shows the correlation id | DR-026 |

@@ -1,7 +1,7 @@
 ---
 id: DOC-ARCH
 title: Architecture
-version: 0.2.0
+version: 0.3.0
 status: Decided
 ---
 
@@ -198,7 +198,7 @@ Settings come from environment variables. A setting marked *secret* comes from a
 |---|---|---|---|
 | MARITES_DATABASE_URL | Connection to the Marites database for the `service` account | — (required) | yes |
 | MARITES_DATABASE_MIGRATION_URL | Connection for the `migration` account; used only by `migrate` | — (required for `migrate`) | yes |
-| MARITES_DATABASE_MAINTENANCE_URL | Connection for the `maintenance` account; used by retention | — (required for `worker`) | yes |
+| MARITES_DATABASE_MAINTENANCE_URL | Connection for the `maintenance` account; used by retention, and by `migrate` to grant the account its rights | — (required for `worker` and `migrate`) | yes |
 | MARITES_MASTER_KEY | The master key, 32 bytes, base64 | — (required) | yes |
 | MARITES_MASTER_KEY_PREVIOUS | The previous master key, during rotation. When set, `migrate` re-encrypts every stored secret under MARITES_MASTER_KEY (SEC-012, DR-018) | none | yes |
 | MARITES_BREAK_GLASS_SECRET | The break-glass secret; break-glass is off when unset (FR-IAM-006) | none | yes |
@@ -330,3 +330,4 @@ Decision records approved with this doc: DR-012, DR-013.
 | 0.1.0 | 2026-12-13 | §3 read-only broker calls retried; §8 MARITES_OTLP_ENDPOINT; §9.1 rate limit per process; §9.3 trace context (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
 | 0.2.0 | 2026-12-19 | §8.1 *Form of the values*; one open question on broker profiles from MARITES_CONFIG_FILE | DR-024 |
+| 0.3.0 | 2026-12-19 | §8 MARITES_DATABASE_MAINTENANCE_URL is required for `migrate` | DR-026 |

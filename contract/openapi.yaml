@@ -3,7 +3,7 @@ openapi: 3.1.0
 # Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
 info:
   title: Marites API
-  version: 0.2.0
+  version: 0.3.0
   description: >-
     The HTTP contract every Marites backend implements and every frontend is generated from.
     Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.
@@ -1233,7 +1233,7 @@ components:
         remaining: {type: integer}
     Operation:
       type: object
-      required: [id, kind, queueId, brokerId, startedBy, channel, state, counts, createdAt]
+      required: [id, kind, queueId, brokerId, startedBy, channel, state, counts, correlationId, createdAt]
       properties:
         id: {$ref: '#/components/schemas/Uuid'}
         kind: {$ref: '#/components/schemas/RecordedOperationKind'}
@@ -1244,6 +1244,7 @@ components:
         assistantRequest: {type: string}
         state: {$ref: '#/components/schemas/OperationState'}
         counts: {$ref: '#/components/schemas/OperationCounts'}
+        correlationId: {type: string, pattern: '^[0-9a-f]{32}$', description: "The correlation id of the request that started the operation (DR-026)."}
         createdAt: {type: string, format: date-time}
         finishedAt: {type: string, format: date-time}
     OperationPage:
