@@ -91,9 +91,31 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
 
+  # One backend per disabled identity provider (DR-032), the web UI and the API through the gateway.
+  backend-no-google:
+    <<: *backend
+    command: [api]
+    environment:
+      <<: *environment
+      MARITES_GOOGLE_ENABLED: "false"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  backend-no-entra:
+    <<: *backend
+    command: [api]
+    environment:
+      <<: *environment
+      MARITES_ENTRA_ENABLED: "false"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
   frontend:
     image: ${MARITES_FRONTEND_IMAGE:?the frontend image under test}
     profiles: [core]
+    environment:
+      # DOC-ARCH §8: the web UI may call this authority (DR-028). The browser never reaches it: the cases answer for it (DR-032).
+      MARITES_ENTRA_AUTHORITY_URL: http://mock-openid:8080/entra
 
   gateway:
     image: nginx:1.30.9-alpine
@@ -104,10 +126,12 @@ services:
       - 127.0.0.1:8080:8080
       - 127.0.0.1:8081:8081
       - 127.0.0.1:8082:8082
+      - 127.0.0.1:8083:8083
+      - 127.0.0.1:8084:8084
     networks:
       default:
         ipv4_address: 172.30.77.10
-    depends_on: [backend, backend-no-identity-provider, backend-no-break-glass, frontend]
+    depends_on: [backend, backend-no-identity-provider, backend-no-break-glass, backend-no-google, backend-no-entra, frontend]
 
 networks:
   default:

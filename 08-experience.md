@@ -1,7 +1,7 @@
 ---
 id: DOC-UX
 title: Experience
-version: 0.8.0
+version: 0.9.0
 status: Decided
 ---
 
@@ -36,12 +36,13 @@ What each screen of the web UI shows, how it behaves in every state, and how a u
 
 ## 1. Navigation
 
-- **Calls:** `getSession` on load (no session → SCR-SIGN-IN), `getCapabilities` for the navigation and the assistant button, `signOut` from the header.
+- **Calls:** `getSession` on load (no session → SCR-SIGN-IN) and for the navigation, `getCapabilities` for the assistant button only, from the stage that builds the assistant, `signOut` from the header (DR-032).
 - A fixed side navigation on wide screens; a menu button that opens it on narrow screens (§6).
-- An item appears only when the signed-in user holds the capability of its screen (§2). Hiding is usability only; the server decides (SEC-005).
+- An item appears only when the signed-in user holds the capability of its screen (§2), as `getSession.capabilities` lists it. Hiding is usability only; the server decides (SEC-005).
+- A screen that is not built yet still has its item. Its route shows, inside the shell, the screen's name as its heading and the text "This page is not available in this version of Marites yet." It makes no API call of its own. The milestone that builds the screen replaces it (DR-032).
 - Order: Queues · Reports · Operations · Audit · Publish · Brokers · Users · Settings (Storage, AI, Parameters) · My credentials.
 - The assistant opens as a drawer from a button in the header, on every screen, when the user holds `assistant.use` and the assistant is on (`getCapabilities.assistantOn`).
-- The header shows the user's name, role, and a sign-out action. When the user is the break-glass admin, the header shows a permanent "Break-glass session" banner.
+- The header shows the user's name, role, and a sign-out action. The name is `getSession.displayName`; without one, `getSession.email`; without either, no name, only the role. For the break-glass admin the name is "Break-glass admin", and the header shows a permanent "Break-glass session" banner (DR-032).
 
 ## 2. Screen inventory
 
@@ -70,7 +71,7 @@ What each screen of the web UI shows, how it behaves in every state, and how a u
 | SCR-SETTINGS-PARAMETERS | `/settings/parameters` | `settings.manage` | S1 |
 | SCR-ASSISTANT | drawer | `assistant.use` | S5 |
 
-A route the user may not see shows SCR-QUEUES with a notice "You do not have access to that page". A route that does not exist shows a "Page not found" message with a link to SCR-QUEUES.
+A route the user may not see shows SCR-QUEUES with a notice "You do not have access to that page"; until SCR-QUEUES is built, its placeholder (§1). This holds for the route of a screen that is not built yet too. A route that does not exist shows a "Page not found" message with a link to SCR-QUEUES.
 
 ## 3. Screens
 
@@ -340,3 +341,4 @@ Decision records approved with this doc: DR-011 (UX task IDs).
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
 | 0.3.0 | 2026-12-19 | SCR-OPERATION shows the correlation id | DR-026 |
 | 0.5.0 | 2026-12-19 | SCR-SIGN-IN: what the page may load from an identity provider | DR-028 |
+| 0.9.0 | 2026-12-20 | §1: the navigation follows `getSession`; a placeholder for a screen not built yet; the name in the header. §2: the refused route before SCR-QUEUES is built | DR-032 |

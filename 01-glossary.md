@@ -1,7 +1,7 @@
 ---
 id: DOC-GLOSSARY
 title: Glossary
-version: 0.8.0
+version: 0.9.0
 status: Decided
 ---
 

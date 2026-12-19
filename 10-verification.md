@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.8.0
+version: 0.9.0
 status: Decided
 ---
 
@@ -63,10 +63,10 @@ The reference compose setup is `conformance/compose.yaml` (DR-014). Profiles:
 - Every image is pinned to an exact tag in `conformance/compose.yaml`. The tags are chosen when the suite is first built (the first milestone) and recorded there; this doc names only the version lines.
 - The setup seeds: a break-glass secret (FR-IAM-006), a minimal-permission broker user per provider holding exactly the permission table rows (SEC-020), one broker user missing each row in turn (FR-BRK-003.AC2), and one identity in the mock OpenID provider per role.
 - The backend under test points MARITES_GOOGLE_ISSUER, MARITES_GOOGLE_JWKS_URL and MARITES_ENTRA_AUTHORITY_URL at the mock OpenID provider (DR-015). Nothing else differs from a production build.
-- The mock OpenID provider is part of the suite, in `conformance/mock-openid/`. It serves a Google issuer and a Microsoft Entra ID authority `<authority>/<tenant>/v2.0`, each with its OpenID configuration and keys. Its signing key is a public test key in `conformance/seed/`, so a case signs the ID tokens it needs, and signs a token with a bad signature with another key. Its identities, one per role and the same for both identity providers, are in `conformance/seed/identities.json`. The authorization endpoints the frontend cases need join it with those cases (DR-030).
-- Besides `backend`, two backends run the entrypoint `api` on the same Marites database, behind the gateway: `backend-no-identity-provider`, with both identity providers disabled, on gateway port 8081, and `backend-no-break-glass`, with no break-glass secret, on gateway port 8082 (DR-029).
+- The mock OpenID provider is part of the suite, in `conformance/mock-openid/`. It serves a Google issuer and a Microsoft Entra ID authority `<authority>/<tenant>/v2.0`, each with its OpenID configuration and keys. Its signing key is a public test key in `conformance/seed/`, so a case signs the ID tokens it needs, and signs a token with a bad signature with another key. Its identities, one per role and the same for both identity providers, are in `conformance/seed/identities.json`. The frontend cases answer the browser's requests to its Microsoft Entra ID authority themselves: the OpenID configuration, the authorization endpoint and the token endpoint. They sign the ID token with the same key, and refuse a request that is not the one DOC-API §3 describes: response type `code`, the answer in the fragment, the redirect URI `<MARITES_PUBLIC_URL>/sign-in`, a `state`, a nonce, and an S256 code challenge that the code verifier matches (DR-032).
+- Besides `backend`, two backends run the entrypoint `api` on the same Marites database, behind the gateway: `backend-no-identity-provider`, with both identity providers disabled, on gateway port 8081, `backend-no-break-glass`, with no break-glass secret, on gateway port 8082 (DR-029), `backend-no-google`, with Google disabled, on gateway port 8083, and `backend-no-entra`, with Microsoft Entra ID disabled, on gateway port 8084 (DR-032). The gateway serves the web UI on each of these ports too.
 - Every backend sets MARITES_CLOCK_OFFSET_FILE to one shared file, which `conformance/run.py` creates with `0`. A case only raises the offset, by adding to its current value; it never lowers it (DR-029).
-- The frontend cases replace the script of Google Identity Services with a stand-in that returns an ID token of the mock, because that script always talks to Google. A person checks the first real sign-in with each identity provider once per variant, and the variant's documents record it (DR-028).
+- The frontend cases replace the script of Google Identity Services with a stand-in that returns an ID token of the mock, because that script always talks to Google. Neither stand-in shows that a real identity provider accepts the web UI's requests. A person checks the first real sign-in with each identity provider once per variant, and the variant's documents record it (DR-028).
 
 **What the suite knows about a variant.** Besides its two images, only the file `conformance.json` at the root of its repository (DR-027):
 
@@ -334,3 +334,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.7.0 | 2026-12-19 | §2: the mock OpenID provider | DR-030 |
 | 0.8.0 | 2026-12-19 | Cases of the role matrix, identity mappings, delegated credentials and rate limits; the `assistant` channel of TC-CMN-905 waits for the assistant (M7), the only issuer of its credentials (no change in meaning) | DR-031 |
 | 0.6.1 | 2026-12-19 | Patch: the spec's CI sets MARITES_CLOCK_DIR; TC-SEC-103 has no placeholder test for the part that needs identity mappings (no change in meaning) | Patch, no DR needed |
+| 0.9.0 | 2026-12-20 | §2: the frontend cases play the Microsoft Entra ID authority in the browser; two more backends, one per disabled identity provider; the web UI on every gateway port | DR-032 |

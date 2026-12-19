@@ -3,7 +3,7 @@ openapi: 3.1.0
 # Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
 info:
   title: Marites API
-  version: 0.8.0
+  version: 0.9.0
   description: >-
     The HTTP contract every Marites backend implements and every frontend is generated from.
     Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.
@@ -881,8 +881,9 @@ components:
       required: [principal, capabilities, csrfToken, expiresAt]
       properties:
         principal: {$ref: '#/components/schemas/Principal'}
-        email: {type: string}
-        capabilities: {type: array, items: {$ref: '#/components/schemas/AccessCapability'}}
+        displayName: {type: string, description: "The identity mapping's, now. Absent when it has none, and for the break-glass admin (DR-032)."}
+        email: {type: string, description: "The identity mapping's, now. Absent when it has none, and for the break-glass admin (DR-032)."}
+        capabilities: {type: array, items: {$ref: '#/components/schemas/AccessCapability'}, description: "The role's capabilities on the ui channel; the web UI's navigation follows them (DR-032)."}
         csrfToken: {type: string, description: "Send in X-CSRF-Token on every state-changing request."}
         expiresAt: {type: string, format: date-time}
 

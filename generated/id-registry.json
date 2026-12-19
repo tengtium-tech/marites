@@ -295,6 +295,10 @@
   "file": "decisions/DR-031-audit-of-access-refusals-and-break-glass-credentials.md",
   "line": 1
  },
+ "DR-032": {
+  "file": "decisions/DR-032-web-ui-shell-and-sign-in-cases.md",
+  "line": 1
+ },
  "ENT-AiSettings": {
   "file": "04-domain-and-data.md",
   "line": 64
@@ -2041,91 +2045,91 @@
  },
  "SCR-ACCESS-REFUSED": {
   "file": "08-experience.md",
-  "line": 51
+  "line": 52
  },
  "SCR-ARCHIVE-SEARCH": {
   "file": "08-experience.md",
-  "line": 55
+  "line": 56
  },
  "SCR-ASSISTANT": {
   "file": "08-experience.md",
-  "line": 71
+  "line": 72
  },
  "SCR-AUDIT": {
   "file": "08-experience.md",
-  "line": 60
+  "line": 61
  },
  "SCR-BROKER": {
   "file": "08-experience.md",
-  "line": 64
+  "line": 65
  },
  "SCR-BROKER-EDIT": {
   "file": "08-experience.md",
-  "line": 65
+  "line": 66
  },
  "SCR-BROKERS": {
   "file": "08-experience.md",
-  "line": 63
+  "line": 64
  },
  "SCR-CONFIRM": {
   "file": "08-experience.md",
-  "line": 57
+  "line": 58
  },
  "SCR-CREDENTIALS": {
   "file": "08-experience.md",
-  "line": 67
+  "line": 68
  },
  "SCR-MESSAGE": {
   "file": "08-experience.md",
-  "line": 56
+  "line": 57
  },
  "SCR-OPERATION": {
   "file": "08-experience.md",
-  "line": 59
+  "line": 60
  },
  "SCR-OPERATIONS": {
   "file": "08-experience.md",
-  "line": 58
+  "line": 59
  },
  "SCR-PEEK": {
   "file": "08-experience.md",
-  "line": 54
+  "line": 55
  },
  "SCR-PUBLISH": {
   "file": "08-experience.md",
-  "line": 62
+  "line": 63
  },
  "SCR-QUEUE": {
   "file": "08-experience.md",
-  "line": 53
+  "line": 54
  },
  "SCR-QUEUES": {
   "file": "08-experience.md",
-  "line": 52
+  "line": 53
  },
  "SCR-REPORTS": {
   "file": "08-experience.md",
-  "line": 61
+  "line": 62
  },
  "SCR-SETTINGS-AI": {
   "file": "08-experience.md",
-  "line": 69
+  "line": 70
  },
  "SCR-SETTINGS-PARAMETERS": {
   "file": "08-experience.md",
-  "line": 70
+  "line": 71
  },
  "SCR-SETTINGS-STORAGE": {
   "file": "08-experience.md",
-  "line": 68
+  "line": 69
  },
  "SCR-SIGN-IN": {
   "file": "08-experience.md",
-  "line": 50
+  "line": 51
  },
  "SCR-USERS": {
   "file": "08-experience.md",
-  "line": 66
+  "line": 67
  },
  "SEC-001": {
   "file": "06-security.md",
@@ -3053,115 +3057,115 @@
  },
  "UXT-001": {
   "file": "08-experience.md",
-  "line": 298
+  "line": 299
  },
  "UXT-002": {
   "file": "08-experience.md",
-  "line": 299
+  "line": 300
  },
  "UXT-003": {
   "file": "08-experience.md",
-  "line": 300
+  "line": 301
  },
  "UXT-004": {
   "file": "08-experience.md",
-  "line": 301
+  "line": 302
  },
  "UXT-005": {
   "file": "08-experience.md",
-  "line": 302
+  "line": 303
  },
  "UXT-006": {
   "file": "08-experience.md",
-  "line": 303
+  "line": 304
  },
  "UXT-007": {
   "file": "08-experience.md",
-  "line": 304
+  "line": 305
  },
  "UXT-008": {
   "file": "08-experience.md",
-  "line": 305
+  "line": 306
  },
  "UXT-009": {
   "file": "08-experience.md",
-  "line": 306
+  "line": 307
  },
  "UXT-010": {
   "file": "08-experience.md",
-  "line": 307
+  "line": 308
  },
  "UXT-011": {
   "file": "08-experience.md",
-  "line": 308
+  "line": 309
  },
  "UXT-012": {
   "file": "08-experience.md",
-  "line": 309
+  "line": 310
  },
  "UXT-013": {
   "file": "08-experience.md",
-  "line": 310
+  "line": 311
  },
  "UXT-014": {
   "file": "08-experience.md",
-  "line": 311
+  "line": 312
  },
  "UXT-015": {
   "file": "08-experience.md",
-  "line": 312
+  "line": 313
  },
  "UXT-016": {
   "file": "08-experience.md",
-  "line": 313
+  "line": 314
  },
  "UXT-017": {
   "file": "08-experience.md",
-  "line": 314
+  "line": 315
  },
  "UXT-018": {
   "file": "08-experience.md",
-  "line": 315
+  "line": 316
  },
  "UXT-019": {
   "file": "08-experience.md",
-  "line": 316
+  "line": 317
  },
  "UXT-020": {
   "file": "08-experience.md",
-  "line": 317
+  "line": 318
  },
  "UXT-021": {
   "file": "08-experience.md",
-  "line": 318
+  "line": 319
  },
  "UXT-022": {
   "file": "08-experience.md",
-  "line": 319
+  "line": 320
  },
  "UXT-023": {
   "file": "08-experience.md",
-  "line": 320
+  "line": 321
  },
  "UXT-024": {
   "file": "08-experience.md",
-  "line": 321
+  "line": 322
  },
  "UXT-025": {
   "file": "08-experience.md",
-  "line": 322
+  "line": 323
  },
  "UXT-026": {
   "file": "08-experience.md",
-  "line": 323
+  "line": 324
  },
  "UXT-027": {
   "file": "08-experience.md",
-  "line": 324
+  "line": 325
  },
  "UXT-028": {
   "file": "08-experience.md",
-  "line": 325
+  "line": 326
  },
  "createBrokerProfile": {
   "file": "contract/openapi.yaml",

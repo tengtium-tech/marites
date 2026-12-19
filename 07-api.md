@@ -1,7 +1,7 @@
 ---
 id: DOC-API
 title: API
-version: 0.8.0
+version: 0.9.0
 status: Decided
 ---
 
@@ -63,6 +63,7 @@ The HTTP interface between every Marites frontend and every Marites backend. Any
   | Google | Google Identity Services: its own button, in a popup, with the nonce | The origin of MARITES_PUBLIC_URL, as an authorized JavaScript origin. For `localhost`, also `http://localhost`. No redirect URI |
   | Microsoft Entra ID | The authorization code flow with PKCE, run by the web UI, with the nonce. The answer comes back in the fragment of the address | `<MARITES_PUBLIC_URL>/sign-in`, as a redirect URI of the type single-page application |
 
+- `getSession` returns the identity mapping's `displayName` and `email` whenever it has them, as they are now, not as they were at sign-in (DR-032). The break-glass admin has neither.
 - A nonce is used once, and only for PRM-SIGN-IN-NONCE-MAX-AGE (ENT-SignInNonce; DR-030). The web UI discards every token it received as soon as `signIn` has answered.
 - The sign-in operations are the only operations without an access capability (`signInOperations` in `model/roles.yaml`). Every other operation needs the capability mapped to it (SEC-005).
 
@@ -149,3 +150,4 @@ None open. No operation resolves an unresolved outcome (NG-014).
 | 0.4.0 | 2026-12-19 | §8: ERR-CMN-010 for an unexpected failure | DR-027 |
 | 0.5.0 | 2026-12-19 | §3: how the web UI gets an ID token; `SignInOptions` gains `authorityUrl` | DR-028 |
 | 0.7.0 | 2026-12-19 | §3: how long a nonce lives | DR-030 |
+| 0.9.0 | 2026-12-20 | §3: the name and email in `getSession` | DR-032 |
