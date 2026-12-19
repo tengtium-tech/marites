@@ -3,7 +3,7 @@ openapi: 3.1.0
 # Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
 info:
   title: Marites API
-  version: 0.3.0
+  version: 0.4.0
   description: >-
     The HTTP contract every Marites backend implements and every frontend is generated from.
     Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.
@@ -786,11 +786,11 @@ components:
     ErrorCode:
       # generated from contract/errors.yaml#errors — do not edit
       type: string
-      enum: ["ERR-CMN-001", "ERR-CMN-002", "ERR-CMN-003", "ERR-CMN-004", "ERR-CMN-005", "ERR-CMN-006", "ERR-CMN-007", "ERR-CMN-008", "ERR-CMN-009", "ERR-IAM-001", "ERR-IAM-002", "ERR-IAM-003", "ERR-IAM-004", "ERR-IAM-005", "ERR-IAM-006", "ERR-BRK-001", "ERR-BRK-002", "ERR-BRK-003", "ERR-BRK-004", "ERR-BRK-005", "ERR-CAP-001", "ERR-OPR-001", "ERR-OPR-002", "ERR-OPR-003", "ERR-OPR-005", "ERR-OPR-006", "ERR-OPR-007", "ERR-OPR-008", "ERR-OPR-009", "ERR-OPR-010", "ERR-STO-001", "ERR-STO-002", "ERR-RPT-001", "ERR-AI-001", "ERR-AI-002"]
+      enum: ["ERR-CMN-001", "ERR-CMN-002", "ERR-CMN-003", "ERR-CMN-004", "ERR-CMN-005", "ERR-CMN-006", "ERR-CMN-007", "ERR-CMN-008", "ERR-CMN-009", "ERR-CMN-010", "ERR-IAM-001", "ERR-IAM-002", "ERR-IAM-003", "ERR-IAM-004", "ERR-IAM-005", "ERR-IAM-006", "ERR-BRK-001", "ERR-BRK-002", "ERR-BRK-003", "ERR-BRK-004", "ERR-BRK-005", "ERR-CAP-001", "ERR-OPR-001", "ERR-OPR-002", "ERR-OPR-003", "ERR-OPR-005", "ERR-OPR-006", "ERR-OPR-007", "ERR-OPR-008", "ERR-OPR-009", "ERR-OPR-010", "ERR-STO-001", "ERR-STO-002", "ERR-RPT-001", "ERR-AI-001", "ERR-AI-002"]
     ErrorOutcome:
       # generated from contract/errors.yaml#outcomes — do not edit
       type: string
-      enum: ["rejected", "denied", "not_found", "conflict", "unavailable", "too_many"]
+      enum: ["rejected", "denied", "not_found", "conflict", "unavailable", "too_many", "internal"]
     AuditAction:
       # generated from model/data/entities.schema.json#$defs.AuditAction.enum — do not edit
       type: string

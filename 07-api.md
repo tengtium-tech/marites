@@ -1,7 +1,7 @@
 ---
 id: DOC-API
 title: API
-version: 0.3.0
+version: 0.4.0
 status: Decided
 ---
 
@@ -113,6 +113,7 @@ The order of checks on a run, each refusing with nothing changed:
 - Clients branch on `code` only.
 - A `retryable` response with status 429 or 503 carries `Retry-After`.
 - Any operation can answer `ERR-CMN-009` when the caller passes its request rate limit (SEC-022).
+- Any operation can answer `ERR-CMN-010` when Marites itself fails. The response says nothing about the cause; the log does, under the same correlation id.
 - Every response, errors included, carries `Cache-Control: no-store` (SEC-021).
 - An error code with status `none` in `contract/errors.yaml` appears only in a per-message outcome (`MessageOutcomeEntry.errorCode`), never as a response.
 - A response never contains a secret (SEC-013).
@@ -137,3 +138,4 @@ None open. No operation resolves an unresolved outcome (NG-014).
 | 0.1.0 | 2026-12-12 | Patch: a hand-written count removed from §3 (wording only, Phase 5 review) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | §8: rate-limit error and no-store (SEC-021, SEC-022) (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
+| 0.4.0 | 2026-12-19 | §8: ERR-CMN-010 for an unexpected failure | DR-027 |

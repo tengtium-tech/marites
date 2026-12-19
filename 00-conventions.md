@@ -1,7 +1,7 @@
 ---
 id: DOC-CONV
 title: Conventions
-version: 0.3.0
+version: 0.4.0
 status: Decided
 ---
 
@@ -66,6 +66,8 @@ These terms describe the spec, not the product. They are defined here and nowher
 | `generated/` | Index, traceability tables, ID registry, milestone files | generated |
 | `tools/specgen.py` | The generator and checker of §10 | DOC-CONV |
 | `conformance/compose.yaml` | The reference compose setup and its profiles | DOC-VERIFY |
+| `conformance/seed/` | The files the setup is seeded with | DOC-VERIFY |
+| `conformance/run.py` | Runs the suite and writes the recorded run | DOC-VERIFY |
 | `conformance/backend/` | The `backend-http` and `provider-integration` cases and the harness (Python) | DOC-VERIFY |
 | `conformance/frontend/` | The `frontend-contract` and `frontend-e2e` cases (TypeScript) | DOC-VERIFY |
 
@@ -365,3 +367,4 @@ None open.
 | 0.1.0 | 2026-12-13 | Patch: `CODER.md` renamed `DEVELOPER.md`; §5.2 and the doc template describe open questions without the retired register (wording only) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | *variant* is one frontend paired with one backend in one repository (unreleased, no bump) | DR-023 |
 | 0.2.0 | 2026-12-19 | §2 the `variants/` row removed; *variant* keeps its documents in its own repository | DR-025 |
+| 0.4.0 | 2026-12-19 | §2: `conformance/run.py` and `conformance/seed/` added to the layout | DR-027 |

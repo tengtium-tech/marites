@@ -63,7 +63,7 @@ The spec is **stack-neutral**. The first variant is a React frontend with a C# b
 3. **Write the cases first.** In the spec repository, not through the submodule, write or extend the conformance cases of the milestone in `conformance/` (DR-014). They are released in a new spec version, and the variant moves its pin to it (DR-025). The languages are fixed: the backend suite in Python with pytest, the frontend suite in TypeScript with Playwright. A case runs each acceptance criterion exactly as written (DOC-VERIFY §5).
 4. **Build** the backend, then the frontend, until the milestone's cases pass against the reference compose setup (`conformance/compose.yaml`).
 5. **Keep earlier milestones green.** Run the whole suite, not only the new cases.
-6. **Record the run.** Commit the recorded run file (DOC-VERIFY §9).
+6. **Record the run.** Run `conformance/run.py` and commit the recorded run file to the spec repository (DOC-VERIFY §9).
 7. **Finish.** Tick the milestone's checklist. The milestone is done when its *Done when* list holds.
 
 Work one milestone at a time, in order. M0 comes first; nothing else starts until its CI runs the suite.

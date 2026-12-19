@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+test-results/
+playwright-report/
+.env
+.env.*
+.vs/
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.pem
+*.key

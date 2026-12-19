@@ -3,13 +3,13 @@
 #
 # Fields:
 #   status     HTTP status. "none" for a code used only as a per-message outcome error, never as a response.
-#   outcome    rejected | denied | not_found | conflict | unavailable | too_many   (owned here)
+#   outcome    rejected | denied | not_found | conflict | unavailable | too_many | internal   (owned here)
 #   retryable  Whether the identical request may be repeated unchanged. Never true for rejected or denied.
 #   title      Fixed English title. Clients show it; they branch on the code, never on the title.
 #   remedy     What the user should do.
 #   status_    Proposed | Decided
 
-version: 0.3.0
+version: 0.4.0
 
 outcomes:
   rejected:    The request is wrong and will fail again unchanged.
@@ -18,6 +18,7 @@ outcomes:
   conflict:    The request conflicts with the current state; read the state and decide again.
   unavailable: Something Marites depends on cannot be reached; nothing was changed.
   too_many:    A limit on attempts was reached; wait for the time in Retry-After.
+  internal:    Marites itself failed; the response does not say whether anything changed.
 
 errors:
 
@@ -31,6 +32,7 @@ errors:
   ERR-CMN-007: {status: 503, outcome: unavailable, retryable: true,  status_: Decided, title: "The Marites database is unavailable",               remedy: "Wait and retry. Nothing was changed."}
   ERR-CMN-008: {status: 400, outcome: rejected,    retryable: false, status_: Decided, title: "Idempotency-Key is required",                       remedy: "Send an Idempotency-Key header."}
   ERR-CMN-009: {status: 429, outcome: too_many,    retryable: true,  status_: Decided, title: "Too many requests",                                 remedy: "Wait for the time in Retry-After, then try again."}
+  ERR-CMN-010: {status: 500, outcome: internal,    retryable: false, status_: Decided, title: "Marites failed unexpectedly",                       remedy: "Read the current state before you try again. Give an Admin the correlation id of this response."}
 
   # ---- identity and access
   ERR-IAM-001: {status: 401, outcome: denied,      retryable: false, status_: Decided, title: "No valid credential",                               remedy: "Sign in again."}

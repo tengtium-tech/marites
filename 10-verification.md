@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.3.0
+version: 0.4.0
 status: Decided
 ---
 
@@ -50,16 +50,27 @@ The reference compose setup is `conformance/compose.yaml` (DR-014). Profiles:
 
 | Profile | Adds | Used by |
 |---|---|---|
-| `core` | Marites database (PostgreSQL); RabbitMQ 3.13.x and RabbitMQ 4.x, each with the management plugin; a mock OpenID provider standing in for Google and for Microsoft Entra ID; the backend under test (`migrate`, then `all`); the frontend under test | every case |
+| `core` | Marites database (PostgreSQL); RabbitMQ 3.13.x and RabbitMQ 4.x, each with the management plugin; a mock OpenID provider standing in for Google and for Microsoft Entra ID; the backend under test (`migrate`, then `all`); the frontend under test; a gateway, the reverse proxy of DOC-ARCH §9.1 and the only trusted proxy | every case |
 | `archive` | A second PostgreSQL as the message archive | archive cases |
 | `faults` | A fault proxy between the backend and each broker and the Marites database, able to delay, drop and cut connections and to hold back broker confirmations | cases marked *faults* |
 | `ai` | A scripted stub AI provider that returns fixed answers and records every request it receives; an MCP test client | assistant cases |
 | `asb` | The Azure Service Bus emulator | S6 |
 | `gps` | The Google Pub/Sub emulator | S7 |
 
+- A service or a seed joins `conformance/compose.yaml` with the first case that uses it (DR-027), so the file can hold less than this section lists.
+- The backend image takes the entrypoint of DOC-ARCH §2 as its argument. The frontend image serves on port 8080.
+- Ports are published on the local machine only. The backend is also published past the gateway, so that a case can be a client that is not a trusted proxy (SEC-016).
 - Every image is pinned to an exact tag in `conformance/compose.yaml`. The tags are chosen when the suite is first built (the first milestone) and recorded there; this doc names only the version lines.
 - The setup seeds: a break-glass secret (FR-IAM-006), a minimal-permission broker user per provider holding exactly the permission table rows (SEC-020), one broker user missing each row in turn (FR-BRK-003.AC2), and one identity in the mock OpenID provider per role.
 - The backend under test points MARITES_GOOGLE_ISSUER, MARITES_GOOGLE_JWKS_URL and MARITES_ENTRA_AUTHORITY_URL at the mock OpenID provider (DR-015). Nothing else differs from a production build.
+
+**What the suite knows about a variant.** Besides its two images, only the file `conformance.json` at the root of its repository (DR-027):
+
+| Field | Meaning |
+|---|---|
+| `variant` | The variant's name (DR-023) |
+| `tables` | The table of each insert-only and append-only entity of the Marites database |
+| `frontendBuild` | The command that builds the frontend, run in the variant's repository; `{spec}` stands for a folder that holds `contract/` |
 
 **Reference host for performance cases** (TC-PERF-001, TC-PERF-002): one machine with 4 vCPU, 8 GiB of memory and SSD storage, running the whole `core` profile, the backend under test and the traffic generator. A larger host only makes the targets easier.
 
@@ -277,7 +288,9 @@ A run of the suite against a variant is recorded as one JSON file, committed und
 | `results` | One entry per case and provider: `case`, `provider` (where §4 applies), `rabbitmqVersion` (RabbitMQ only), `result` (`pass`, `fail` or `not_run`), `evidence` (path of the case's collected output) |
 
 - An item is `Verified` when it names a case whose entry in the **latest** recorded run for the variant passed, for every provider that applies (CONV-013).
-- A `fail` or `not_run` is never omitted from the record.
+- A `fail` or `not_run` is never omitted from the record. A case without code is `not_run`.
+- `conformance/run.py` runs the suite and writes the file. It is committed here after the spec version it ran against is released.
+- The evidence is not committed, because it can hold logs. The variant's CI keeps it (DR-027).
 
 ## 10. Done
 
@@ -311,3 +324,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.1.0 | 2026-12-13 | §2 *Known risks*; measurement cases no longer cite retired OQ IDs; open-questions section (unreleased, no bump) | DR-022 |
 | 0.2.0 | 2026-12-19 | §9 and §10 no longer name `variants/` | DR-025 |
 | 0.3.0 | 2026-12-19 | TC-AUD-005 covers FR-AUD-005.AC3 | DR-026 |
+| 0.4.0 | 2026-12-19 | §2 and §9: `conformance.json`, the gateway, and how a run is made and kept | DR-027 |
