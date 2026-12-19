@@ -13,3 +13,5 @@ playwright-report/
 *.log
 *.pem
 *.key
+# The public test key of the mock OpenID provider (DR-030): never a real key.
+!conformance/seed/mock-openid-key.pem

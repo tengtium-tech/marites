@@ -1,0 +1,15 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "key_ops": [
+        "verify"
+      ],
+      "n": "vYcxxOpVoM3JRofLXMrVHcVdSQX6_l1ZAFIxNnXzVF_DJeRfOe7VWs_aeOTqDmxQTaZIDSPjZq_ZQQ3W_6vIw-EWsX3R0N35jokdprY6nRBEO365cghrxuJ1cHdhUSpy7ufIFoZYV85yBaP_w-BdaTcxf815L6T_0s4zyVH8uCuteKWhJ0y2Wy6qKjyVMYLpF2MsAnA4HUYJgrpk2GyUN094zeW229BIs8CstaMbKmXgHUtXceSIHVE9wyghiVVzyoA-r7C4jah8lyRIvAVWrhbXRV_PHlr7ALQNP-4y3Zo8sMZLWYbKybzvXRGS1WR9_qfj94CirCS8qV78RRMrlw",
+      "e": "AQAB",
+      "kid": "conformance-1",
+      "use": "sig",
+      "alg": "RS256"
+    }
+  ]
+}

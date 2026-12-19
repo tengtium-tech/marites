@@ -1,7 +1,7 @@
 ---
 id: DOC-DOMAIN
 title: Domain and data
-version: 0.6.1
+version: 0.7.0
 status: Decided
 ---
 
@@ -43,6 +43,7 @@ The fields of every entity are in `model/data/entities.schema.json`, under the d
 |---|---|---|---|---|
 | ENT-IdentityMapping | `IdentityMapping` | Marites database | mutable | One identity mapping |
 | ENT-Session | `Session` | Marites database | mutable | One session |
+| ENT-SignInNonce | `SignInNonce` | Marites database | mutable | One nonce issued by `startSignIn`, kept as a hash (DR-030) |
 | ENT-DelegatedCredential | `DelegatedCredential` | Marites database | mutable | One delegated credential |
 | ENT-BrokerProfile | `BrokerProfile` | Marites database | mutable | One broker profile, with its secret encrypted or as a secret reference |
 | ENT-PreflightResult | `PreflightResult` | Marites database | mutable | The latest preflight of one broker profile |
@@ -246,6 +247,7 @@ Status: Decided (doc default).
 | ENT-ConfirmationToken | consumed or expired, and older than PRM-IDEMPOTENCY-WINDOW | — |
 | ENT-IdempotencyEntry | past its `expiresAt` (PRM-IDEMPOTENCY-WINDOW) | — |
 | ENT-Session | ended, expired or revoked, and older than PRM-SESSION-MAX-AGE | — |
+| ENT-SignInNonce | used or expired, and older than PRM-SIGN-IN-NONCE-MAX-AGE | DR-030 |
 | ENT-DelegatedCredential | revoked or expired, and older than PRM-DELEGATED-CREDENTIAL-MAX-AGE | — |
 | ENT-Rollup | its period ended more than its tier's retention ago: PRM-MINUTE-ROLLUP-RETENTION, PRM-HOUR-ROLLUP-RETENTION or PRM-ROLLUP-RETENTION (DR-013) | — |
 | ENT-CaptureLedgerEntry | older than PRM-CAPTURE-LEDGER-WINDOW | DR-012 |
@@ -274,3 +276,4 @@ Decision records approved with this doc: DR-002 (replay removal counts as operat
 | 0.1.0 | 2026-12-12 | §7.1 first count-source row; INV-011; INV-007 note on publish (unreleased, no bump) | DR-018 |
 | 0.1.0 | 2026-12-13 | Unresolved outcome is final per NG-014; open-questions references removed (unreleased, no bump) | DR-022 |
 | 0.3.0 | 2026-12-19 | ENT-OperationRecord holds its trace id | DR-026 |
+| 0.7.0 | 2026-12-19 | §1, §9: ENT-SignInNonce | DR-030 |

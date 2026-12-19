@@ -26,6 +26,10 @@ x-backend: &backend
     MARITES_ENTRA_ENABLED: "true"
     MARITES_ENTRA_TENANT_ID: 00000000-0000-4000-8000-000000000001
     MARITES_ENTRA_CLIENT_ID: conformance-entra
+    # The mock OpenID provider (DR-015, DR-030).
+    MARITES_GOOGLE_ISSUER: http://mock-openid:8080/google
+    MARITES_GOOGLE_JWKS_URL: http://mock-openid:8080/google/keys
+    MARITES_ENTRA_AUTHORITY_URL: http://mock-openid:8080/entra
 
 services:
   postgres:
@@ -43,6 +47,14 @@ services:
       interval: 1s
       retries: 60
 
+  # Serves discovery documents and keys only; the suite signs ID tokens with seed/mock-openid-key.pem (DR-030).
+  mock-openid:
+    image: nginx:1.30.9-alpine
+    profiles: [core]
+    volumes:
+      - ./mock-openid:/usr/share/nginx/html:ro
+      - ./seed/mock-openid.conf:/etc/nginx/conf.d/default.conf:ro
+
   migrate:
     <<: *backend
     command: [migrate]
@@ -54,6 +66,7 @@ services:
     command: [all]
     depends_on:
       migrate: {condition: service_completed_successfully}
+      mock-openid: {condition: service_started}
     # Past the gateway, so that a case can be a client that is not a trusted proxy (SEC-016).
     ports:
       - 127.0.0.1:18080:8080

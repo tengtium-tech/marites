@@ -3,7 +3,7 @@
   "$id": "https://marites.example/spec/model/data/entities.schema.json",
   "title": "Marites stored records",
   "description": "Logical schema of every stored record. Owned by DOC-DOMAIN (04-domain-and-data.md). Physical tables, columns and indexes are a variant's choice and must carry exactly this information. 'x-store' names the store that holds the record; 'x-enum-from' marks an enum that specgen generates from its owning file (CONV-004); 'x-write' is 'mutable', 'insert-only' or 'append-only'. Status of every definition: Decided (approved with DOC-DOMAIN, 2026-11-16).",
-  "x-spec-version": "0.6.1",
+  "x-spec-version": "0.7.0",
   "$defs": {
     "Uuid": {
       "type": "string",
@@ -229,6 +229,40 @@
         "state": {
           "type": "string",
           "x-enum-from": "model/state-machines.yaml#/machines/SM-SESSION/states"
+        }
+      }
+    },
+    "SignInNonce": {
+      "x-id": "ENT-SignInNonce",
+      "x-store": "marites-database",
+      "x-write": "mutable",
+      "description": "A nonce issued by startSignIn, used up by the first signIn that presents it (DR-030).",
+      "type": "object",
+      "required": [
+        "id",
+        "nonceHash",
+        "createdAt",
+        "expiresAt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "nonceHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Lower-case hex SHA-256 of the nonce. The nonce itself is not stored."
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "createdAt + PRM-SIGN-IN-NONCE-MAX-AGE."
+        },
+        "usedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "When a signIn presented it. Unset until then."
         }
       }
     },

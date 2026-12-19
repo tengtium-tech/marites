@@ -1,7 +1,7 @@
 ---
 id: DOC-SECURITY
 title: Security
-version: 0.6.1
+version: 0.7.0
 status: Decided
 ---
 
@@ -52,7 +52,7 @@ Status: Decided (doc default). Each control has a **Check**: the observable fact
 
 ### Identity
 
-**SEC-001 — Validate identity-provider tokens.** Marites MUST accept a Google or Microsoft Entra ID sign-in only with an ID token whose signature verifies against the provider's published keys, whose issuer and audience match the configured values, which has not expired, and whose nonce matches the one Marites issued for that sign-in.
+**SEC-001 — Validate identity-provider tokens.** Marites MUST accept a Google or Microsoft Entra ID sign-in only with an ID token whose signature verifies against the provider's published keys, whose issuer and audience match the configured values, which has not expired, and whose nonce matches the one Marites issued for that sign-in. A nonce is kept as ENT-SignInNonce, can be used for PRM-SIGN-IN-NONCE-MAX-AGE, and is used up by the first sign-in that presents it, whatever the outcome (DR-030).
 *Check:* a token with a bad signature, wrong issuer, wrong audience, past expiry or wrong nonce is refused with `ERR-IAM-001`.
 
 **SEC-002 — Identity is the pair (identity provider, subject).** Marites MUST look up an identity mapping only by identity provider and subject, never by email address or display name.
@@ -83,7 +83,7 @@ Status: Decided (doc default). Each control has a **Check**: the observable fact
 
 ### Break-glass admin
 
-**SEC-009 — Break-glass secret.** The break-glass admin MUST be available only when a break-glass secret is configured. Marites MUST store and compare only a slow, salted hash of it, MUST limit failed attempts to PRM-BREAK-GLASS-MAX-ATTEMPTS per PRM-BREAK-GLASS-ATTEMPT-WINDOW, counted in the Marites database so that every process of one installation shares the limit, and MUST audit every attempt (DR-029).
+**SEC-009 — Break-glass secret.** The break-glass admin MUST be available only when a break-glass secret is configured. Marites MUST store and compare only a slow, salted hash of it, MUST limit failed attempts to PRM-BREAK-GLASS-MAX-ATTEMPTS per PRM-BREAK-GLASS-ATTEMPT-WINDOW, counted in the Marites database so that every process of one installation shares the limit, and MUST audit every attempt, as the action `break_glass_sign_in` (DR-029, DR-030).
 *Check:* with no secret configured, a break-glass sign-in returns `ERR-IAM-004`; after the attempt limit, even the correct secret is refused until the window passes; each attempt has an audit record. Attempts beyond the limit are refused with `ERR-IAM-006` (FR-IAM-006.AC4).
 
 ### Secrets
@@ -170,3 +170,4 @@ Decision records approved with this doc: DR-008, DR-009, DR-010.
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
 | 0.5.0 | 2026-12-19 | §1: the access decision of an operation that is not built yet | DR-028 |
 | 0.6.0 | 2026-12-19 | SEC-009: failed attempts are counted in the Marites database | DR-029 |
+| 0.7.0 | 2026-12-19 | SEC-001: where a nonce is kept and how long it lives; SEC-009: the audit action | DR-030 |

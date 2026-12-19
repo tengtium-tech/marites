@@ -1,0 +1,13 @@
+{
+  "issuer": "http://mock-openid:8080/google",
+  "jwks_uri": "http://mock-openid:8080/google/keys",
+  "id_token_signing_alg_values_supported": [
+    "RS256"
+  ],
+  "response_types_supported": [
+    "id_token"
+  ],
+  "subject_types_supported": [
+    "public"
+  ]
+}

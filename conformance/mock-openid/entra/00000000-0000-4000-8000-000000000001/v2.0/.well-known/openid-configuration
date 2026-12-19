@@ -1,0 +1,13 @@
+{
+  "issuer": "http://mock-openid:8080/entra/00000000-0000-4000-8000-000000000001/v2.0",
+  "jwks_uri": "http://mock-openid:8080/entra/00000000-0000-4000-8000-000000000001/v2.0/keys",
+  "id_token_signing_alg_values_supported": [
+    "RS256"
+  ],
+  "response_types_supported": [
+    "id_token"
+  ],
+  "subject_types_supported": [
+    "public"
+  ]
+}

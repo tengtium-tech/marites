@@ -1,0 +1,17 @@
+{
+  "Viewer": {
+    "subject": "conformance-viewer",
+    "email": "viewer@conformance.example",
+    "name": "Conformance Viewer"
+  },
+  "Support": {
+    "subject": "conformance-support",
+    "email": "support@conformance.example",
+    "name": "Conformance Support"
+  },
+  "Admin": {
+    "subject": "conformance-admin",
+    "email": "admin@conformance.example",
+    "name": "Conformance Admin"
+  }
+}

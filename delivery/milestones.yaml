@@ -12,7 +12,7 @@
 #   rerun         S6 and S7 add no requirements. They run the listed levels again against their provider (DOC-VERIFY §4).
 # Every milestone also keeps every earlier milestone's cases passing.
 
-version: 0.6.1
+version: 0.7.0
 
 milestones:
 
