@@ -3,7 +3,7 @@
   "$id": "https://marites.example/spec/model/data/entities.schema.json",
   "title": "Marites stored records",
   "description": "Logical schema of every stored record. Owned by DOC-DOMAIN (04-domain-and-data.md). Physical tables, columns and indexes are a variant's choice and must carry exactly this information. 'x-store' names the store that holds the record; 'x-enum-from' marks an enum that specgen generates from its owning file (CONV-004); 'x-write' is 'mutable', 'insert-only' or 'append-only'. Status of every definition: Decided (approved with DOC-DOMAIN, 2026-11-16).",
-  "x-spec-version": "0.5.0",
+  "x-spec-version": "0.6.0",
   "$defs": {
     "Uuid": {
       "type": "string",

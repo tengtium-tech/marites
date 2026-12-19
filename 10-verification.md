@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.5.0
+version: 0.6.0
 status: Decided
 ---
 
@@ -63,6 +63,8 @@ The reference compose setup is `conformance/compose.yaml` (DR-014). Profiles:
 - Every image is pinned to an exact tag in `conformance/compose.yaml`. The tags are chosen when the suite is first built (the first milestone) and recorded there; this doc names only the version lines.
 - The setup seeds: a break-glass secret (FR-IAM-006), a minimal-permission broker user per provider holding exactly the permission table rows (SEC-020), one broker user missing each row in turn (FR-BRK-003.AC2), and one identity in the mock OpenID provider per role.
 - The backend under test points MARITES_GOOGLE_ISSUER, MARITES_GOOGLE_JWKS_URL and MARITES_ENTRA_AUTHORITY_URL at the mock OpenID provider (DR-015). Nothing else differs from a production build.
+- Besides `backend`, two backends run the entrypoint `api` on the same Marites database, behind the gateway: `backend-no-identity-provider`, with both identity providers disabled, on gateway port 8081, and `backend-no-break-glass`, with no break-glass secret, on gateway port 8082 (DR-029).
+- Every backend sets MARITES_CLOCK_OFFSET_FILE to one shared file, which `conformance/run.py` creates with `0`. A case only raises the offset, by adding to its current value; it never lowers it (DR-029).
 - The frontend cases replace the script of Google Identity Services with a stand-in that returns an ID token of the mock, because that script always talks to Google. A person checks the first real sign-in with each identity provider once per variant, and the variant's documents record it (DR-028).
 
 **What the suite knows about a variant.** Besides its two images, only the file `conformance.json` at the root of its repository (DR-027):
@@ -111,8 +113,8 @@ Status of every case in this doc: Decided (doc default). A case becomes evidence
 | TC-IAM-003 | Enforce the role → capability matrix | backend-http | FR-IAM-003: AC1, AC2, AC3 | core |  |
 | TC-IAM-004 | Every request is authenticated | backend-http | FR-IAM-004: AC1, AC2 | core |  |
 | TC-IAM-005 | Admin manages identity mappings | backend-http | FR-IAM-005: AC1, AC2, AC3, AC4 | core |  |
-| TC-IAM-006 | Break-glass admin | backend-http | FR-IAM-006: AC1, AC2, AC3, AC4 | core |  |
-| TC-IAM-007 | Session lifetime and sign-out | backend-http | FR-IAM-007: AC1, AC2 | core |  |
+| TC-IAM-006 | Break-glass admin | backend-http | FR-IAM-006: AC1, AC2, AC3, AC4 | core | AC1 runs on `backend-no-identity-provider`, AC2 on `backend-no-break-glass`. Audit records are read with `listAuditRecords`. A case that reaches the attempt limit moves the clock past PRM-BREAK-GLASS-ATTEMPT-WINDOW before it ends (DR-029) |
+| TC-IAM-007 | Session lifetime and sign-out | backend-http | FR-IAM-007: AC1, AC2 | core | AC2 moves the clock past PRM-SESSION-MAX-AGE, read from DOC-REQ §1 while no milestone has built `listParameters` (DR-029) |
 | TC-BRK-001 | Manage broker profiles | backend-http | FR-BRK-001: AC1, AC2, AC3 | core |  |
 | TC-BRK-002 | Check a broker before saving its profile | provider-integration | FR-BRK-002: AC1, AC2, AC3 | core |  |
 | TC-BRK-003 | Preflight reports missing permissions and disabled features | provider-integration | FR-BRK-003: AC1, AC2, AC3 | core |  |
@@ -327,3 +329,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.3.0 | 2026-12-19 | TC-AUD-005 covers FR-AUD-005.AC3 | DR-026 |
 | 0.4.0 | 2026-12-19 | §2 and §9: `conformance.json`, the gateway, and how a run is made and kept | DR-027 |
 | 0.5.0 | 2026-12-19 | §2: Google sign-in in the frontend cases; TC-CMN-905: the meaning of "allowed" | DR-028 |
+| 0.6.0 | 2026-12-19 | §2: two more backends and the shared clock file; notes of TC-IAM-006 and TC-IAM-007 | DR-029 |

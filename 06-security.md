@@ -1,7 +1,7 @@
 ---
 id: DOC-SECURITY
 title: Security
-version: 0.5.0
+version: 0.6.0
 status: Decided
 ---
 
@@ -83,7 +83,7 @@ Status: Decided (doc default). Each control has a **Check**: the observable fact
 
 ### Break-glass admin
 
-**SEC-009 — Break-glass secret.** The break-glass admin MUST be available only when a break-glass secret is configured. Marites MUST store and compare only a slow, salted hash of it, MUST limit failed attempts to PRM-BREAK-GLASS-MAX-ATTEMPTS per PRM-BREAK-GLASS-ATTEMPT-WINDOW, and MUST audit every attempt.
+**SEC-009 — Break-glass secret.** The break-glass admin MUST be available only when a break-glass secret is configured. Marites MUST store and compare only a slow, salted hash of it, MUST limit failed attempts to PRM-BREAK-GLASS-MAX-ATTEMPTS per PRM-BREAK-GLASS-ATTEMPT-WINDOW, counted in the Marites database so that every process of one installation shares the limit, and MUST audit every attempt (DR-029).
 *Check:* with no secret configured, a break-glass sign-in returns `ERR-IAM-004`; after the attempt limit, even the correct secret is refused until the window passes; each attempt has an audit record. Attempts beyond the limit are refused with `ERR-IAM-006` (FR-IAM-006.AC4).
 
 ### Secrets
@@ -169,3 +169,4 @@ Decision records approved with this doc: DR-008, DR-009, DR-010.
 | 0.1.0 | 2026-12-13 | SEC-021 (no caching) and SEC-022 (request rate limits) added (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
 | 0.5.0 | 2026-12-19 | §1: the access decision of an operation that is not built yet | DR-028 |
+| 0.6.0 | 2026-12-19 | SEC-009: failed attempts are counted in the Marites database | DR-029 |

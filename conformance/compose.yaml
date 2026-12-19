@@ -1,6 +1,8 @@
 # The reference compose setup (DOC-VERIFY §2). Its passwords and keys are public: never use them for real data.
 #
-#   MARITES_BACKEND_IMAGE=<image> MARITES_FRONTEND_IMAGE=<image> docker compose --profile core up
+#   MARITES_BACKEND_IMAGE=<image> MARITES_FRONTEND_IMAGE=<image> MARITES_CLOCK_DIR=<folder> docker compose --profile core up
+#
+# <folder> holds the file `offset`, the seconds every backend adds to real time (DR-017, DR-029); run.py creates it.
 #
 # Then open http://localhost:8080. A service or a seed joins this file with the first case that uses it.
 name: marites-conformance
@@ -8,7 +10,10 @@ name: marites-conformance
 x-backend: &backend
   image: ${MARITES_BACKEND_IMAGE:?the backend image under test}
   profiles: [core]
-  environment:
+  volumes:
+    - ${MARITES_CLOCK_DIR:?the folder of the shared clock file}:/clock
+  environment: &environment
+    MARITES_CLOCK_OFFSET_FILE: /clock/offset
     MARITES_DATABASE_URL: postgresql://marites_service:service@postgres:5432/marites
     MARITES_DATABASE_MIGRATION_URL: postgresql://marites_migration:migration@postgres:5432/marites
     MARITES_DATABASE_MAINTENANCE_URL: postgresql://marites_maintenance:maintenance@postgres:5432/marites
@@ -53,6 +58,26 @@ services:
     ports:
       - 127.0.0.1:18080:8080
 
+  # Two more backends for the break-glass cases (DR-029). Requests reach them through the gateway only.
+  backend-no-identity-provider:
+    <<: *backend
+    command: [api]
+    environment:
+      <<: *environment
+      MARITES_GOOGLE_ENABLED: "false"
+      MARITES_ENTRA_ENABLED: "false"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  backend-no-break-glass:
+    <<: *backend
+    command: [api]
+    environment:
+      <<: *environment
+      MARITES_BREAK_GLASS_SECRET: ""  # empty is unset (DOC-ARCH §8.1)
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
   frontend:
     image: ${MARITES_FRONTEND_IMAGE:?the frontend image under test}
     profiles: [core]
@@ -64,10 +89,12 @@ services:
       - ./seed/gateway.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - 127.0.0.1:8080:8080
+      - 127.0.0.1:8081:8081
+      - 127.0.0.1:8082:8082
     networks:
       default:
         ipv4_address: 172.30.77.10
-    depends_on: [backend, frontend]
+    depends_on: [backend, backend-no-identity-provider, backend-no-break-glass, frontend]
 
 networks:
   default:

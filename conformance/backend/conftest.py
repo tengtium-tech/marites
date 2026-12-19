@@ -1,6 +1,8 @@
 """The harness of the backend suite (DOC-VERIFY §3). Started by conformance/run.py, which starts the compose setup first."""
 import json
 import os
+import re
+import time
 from pathlib import Path
 
 import contract
@@ -55,8 +57,15 @@ def evidence():
 
 
 @pytest.fixture
-def api(evidence):
-    """An HTTP client whose every response on the API is checked against the contract."""
+def api(api_on):
+    """An HTTP client of the main backend whose every response on the API is checked against the contract."""
+    return api_on(8080)
+
+
+@pytest.fixture
+def api_on(evidence):
+    """An HTTP client on a gateway port (DR-029: 8081 and 8082 reach the extra backends), checked like `api`."""
+    opened = []
 
     def check(response):
         response.read()
@@ -68,8 +77,32 @@ def api(evidence):
         found = contract.mismatches(request.method, request.url.path, response.status_code, response.headers, response.json)
         _mismatches.extend(f"{request.method} {request.url.path} -> {response.status_code}: {problem}" for problem in found)
 
-    with httpx.Client(base_url=GATEWAY, timeout=30, event_hooks={"response": [check]}) as client:
-        yield client
+    def client(port):
+        opened.append(httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=30, event_hooks={"response": [check]}))
+        return opened[-1]
+
+    yield client
+    for opened_client in opened:
+        opened_client.close()
+
+
+@pytest.fixture
+def clock():
+    """Moves every backend's clock forward (DOC-VERIFY §3, DR-017, DR-029). Never back."""
+    path = Path(os.environ["MARITES_CLOCK_DIR"]) / "offset"
+
+    def advance(seconds):
+        path.write_text(str(int(path.read_text(encoding="utf-8")) + int(seconds)), encoding="utf-8")
+        # shortcut: a fixed wait for the bind mount to show the file to the backends; poll something if it ever flakes.
+        time.sleep(1)
+
+    return advance
+
+
+def parameter(id):
+    """The default of a PRM- parameter, from DOC-REQ §1 (DOC-VERIFY §5)."""
+    text = (contract.SPEC / "03-requirements.md").read_text(encoding="utf-8")
+    return int(re.search(rf"^\| {re.escape(id)} \| [^|]+\| (\d+) \|", text, re.M)[1])
 
 
 @pytest.fixture

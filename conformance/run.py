@@ -40,10 +40,12 @@ def commit(repository):
 
 def wait_until_ready():
     deadline = time.monotonic() + READY_WITHIN_SECONDS
-    while True:
+    ports = [8080, 8081, 8082]  # backend and the two extra backends of DR-029, through the gateway
+    while ports:
         try:
-            urllib.request.urlopen("http://127.0.0.1:8080/api/v1/auth/options", timeout=5).close()
-            return
+            urllib.request.urlopen(f"http://127.0.0.1:{ports[0]}/api/v1/auth/options", timeout=5).close()
+            ports.pop(0)
+            continue
         except (urllib.error.URLError, OSError) as error:
             if time.monotonic() > deadline:
                 raise SystemExit(f"run: the compose setup did not answer within {READY_WITHIN_SECONDS} s: {error}")
@@ -100,7 +102,11 @@ def main():
     run_id = f"{re.sub('[-:]', '', started)}-{variant_commit[:7]}"
     folder = arguments.out.resolve() / run_id
     folder.mkdir(parents=True)
-    environment = {**os.environ, "MARITES_VARIANT_FILE": str(variant_file)}
+    clock = folder / "clock"
+    clock.mkdir()
+    (clock / "offset").write_text("0", encoding="utf-8")  # DR-029: one clock for every backend, only ever raised
+    environment = {**os.environ, "MARITES_VARIANT_FILE": str(variant_file), "MARITES_CLOCK_DIR": str(clock)}
+    os.environ["MARITES_CLOCK_DIR"] = str(clock)  # read by docker compose
     services = json.loads(output(*COMPOSE, "config", "--format", "json"))["services"]
 
     cases = {}
