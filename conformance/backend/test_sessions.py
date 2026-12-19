@@ -177,8 +177,13 @@ def test_an_old_cookie_is_refused_after_sign_out_and_maximum_age(api, clock):
         problem(api.get(contract.BASE + "/auth/session", headers=session.headers), "ERR-IAM-001")
 
 
-# The third part of SEC-003's Check, an old cookie after its identity mapping is removed, joins this case with the
-# identity mappings of milestone M1.4.
+@pytest.mark.case("TC-SEC-103")
+def test_an_old_cookie_is_refused_after_its_mapping_is_removed(api):
+    from test_access import Person, remove  # milestone M1.4: people with identity mappings
+
+    person = Person(api, "Viewer")
+    assert remove(api, person.mapping).status_code == 204
+    problem(api.get(contract.BASE + "/auth/session", headers=person.session.headers), "ERR-IAM-001")
 
 
 # ---------------------------------------------------------------- TC-SEC-104

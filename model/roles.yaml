@@ -3,7 +3,7 @@
 # Wire enums for roles, channels and capabilities are generated from this file into contract/openapi.yaml (CONV-004).
 # Every entry states its own status (CONV-012).
 
-version: 0.7.0
+version: 0.8.0
 
 roles:
   Viewer:  {status: Decided}
@@ -65,11 +65,13 @@ channelRestrictions:
     neverHolds: [brokers.manage, queues.manage, storage.manage, ai.manage, users.manage, settings.manage,
                  credentials.manage_own, credentials.manage_all, assistant.use]
 
-# The break-glass admin holds the Admin row, on the ui channel only.
+# The break-glass admin holds the Admin row, on the ui channel only, except what it never holds:
+# it has no identity mapping, so no delegated credentials of its own (DR-031).
 breakGlass:
   status: Decided
   role: Admin
   channels: [ui]
+  neverHolds: [credentials.manage_own]
 
 # API operation -> capability (FR-IAM-003, SEC-005). Status: Decided (approved with DOC-API, 2026-11-16).
 # specgen check: every operationId in contract/openapi.yaml appears exactly once, here or in signInOperations.

@@ -291,6 +291,10 @@
   "file": "decisions/DR-030-sign-in-nonce-mock-provider-and-break-glass-audit.md",
   "line": 1
  },
+ "DR-031": {
+  "file": "decisions/DR-031-audit-of-access-refusals-and-break-glass-credentials.md",
+  "line": 1
+ },
  "ENT-AiSettings": {
   "file": "04-domain-and-data.md",
   "line": 64

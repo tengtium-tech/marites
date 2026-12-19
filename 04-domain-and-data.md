@@ -1,7 +1,7 @@
 ---
 id: DOC-DOMAIN
 title: Domain and data
-version: 0.7.0
+version: 0.8.0
 status: Decided
 ---
 
@@ -277,3 +277,4 @@ Decision records approved with this doc: DR-002 (replay removal counts as operat
 | 0.1.0 | 2026-12-13 | Unresolved outcome is final per NG-014; open-questions references removed (unreleased, no bump) | DR-022 |
 | 0.3.0 | 2026-12-19 | ENT-OperationRecord holds its trace id | DR-026 |
 | 0.7.0 | 2026-12-19 | §1, §9: ENT-SignInNonce | DR-030 |
+| 0.8.0 | 2026-12-19 | AuditAction gains `access_refused` | DR-031 |

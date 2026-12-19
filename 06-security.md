@@ -1,7 +1,7 @@
 ---
 id: DOC-SECURITY
 title: Security
-version: 0.7.0
+version: 0.8.0
 status: Decided
 ---
 
@@ -37,9 +37,9 @@ Who may do what, how a caller is identified, how secrets and audit records are p
 For every API request, in this order:
 
 1. **Who.** The credential identifies a principal and a channel (SEC-001, SEC-002, SEC-003, SEC-004). No valid credential: `ERR-IAM-001` (FR-IAM-004).
-2. **Which role.** For a user, the role in their identity mapping now. For the break-glass admin, Admin. A role claimed by an identity provider is ignored (FR-IAM-002).
+2. **Which role.** For a user, the role in their identity mapping now. For the break-glass admin, Admin, less what `model/roles.yaml` `breakGlass` says it never holds (DR-031). A role claimed by an identity provider is ignored (FR-IAM-002).
 3. **Which capability.** The operation's capability in `model/roles.yaml` `operations`.
-4. **Allowed?** The role holds the capability, and the channel is not restricted from it (`channelRestrictions`). Otherwise `ERR-IAM-002`, and an audit record of the refusal (FR-IAM-003).
+4. **Allowed?** The role holds the capability, and the channel is not restricted from it (`channelRestrictions`). Otherwise `ERR-IAM-002`, and an audit record of the refusal, action `access_refused`, with the details `{"operationId", "capability"}`: the operation and the missing capability (FR-IAM-003, DR-031).
 5. **Recorded operations only.** A valid confirmation token, used on the `ui` channel by the principal it was issued to (SEC-008).
 
 An operation that a variant has not built yet makes the same decision, steps 1 to 4, before it looks at anything else in the request. A caller who is allowed gets `ERR-CMN-002` (DR-028).
@@ -72,7 +72,7 @@ Status: Decided (doc default). Each control has a **Check**: the observable fact
 
 ### Delegated credentials and confirmation
 
-**SEC-006 — Delegated credentials.** A delegated credential MUST be a random value of at least 256 bits, shown to its user once at issue, stored only as a one-way hash, bound to one user and one channel (`assistant` or `mcp`), and limited to PRM-DELEGATED-CREDENTIAL-MAX-AGE. Each request made with it MUST be evaluated with the user's current role, minus the channel's restrictions in `model/roles.yaml`.
+**SEC-006 — Delegated credentials.** A delegated credential MUST be a random value of at least 256 bits, shown to its user once at issue, stored only as a one-way hash, bound to one user and one channel (`assistant` or `mcp`), never to the break-glass admin (DR-031), and limited to PRM-DELEGATED-CREDENTIAL-MAX-AGE. Each request made with it MUST be evaluated with the user's current role, minus the channel's restrictions in `model/roles.yaml`.
 *Check:* the stored record holds no usable credential; a revoked or expired credential returns `ERR-IAM-001`; a role change applies on the next request.
 
 **SEC-007 — Channel restrictions.** A delegated credential MUST NOT use a capability listed under its channel in `channelRestrictions`.
@@ -171,3 +171,4 @@ Decision records approved with this doc: DR-008, DR-009, DR-010.
 | 0.5.0 | 2026-12-19 | §1: the access decision of an operation that is not built yet | DR-028 |
 | 0.6.0 | 2026-12-19 | SEC-009: failed attempts are counted in the Marites database | DR-029 |
 | 0.7.0 | 2026-12-19 | SEC-001: where a nonce is kept and how long it lives; SEC-009: the audit action | DR-030 |
+| 0.8.0 | 2026-12-19 | §1 steps 2 and 4, SEC-006; `model/roles.yaml` `breakGlass.neverHolds` | DR-031 |

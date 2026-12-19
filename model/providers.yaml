@@ -3,7 +3,7 @@
 # Mechanism terms (shadow queue, requeue, publisher confirm, delivery limit) are allowed in this file.
 # Every capability row and permission row states its own status (CONV-012). Other sections take the status of DOC-PROVIDERS.
 
-version: 0.7.0
+version: 0.8.0
 
 # ---------------------------------------------------------------- providers
 providers:

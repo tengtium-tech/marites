@@ -3,7 +3,7 @@ openapi: 3.1.0
 # Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
 info:
   title: Marites API
-  version: 0.7.0
+  version: 0.8.0
   description: >-
     The HTTP contract every Marites backend implements and every frontend is generated from.
     Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.
@@ -794,7 +794,7 @@ components:
     AuditAction:
       # generated from model/data/entities.schema.json#$defs.AuditAction.enum — do not edit
       type: string
-      enum: ["sign_in", "sign_in_refused", "sign_out", "break_glass_sign_in", "identity_mapping_change", "broker_profile_change", "preflight", "dead_letter_override_change", "peek", "replay", "discard", "purge", "publish", "capture_change", "archive_settings_change", "ai_settings_change", "delegated_credential_issue", "delegated_credential_revoke", "parameter_change"]
+      enum: ["sign_in", "sign_in_refused", "sign_out", "break_glass_sign_in", "access_refused", "identity_mapping_change", "broker_profile_change", "preflight", "dead_letter_override_change", "peek", "replay", "discard", "purge", "publish", "capture_change", "archive_settings_change", "ai_settings_change", "delegated_credential_issue", "delegated_credential_revoke", "parameter_change"]
     RecordedOperationKind:
       # generated from model/data/entities.schema.json#$defs.RecordedOperationKind.enum — do not edit
       type: string

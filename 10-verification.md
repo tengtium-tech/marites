@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.7.0
+version: 0.8.0
 status: Decided
 ---
 
@@ -332,4 +332,5 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.5.0 | 2026-12-19 | §2: Google sign-in in the frontend cases; TC-CMN-905: the meaning of "allowed" | DR-028 |
 | 0.6.0 | 2026-12-19 | §2: two more backends and the shared clock file; notes of TC-IAM-006 and TC-IAM-007 | DR-029 |
 | 0.7.0 | 2026-12-19 | §2: the mock OpenID provider | DR-030 |
+| 0.8.0 | 2026-12-19 | Cases of the role matrix, identity mappings, delegated credentials and rate limits; the `assistant` channel of TC-CMN-905 waits for the assistant (M7), the only issuer of its credentials (no change in meaning) | DR-031 |
 | 0.6.1 | 2026-12-19 | Patch: the spec's CI sets MARITES_CLOCK_DIR; TC-SEC-103 has no placeholder test for the part that needs identity mappings (no change in meaning) | Patch, no DR needed |

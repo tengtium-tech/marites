@@ -1,7 +1,7 @@
 ---
 id: DOC-REQ
 title: Requirements
-version: 0.7.0
+version: 0.8.0
 status: Decided
 ---
 
@@ -489,7 +489,7 @@ The system MUST let Support publish a message written in the UI to a destination
 Status: Decided · Priority: MUST · Stage: S1 · Goals: G-4 · Source: PO decision 2026-11-16
 Parameters: none
 
-The system MUST write one audit record, with the user, the channel, the action, the target, the time and the result, for each of these actions: sign-in with an identity provider (successful or refused), sign-out, break-glass sign-in (successful or refused, both as the action `break_glass_sign_in`; DR-030), a change to an identity mapping, a change to a broker profile, a preflight, a change to a dead-letter override, a peek, a recorded operation, a change to capture, a change to the message-archive settings, a request refused because the role or channel lacks the access capability, a change to the AI provider settings, the issue or revocation of a delegated credential, and a change to an Admin-settable parameter.
+The system MUST write one audit record, with the user, the channel, the action, the target, the time and the result, for each of these actions: sign-in with an identity provider (successful or refused), sign-out, break-glass sign-in (successful or refused, both as the action `break_glass_sign_in`; DR-030), a change to an identity mapping, a change to a broker profile, a preflight, a change to a dead-letter override, a peek, a recorded operation, a change to capture, a change to the message-archive settings, a request refused because the role or channel lacks the access capability (as the action `access_refused`; DR-031), a change to the AI provider settings, the issue or revocation of a delegated credential, and a change to an Admin-settable parameter.
 
 - **FR-AUD-001.AC1** — Given each listed action, When it is performed, Then exactly one new audit record exists for it, with the user, channel, action, target, time and result.
 - **FR-AUD-001.AC2** — Given a peek, a preflight or a configuration change, When its audit record is read, Then it holds no body.
@@ -920,3 +920,4 @@ None open.
 | 0.1.0 | 2026-12-13 | §1 parameter sources and FR-IAM-006.AC2 cite the PO decision instead of retired OQ IDs; open-questions section (unreleased, no bump) | DR-022 |
 | 0.3.0 | 2026-12-19 | FR-AUD-005 returns the correlation id; AC3 added | DR-026 |
 | 0.7.0 | 2026-12-19 | §1 PRM-SIGN-IN-NONCE-MAX-AGE; FR-AUD-001: the action of a refused break-glass sign-in | DR-030 |
+| 0.8.0 | 2026-12-19 | FR-AUD-001: the action of an access refusal | DR-031 |
