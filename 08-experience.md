@@ -1,7 +1,7 @@
 ---
 id: DOC-UX
 title: Experience
-version: 0.4.0
+version: 0.5.0
 status: Decided
 ---
 
@@ -85,7 +85,8 @@ Every screen has four states besides its content. Their wording is in §5.
 
 ### SCR-SIGN-IN
 - **Calls:** `listSignInOptions`, `startSignIn`, `signIn`, `signInWithBreakGlass`.
-- **Shows:** one button per enabled identity provider, labelled "Sign in with Microsoft" and "Sign in with Google" (FR-IAM-001). When `breakGlass` is true, a "Break-glass sign-in" link that reveals a secret field.
+- **Shows:** one button per enabled identity provider, labelled "Sign in with Microsoft" and "Sign in with Google" (FR-IAM-001). When `breakGlass` is true, a "Break-glass sign-in" link that reveals a secret field. The Google button is the one Google Identity Services draws (DOC-API §3).
+- **Loads from elsewhere:** only what sign-in needs: the Google Identity Services script, frame and style when Google is enabled, and the Microsoft Entra ID authority (DR-028).
 - **After sign-in:** the route the user first asked for, or SCR-QUEUES.
 - **Errors:** `ERR-IAM-002` without a mapping → SCR-ACCESS-REFUSED. `ERR-IAM-006` → "Too many attempts. Try again after <time from Retry-After>."
 
@@ -338,3 +339,4 @@ Decision records approved with this doc: DR-011 (UX task IDs).
 | 0.1.0 | 2026-12-13 | *Depends on* names DOC-DESIGN (unreleased, no bump) | DR-021 |
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
 | 0.3.0 | 2026-12-19 | SCR-OPERATION shows the correlation id | DR-026 |
+| 0.5.0 | 2026-12-19 | SCR-SIGN-IN: what the page may load from an identity provider | DR-028 |

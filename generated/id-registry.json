@@ -279,6 +279,10 @@
   "file": "decisions/DR-027-conformance-suite-in-practice.md",
   "line": 1
  },
+ "DR-028": {
+  "file": "decisions/DR-028-sign-in-in-the-browser.md",
+  "line": 1
+ },
  "ENT-AiSettings": {
   "file": "04-domain-and-data.md",
   "line": 63
@@ -2105,91 +2109,91 @@
  },
  "SEC-001": {
   "file": "06-security.md",
-  "line": 53
+  "line": 55
  },
  "SEC-002": {
   "file": "06-security.md",
-  "line": 56
+  "line": 58
  },
  "SEC-003": {
   "file": "06-security.md",
-  "line": 59
+  "line": 61
  },
  "SEC-004": {
   "file": "06-security.md",
-  "line": 62
+  "line": 64
  },
  "SEC-005": {
   "file": "06-security.md",
-  "line": 65
+  "line": 67
  },
  "SEC-006": {
   "file": "06-security.md",
-  "line": 73
+  "line": 75
  },
  "SEC-007": {
   "file": "06-security.md",
-  "line": 76
+  "line": 78
  },
  "SEC-008": {
   "file": "06-security.md",
-  "line": 79
+  "line": 81
  },
  "SEC-009": {
   "file": "06-security.md",
-  "line": 84
+  "line": 86
  },
  "SEC-010": {
   "file": "06-security.md",
-  "line": 89
+  "line": 91
  },
  "SEC-011": {
   "file": "06-security.md",
-  "line": 92
+  "line": 94
  },
  "SEC-012": {
   "file": "06-security.md",
-  "line": 95
+  "line": 97
  },
  "SEC-013": {
   "file": "06-security.md",
-  "line": 98
+  "line": 100
  },
  "SEC-014": {
   "file": "06-security.md",
-  "line": 103
+  "line": 105
  },
  "SEC-015": {
   "file": "06-security.md",
-  "line": 106
+  "line": 108
  },
  "SEC-016": {
   "file": "06-security.md",
-  "line": 111
+  "line": 113
  },
  "SEC-017": {
   "file": "06-security.md",
-  "line": 114
+  "line": 116
  },
  "SEC-018": {
   "file": "06-security.md",
-  "line": 117
+  "line": 119
  },
  "SEC-019": {
   "file": "06-security.md",
-  "line": 120
+  "line": 122
  },
  "SEC-020": {
   "file": "06-security.md",
-  "line": 128
+  "line": 130
  },
  "SEC-021": {
   "file": "06-security.md",
-  "line": 123
+  "line": 125
  },
  "SEC-022": {
   "file": "06-security.md",
-  "line": 68
+  "line": 70
  },
  "SM-ARCHIVING": {
   "file": "model/state-machines.yaml",
@@ -2373,771 +2377,771 @@
  },
  "TC-A11Y-001": {
   "file": "10-verification.md",
-  "line": 187
+  "line": 188
  },
  "TC-A11Y-002": {
   "file": "10-verification.md",
-  "line": 188
+  "line": 189
  },
  "TC-A11Y-003": {
   "file": "10-verification.md",
-  "line": 189
+  "line": 190
  },
  "TC-A11Y-101": {
   "file": "10-verification.md",
-  "line": 229
+  "line": 230
  },
  "TC-A11Y-102": {
   "file": "10-verification.md",
-  "line": 230
+  "line": 231
  },
  "TC-A11Y-103": {
   "file": "10-verification.md",
-  "line": 231
+  "line": 232
  },
  "TC-A11Y-104": {
   "file": "10-verification.md",
-  "line": 232
+  "line": 233
  },
  "TC-A11Y-105": {
   "file": "10-verification.md",
-  "line": 233
+  "line": 234
  },
  "TC-A11Y-106": {
   "file": "10-verification.md",
-  "line": 234
+  "line": 235
  },
  "TC-A11Y-107": {
   "file": "10-verification.md",
-  "line": 235
+  "line": 236
  },
  "TC-A11Y-108": {
   "file": "10-verification.md",
-  "line": 236
+  "line": 237
  },
  "TC-A11Y-109": {
   "file": "10-verification.md",
-  "line": 237
+  "line": 238
  },
  "TC-A11Y-110": {
   "file": "10-verification.md",
-  "line": 238
+  "line": 239
  },
  "TC-A11Y-111": {
   "file": "10-verification.md",
-  "line": 239
+  "line": 240
  },
  "TC-A11Y-112": {
   "file": "10-verification.md",
-  "line": 240
+  "line": 241
  },
  "TC-A11Y-113": {
   "file": "10-verification.md",
-  "line": 241
+  "line": 242
  },
  "TC-A11Y-114": {
   "file": "10-verification.md",
-  "line": 242
+  "line": 243
  },
  "TC-A11Y-115": {
   "file": "10-verification.md",
-  "line": 243
+  "line": 244
  },
  "TC-A11Y-116": {
   "file": "10-verification.md",
-  "line": 244
+  "line": 245
  },
  "TC-A11Y-117": {
   "file": "10-verification.md",
-  "line": 245
+  "line": 246
  },
  "TC-A11Y-118": {
   "file": "10-verification.md",
-  "line": 246
+  "line": 247
  },
  "TC-A11Y-119": {
   "file": "10-verification.md",
-  "line": 247
+  "line": 248
  },
  "TC-A11Y-120": {
   "file": "10-verification.md",
-  "line": 248
+  "line": 249
  },
  "TC-A11Y-121": {
   "file": "10-verification.md",
-  "line": 249
+  "line": 250
  },
  "TC-A11Y-122": {
   "file": "10-verification.md",
-  "line": 250
+  "line": 251
  },
  "TC-A11Y-123": {
   "file": "10-verification.md",
-  "line": 251
+  "line": 252
  },
  "TC-A11Y-124": {
   "file": "10-verification.md",
-  "line": 252
+  "line": 253
  },
  "TC-A11Y-125": {
   "file": "10-verification.md",
-  "line": 253
+  "line": 254
  },
  "TC-A11Y-126": {
   "file": "10-verification.md",
-  "line": 254
+  "line": 255
  },
  "TC-A11Y-127": {
   "file": "10-verification.md",
-  "line": 255
+  "line": 256
  },
  "TC-A11Y-128": {
   "file": "10-verification.md",
-  "line": 256
+  "line": 257
  },
  "TC-AI-001": {
   "file": "10-verification.md",
-  "line": 170
+  "line": 171
  },
  "TC-AI-002": {
   "file": "10-verification.md",
-  "line": 171
+  "line": 172
  },
  "TC-AI-003": {
   "file": "10-verification.md",
-  "line": 172
+  "line": 173
  },
  "TC-AI-004": {
   "file": "10-verification.md",
-  "line": 173
+  "line": 174
  },
  "TC-AI-005": {
   "file": "10-verification.md",
-  "line": 174
+  "line": 175
  },
  "TC-AI-006": {
   "file": "10-verification.md",
-  "line": 175
+  "line": 176
  },
  "TC-AI-007": {
   "file": "10-verification.md",
-  "line": 176
+  "line": 177
  },
  "TC-AUD-001": {
   "file": "10-verification.md",
-  "line": 148
+  "line": 149
  },
  "TC-AUD-002": {
   "file": "10-verification.md",
-  "line": 149
+  "line": 150
  },
  "TC-AUD-003": {
   "file": "10-verification.md",
-  "line": 150
+  "line": 151
  },
  "TC-AUD-004": {
   "file": "10-verification.md",
-  "line": 151
+  "line": 152
  },
  "TC-AUD-005": {
   "file": "10-verification.md",
-  "line": 152
+  "line": 153
  },
  "TC-BRK-001": {
   "file": "10-verification.md",
-  "line": 115
+  "line": 116
  },
  "TC-BRK-002": {
   "file": "10-verification.md",
-  "line": 116
+  "line": 117
  },
  "TC-BRK-003": {
   "file": "10-verification.md",
-  "line": 117
+  "line": 118
  },
  "TC-BRK-004": {
   "file": "10-verification.md",
-  "line": 118
+  "line": 119
  },
  "TC-BRK-005": {
   "file": "10-verification.md",
-  "line": 119
+  "line": 120
  },
  "TC-CAP-001": {
   "file": "10-verification.md",
-  "line": 153
+  "line": 154
  },
  "TC-CAP-002": {
   "file": "10-verification.md",
-  "line": 154
+  "line": 155
  },
  "TC-CAP-003": {
   "file": "10-verification.md",
-  "line": 155
+  "line": 156
  },
  "TC-CAP-004": {
   "file": "10-verification.md",
-  "line": 156
+  "line": 157
  },
  "TC-CAP-005": {
   "file": "10-verification.md",
-  "line": 157
+  "line": 158
  },
  "TC-CAP-006": {
   "file": "10-verification.md",
-  "line": 158
+  "line": 159
  },
  "TC-CAP-007": {
   "file": "10-verification.md",
-  "line": 159
+  "line": 160
  },
  "TC-CAP-008": {
   "file": "10-verification.md",
-  "line": 160
+  "line": 161
  },
  "TC-CAP-009": {
   "file": "10-verification.md",
-  "line": 161
+  "line": 162
  },
  "TC-CAP-010": {
   "file": "10-verification.md",
-  "line": 162
+  "line": 163
  },
  "TC-CAP-901": {
   "file": "10-verification.md",
-  "line": 265
+  "line": 266
  },
  "TC-CAP-902": {
   "file": "10-verification.md",
-  "line": 266
+  "line": 267
  },
  "TC-CAP-903": {
   "file": "10-verification.md",
-  "line": 267
+  "line": 268
  },
  "TC-CMN-001": {
   "file": "10-verification.md",
-  "line": 177
+  "line": 178
  },
  "TC-CMN-002": {
   "file": "10-verification.md",
-  "line": 178
+  "line": 179
  },
  "TC-CMN-003": {
   "file": "10-verification.md",
-  "line": 179
+  "line": 180
  },
  "TC-CMN-901": {
   "file": "10-verification.md",
-  "line": 268
+  "line": 269
  },
  "TC-CMN-902": {
   "file": "10-verification.md",
-  "line": 269
+  "line": 270
  },
  "TC-CMN-903": {
   "file": "10-verification.md",
-  "line": 270
+  "line": 271
  },
  "TC-CMN-904": {
   "file": "10-verification.md",
-  "line": 271
+  "line": 272
  },
  "TC-CMN-905": {
   "file": "10-verification.md",
-  "line": 272
+  "line": 273
  },
  "TC-CMN-906": {
   "file": "10-verification.md",
-  "line": 273
+  "line": 274
  },
  "TC-CMN-907": {
   "file": "10-verification.md",
-  "line": 274
+  "line": 275
  },
  "TC-IAM-001": {
   "file": "10-verification.md",
-  "line": 108
+  "line": 109
  },
  "TC-IAM-002": {
   "file": "10-verification.md",
-  "line": 109
+  "line": 110
  },
  "TC-IAM-003": {
   "file": "10-verification.md",
-  "line": 110
+  "line": 111
  },
  "TC-IAM-004": {
   "file": "10-verification.md",
-  "line": 111
+  "line": 112
  },
  "TC-IAM-005": {
   "file": "10-verification.md",
-  "line": 112
+  "line": 113
  },
  "TC-IAM-006": {
   "file": "10-verification.md",
-  "line": 113
+  "line": 114
  },
  "TC-IAM-007": {
   "file": "10-verification.md",
-  "line": 114
+  "line": 115
  },
  "TC-MSG-001": {
   "file": "10-verification.md",
-  "line": 125
+  "line": 126
  },
  "TC-MSG-002": {
   "file": "10-verification.md",
-  "line": 126
+  "line": 127
  },
  "TC-MSG-003": {
   "file": "10-verification.md",
-  "line": 127
+  "line": 128
  },
  "TC-MSG-004": {
   "file": "10-verification.md",
-  "line": 128
+  "line": 129
  },
  "TC-MSG-005": {
   "file": "10-verification.md",
-  "line": 129
+  "line": 130
  },
  "TC-OPR-001": {
   "file": "10-verification.md",
-  "line": 130
+  "line": 131
  },
  "TC-OPR-002": {
   "file": "10-verification.md",
-  "line": 131
+  "line": 132
  },
  "TC-OPR-003": {
   "file": "10-verification.md",
-  "line": 132
+  "line": 133
  },
  "TC-OPR-004": {
   "file": "10-verification.md",
-  "line": 133
+  "line": 134
  },
  "TC-OPR-005": {
   "file": "10-verification.md",
-  "line": 134
+  "line": 135
  },
  "TC-OPR-006": {
   "file": "10-verification.md",
-  "line": 135
+  "line": 136
  },
  "TC-OPR-007": {
   "file": "10-verification.md",
-  "line": 136
+  "line": 137
  },
  "TC-OPR-008": {
   "file": "10-verification.md",
-  "line": 137
+  "line": 138
  },
  "TC-OPR-009": {
   "file": "10-verification.md",
-  "line": 138
+  "line": 139
  },
  "TC-OPR-010": {
   "file": "10-verification.md",
-  "line": 139
+  "line": 140
  },
  "TC-OPR-011": {
   "file": "10-verification.md",
-  "line": 140
+  "line": 141
  },
  "TC-OPR-012": {
   "file": "10-verification.md",
-  "line": 141
+  "line": 142
  },
  "TC-OPR-013": {
   "file": "10-verification.md",
-  "line": 142
+  "line": 143
  },
  "TC-OPR-014": {
   "file": "10-verification.md",
-  "line": 143
+  "line": 144
  },
  "TC-OPR-015": {
   "file": "10-verification.md",
-  "line": 144
+  "line": 145
  },
  "TC-OPR-016": {
   "file": "10-verification.md",
-  "line": 145
+  "line": 146
  },
  "TC-OPR-017": {
   "file": "10-verification.md",
-  "line": 147
+  "line": 148
  },
  "TC-OPR-018": {
   "file": "10-verification.md",
-  "line": 146
+  "line": 147
  },
  "TC-OPR-901": {
   "file": "10-verification.md",
-  "line": 264
+  "line": 265
  },
  "TC-OPS-001": {
   "file": "10-verification.md",
-  "line": 190
+  "line": 191
  },
  "TC-OPS-002": {
   "file": "10-verification.md",
-  "line": 191
+  "line": 192
  },
  "TC-OPS-003": {
   "file": "10-verification.md",
-  "line": 192
+  "line": 193
  },
  "TC-PERF-001": {
   "file": "10-verification.md",
-  "line": 185
+  "line": 186
  },
  "TC-PERF-002": {
   "file": "10-verification.md",
-  "line": 186
+  "line": 187
  },
  "TC-QUE-001": {
   "file": "10-verification.md",
-  "line": 120
+  "line": 121
  },
  "TC-QUE-002": {
   "file": "10-verification.md",
-  "line": 121
+  "line": 122
  },
  "TC-QUE-003": {
   "file": "10-verification.md",
-  "line": 122
+  "line": 123
  },
  "TC-QUE-004": {
   "file": "10-verification.md",
-  "line": 123
+  "line": 124
  },
  "TC-QUE-005": {
   "file": "10-verification.md",
-  "line": 124
+  "line": 125
  },
  "TC-REL-001": {
   "file": "10-verification.md",
-  "line": 184
+  "line": 185
  },
  "TC-RPT-001": {
   "file": "10-verification.md",
-  "line": 167
+  "line": 168
  },
  "TC-RPT-002": {
   "file": "10-verification.md",
-  "line": 168
+  "line": 169
  },
  "TC-RPT-003": {
   "file": "10-verification.md",
-  "line": 169
+  "line": 170
  },
  "TC-SEC-001": {
   "file": "10-verification.md",
-  "line": 180
+  "line": 181
  },
  "TC-SEC-002": {
   "file": "10-verification.md",
-  "line": 181
+  "line": 182
  },
  "TC-SEC-003": {
   "file": "10-verification.md",
-  "line": 182
+  "line": 183
  },
  "TC-SEC-004": {
   "file": "10-verification.md",
-  "line": 183
+  "line": 184
  },
  "TC-SEC-101": {
   "file": "10-verification.md",
-  "line": 200
+  "line": 201
  },
  "TC-SEC-102": {
   "file": "10-verification.md",
-  "line": 201
+  "line": 202
  },
  "TC-SEC-103": {
   "file": "10-verification.md",
-  "line": 202
+  "line": 203
  },
  "TC-SEC-104": {
   "file": "10-verification.md",
-  "line": 203
+  "line": 204
  },
  "TC-SEC-105": {
   "file": "10-verification.md",
-  "line": 204
+  "line": 205
  },
  "TC-SEC-106": {
   "file": "10-verification.md",
-  "line": 205
+  "line": 206
  },
  "TC-SEC-107": {
   "file": "10-verification.md",
-  "line": 206
+  "line": 207
  },
  "TC-SEC-108": {
   "file": "10-verification.md",
-  "line": 207
+  "line": 208
  },
  "TC-SEC-109": {
   "file": "10-verification.md",
-  "line": 208
+  "line": 209
  },
  "TC-SEC-110": {
   "file": "10-verification.md",
-  "line": 209
+  "line": 210
  },
  "TC-SEC-111": {
   "file": "10-verification.md",
-  "line": 210
+  "line": 211
  },
  "TC-SEC-112": {
   "file": "10-verification.md",
-  "line": 211
+  "line": 212
  },
  "TC-SEC-113": {
   "file": "10-verification.md",
-  "line": 212
+  "line": 213
  },
  "TC-SEC-114": {
   "file": "10-verification.md",
-  "line": 213
+  "line": 214
  },
  "TC-SEC-115": {
   "file": "10-verification.md",
-  "line": 214
+  "line": 215
  },
  "TC-SEC-116": {
   "file": "10-verification.md",
-  "line": 215
+  "line": 216
  },
  "TC-SEC-117": {
   "file": "10-verification.md",
-  "line": 216
+  "line": 217
  },
  "TC-SEC-118": {
   "file": "10-verification.md",
-  "line": 217
+  "line": 218
  },
  "TC-SEC-119": {
   "file": "10-verification.md",
-  "line": 218
+  "line": 219
  },
  "TC-SEC-120": {
   "file": "10-verification.md",
-  "line": 219
+  "line": 220
  },
  "TC-SEC-121": {
   "file": "10-verification.md",
-  "line": 220
+  "line": 221
  },
  "TC-SEC-122": {
   "file": "10-verification.md",
-  "line": 221
+  "line": 222
  },
  "TC-STO-001": {
   "file": "10-verification.md",
-  "line": 163
+  "line": 164
  },
  "TC-STO-002": {
   "file": "10-verification.md",
-  "line": 164
+  "line": 165
  },
  "TC-STO-003": {
   "file": "10-verification.md",
-  "line": 165
+  "line": 166
  },
  "TC-STO-004": {
   "file": "10-verification.md",
-  "line": 166
+  "line": 167
  },
  "THR-001": {
   "file": "06-security.md",
-  "line": 135
+  "line": 137
  },
  "THR-002": {
   "file": "06-security.md",
-  "line": 136
+  "line": 138
  },
  "THR-003": {
   "file": "06-security.md",
-  "line": 137
+  "line": 139
  },
  "THR-004": {
   "file": "06-security.md",
-  "line": 138
+  "line": 140
  },
  "THR-005": {
   "file": "06-security.md",
-  "line": 139
+  "line": 141
  },
  "THR-006": {
   "file": "06-security.md",
-  "line": 140
+  "line": 142
  },
  "THR-007": {
   "file": "06-security.md",
-  "line": 141
+  "line": 143
  },
  "THR-008": {
   "file": "06-security.md",
-  "line": 142
+  "line": 144
  },
  "THR-009": {
   "file": "06-security.md",
-  "line": 143
+  "line": 145
  },
  "THR-010": {
   "file": "06-security.md",
-  "line": 144
+  "line": 146
  },
  "THR-011": {
   "file": "06-security.md",
-  "line": 145
+  "line": 147
  },
  "THR-012": {
   "file": "06-security.md",
-  "line": 146
+  "line": 148
  },
  "THR-013": {
   "file": "06-security.md",
-  "line": 147
+  "line": 149
  },
  "THR-014": {
   "file": "06-security.md",
-  "line": 148
+  "line": 150
  },
  "THR-015": {
   "file": "06-security.md",
-  "line": 149
+  "line": 151
  },
  "THR-016": {
   "file": "06-security.md",
-  "line": 150
+  "line": 152
  },
  "THR-017": {
   "file": "06-security.md",
-  "line": 151
+  "line": 153
  },
  "THR-018": {
   "file": "06-security.md",
-  "line": 152
+  "line": 154
  },
  "UXT-001": {
   "file": "08-experience.md",
-  "line": 297
+  "line": 298
  },
  "UXT-002": {
   "file": "08-experience.md",
-  "line": 298
+  "line": 299
  },
  "UXT-003": {
   "file": "08-experience.md",
-  "line": 299
+  "line": 300
  },
  "UXT-004": {
   "file": "08-experience.md",
-  "line": 300
+  "line": 301
  },
  "UXT-005": {
   "file": "08-experience.md",
-  "line": 301
+  "line": 302
  },
  "UXT-006": {
   "file": "08-experience.md",
-  "line": 302
+  "line": 303
  },
  "UXT-007": {
   "file": "08-experience.md",
-  "line": 303
+  "line": 304
  },
  "UXT-008": {
   "file": "08-experience.md",
-  "line": 304
+  "line": 305
  },
  "UXT-009": {
   "file": "08-experience.md",
-  "line": 305
+  "line": 306
  },
  "UXT-010": {
   "file": "08-experience.md",
-  "line": 306
+  "line": 307
  },
  "UXT-011": {
   "file": "08-experience.md",
-  "line": 307
+  "line": 308
  },
  "UXT-012": {
   "file": "08-experience.md",
-  "line": 308
+  "line": 309
  },
  "UXT-013": {
   "file": "08-experience.md",
-  "line": 309
+  "line": 310
  },
  "UXT-014": {
   "file": "08-experience.md",
-  "line": 310
+  "line": 311
  },
  "UXT-015": {
   "file": "08-experience.md",
-  "line": 311
+  "line": 312
  },
  "UXT-016": {
   "file": "08-experience.md",
-  "line": 312
+  "line": 313
  },
  "UXT-017": {
   "file": "08-experience.md",
-  "line": 313
+  "line": 314
  },
  "UXT-018": {
   "file": "08-experience.md",
-  "line": 314
+  "line": 315
  },
  "UXT-019": {
   "file": "08-experience.md",
-  "line": 315
+  "line": 316
  },
  "UXT-020": {
   "file": "08-experience.md",
-  "line": 316
+  "line": 317
  },
  "UXT-021": {
   "file": "08-experience.md",
-  "line": 317
+  "line": 318
  },
  "UXT-022": {
   "file": "08-experience.md",
-  "line": 318
+  "line": 319
  },
  "UXT-023": {
   "file": "08-experience.md",
-  "line": 319
+  "line": 320
  },
  "UXT-024": {
   "file": "08-experience.md",
-  "line": 320
+  "line": 321
  },
  "UXT-025": {
   "file": "08-experience.md",
-  "line": 321
+  "line": 322
  },
  "UXT-026": {
   "file": "08-experience.md",
-  "line": 322
+  "line": 323
  },
  "UXT-027": {
   "file": "08-experience.md",
-  "line": 323
+  "line": 324
  },
  "UXT-028": {
   "file": "08-experience.md",
-  "line": 324
+  "line": 325
  },
  "createBrokerProfile": {
   "file": "contract/openapi.yaml",

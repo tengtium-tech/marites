@@ -1,7 +1,7 @@
 ---
 id: DOC-SECURITY
 title: Security
-version: 0.4.0
+version: 0.5.0
 status: Decided
 ---
 
@@ -41,6 +41,8 @@ For every API request, in this order:
 3. **Which capability.** The operation's capability in `model/roles.yaml` `operations`.
 4. **Allowed?** The role holds the capability, and the channel is not restricted from it (`channelRestrictions`). Otherwise `ERR-IAM-002`, and an audit record of the refusal (FR-IAM-003).
 5. **Recorded operations only.** A valid confirmation token, used on the `ui` channel by the principal it was issued to (SEC-008).
+
+An operation that a variant has not built yet makes the same decision, steps 1 to 4, before it looks at anything else in the request. A caller who is allowed gets `ERR-CMN-002` (DR-028).
 
 A control hidden in the UI is usability only. Every decision above is made by the server (SEC-005).
 
@@ -166,3 +168,4 @@ Decision records approved with this doc: DR-008, DR-009, DR-010.
 | 0.1.0 | 2026-12-12 | Patch: "database connections" in SEC-011 (wording only, Phase 5 review) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | SEC-021 (no caching) and SEC-022 (request rate limits) added (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
+| 0.5.0 | 2026-12-19 | §1: the access decision of an operation that is not built yet | DR-028 |

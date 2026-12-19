@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.4.0
+version: 0.5.0
 status: Decided
 ---
 
@@ -63,6 +63,7 @@ The reference compose setup is `conformance/compose.yaml` (DR-014). Profiles:
 - Every image is pinned to an exact tag in `conformance/compose.yaml`. The tags are chosen when the suite is first built (the first milestone) and recorded there; this doc names only the version lines.
 - The setup seeds: a break-glass secret (FR-IAM-006), a minimal-permission broker user per provider holding exactly the permission table rows (SEC-020), one broker user missing each row in turn (FR-BRK-003.AC2), and one identity in the mock OpenID provider per role.
 - The backend under test points MARITES_GOOGLE_ISSUER, MARITES_GOOGLE_JWKS_URL and MARITES_ENTRA_AUTHORITY_URL at the mock OpenID provider (DR-015). Nothing else differs from a production build.
+- The frontend cases replace the script of Google Identity Services with a stand-in that returns an ID token of the mock, because that script always talks to Google. A person checks the first real sign-in with each identity provider once per variant, and the variant's documents record it (DR-028).
 
 **What the suite knows about a variant.** Besides its two images, only the file `conformance.json` at the root of its repository (DR-027):
 
@@ -269,7 +270,7 @@ These cases do not check a requirement directly. They produce the evidence that 
 | TC-CMN-902 | Every response matches the contract | backend-http | FR-CMN-003; DOC-API §2, §8 | core | During a full suite run, validate every response against `contract/openapi.yaml` and every error against its `contract/errors.yaml` row. **Passes** with no mismatch |
 | TC-CMN-903 | The frontend is built from the contract | frontend-contract | DOC-ARCH §13 | — | Generate the client from `contract/openapi.yaml` and build the frontend; then rename one response field in a copy of the contract and build again. **Passes** when the first build succeeds and the second fails |
 | TC-CMN-904 | Generated contract blocks are current | frontend-contract | CONV-004 | — | Run `tools/specgen_enums.py --check`. **Passes** with exit code 0 |
-| TC-CMN-905 | Every API operation follows the role matrix | backend-http | SEC-005; `model/roles.yaml` `operations` | core | Call every operation as each role and each channel. **Passes** when each answer is allowed or `ERR-IAM-002` exactly as the matrix and channel restrictions say |
+| TC-CMN-905 | Every API operation follows the role matrix | backend-http | SEC-005; `model/roles.yaml` `operations` | core | Call every operation as each role and each channel. **Passes** when each answer is allowed or `ERR-IAM-002` exactly as the matrix and channel restrictions say. Here and in TC-IAM-003, "allowed" is any answer except `ERR-IAM-001` and `ERR-IAM-002` (DR-028) |
 | TC-CMN-906 | Trace context is continued | backend-http | DOC-ARCH §9.3 | core | Send a request with a valid `traceparent`, then one without. **Passes** when the first response's `Correlation-Id` equals the trace id sent, and the second is 32 lowercase hexadecimal characters |
 | TC-CMN-907 | Read-only broker calls survive a short outage | provider-integration | DOC-ARCH §3 | faults | Drop the broker connection once, then list queues. Then drop it once during a discard. **Passes** when the list answers 200, and the discard's message outcome is `unresolved` with the message still on the queue |
 
@@ -325,3 +326,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.2.0 | 2026-12-19 | §9 and §10 no longer name `variants/` | DR-025 |
 | 0.3.0 | 2026-12-19 | TC-AUD-005 covers FR-AUD-005.AC3 | DR-026 |
 | 0.4.0 | 2026-12-19 | §2 and §9: `conformance.json`, the gateway, and how a run is made and kept | DR-027 |
+| 0.5.0 | 2026-12-19 | §2: Google sign-in in the frontend cases; TC-CMN-905: the meaning of "allowed" | DR-028 |

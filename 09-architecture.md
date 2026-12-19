@@ -1,7 +1,7 @@
 ---
 id: DOC-ARCH
 title: Architecture
-version: 0.4.0
+version: 0.5.0
 status: Decided
 ---
 
@@ -213,7 +213,7 @@ Settings come from environment variables. A setting marked *secret* comes from a
 | MARITES_ENTRA_TENANT_ID, MARITES_ENTRA_CLIENT_ID | Entra tenant and application | — (required when enabled) | no |
 | MARITES_GOOGLE_ISSUER | The issuer Google ID tokens must carry (SEC-001; DR-015) | `https://accounts.google.com` | no |
 | MARITES_GOOGLE_JWKS_URL | Where Google's signing keys are read (DR-015) | `https://www.googleapis.com/oauth2/v3/certs` | no |
-| MARITES_ENTRA_AUTHORITY_URL | The Entra authority; issuer and keys are read from its OpenID configuration for the tenant (DR-015) | `https://login.microsoftonline.com` | no |
+| MARITES_ENTRA_AUTHORITY_URL | The Entra authority; issuer and keys are read from its OpenID configuration for the tenant (DR-015). The frontend image reads this setting too, with the same default, to allow the page to call that address (DR-028) | `https://login.microsoftonline.com` | no |
 | MARITES_CONFIG_FILE | YAML file of non-secret settings and broker profile definitions with secret references (DR-010) | none | no |
 | MARITES_SHADOW_MAX_MESSAGES | Length cap of each shadow queue or subscription | `100000` | no |
 | MARITES_SHADOW_TTL_SECONDS | Time to live of each shadow copy; must be less than PRM-CAPTURE-LEDGER-WINDOW | `3600` | no |
@@ -331,3 +331,4 @@ Decision records approved with this doc: DR-012, DR-013.
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
 | 0.2.0 | 2026-12-19 | §8.1 *Form of the values*; one open question on broker profiles from MARITES_CONFIG_FILE | DR-024 |
 | 0.3.0 | 2026-12-19 | §8 MARITES_DATABASE_MAINTENANCE_URL is required for `migrate` | DR-026 |
+| 0.5.0 | 2026-12-19 | §8: the frontend image reads MARITES_ENTRA_AUTHORITY_URL | DR-028 |
