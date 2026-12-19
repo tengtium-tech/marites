@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.9.0
+version: 0.9.1
 status: Decided
 ---
 
@@ -335,3 +335,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.8.0 | 2026-12-19 | Cases of the role matrix, identity mappings, delegated credentials and rate limits; the `assistant` channel of TC-CMN-905 waits for the assistant (M7), the only issuer of its credentials (no change in meaning) | DR-031 |
 | 0.6.1 | 2026-12-19 | Patch: the spec's CI sets MARITES_CLOCK_DIR; TC-SEC-103 has no placeholder test for the part that needs identity mappings (no change in meaning) | Patch, no DR needed |
 | 0.9.0 | 2026-12-20 | §2: the frontend cases play the Microsoft Entra ID authority in the browser; two more backends, one per disabled identity provider; the web UI on every gateway port | DR-032 |
+| 0.9.1 | 2026-12-20 | Patch: `conformance/run.py` installs the browser the frontend cases need; the version lines of `model/`, `contract/errors.yaml` and `delivery/milestones.yaml` that 0.9.0 missed | Patch, no DR needed |

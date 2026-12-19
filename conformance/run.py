@@ -61,6 +61,8 @@ def backend_suite(environment, results):
 def frontend_suite(environment, results):
     npm, npx = shutil.which("npm"), shutil.which("npx")
     subprocess.run([npm, "ci", "--no-fund", "--no-audit"], cwd=HERE / "frontend", check=True)
+    # The browser of the pinned Playwright, which `npm ci` does not fetch. A no-op when it is already there.
+    subprocess.run([npx, "playwright", "install", "chromium"], cwd=HERE / "frontend", check=True)
     subprocess.run([npx, "playwright", "test"], cwd=HERE / "frontend",
                    env={**environment, "MARITES_RESULTS": str(results), "PYTHON": sys.executable})
 

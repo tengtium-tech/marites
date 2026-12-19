@@ -1,7 +1,7 @@
 ---
 id: DOC-DESIGN
 title: Design baseline
-version: 0.9.0
+version: 0.9.1
 status: Decided
 ---
 

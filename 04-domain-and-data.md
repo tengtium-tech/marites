@@ -1,7 +1,7 @@
 ---
 id: DOC-DOMAIN
 title: Domain and data
-version: 0.9.0
+version: 0.9.1
 status: Decided
 ---
 
