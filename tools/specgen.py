@@ -410,7 +410,7 @@ def write_outputs(files, defs, reqs, cases):
         owned = re.search(r"## Facts owned here\n\n(.+?)\n\n", text, re.S)
         if owned:
             facts += [f"### {doc_id}", "", owned.group(1), ""]
-    out += ["", "Also: [developer guide](DEVELOPER.md), [design baseline](design/README.md), [decision records](decisions/), [variants](variants/).",
+    out += ["", "Also: [developer guide](DEVELOPER.md), [design baseline](design/README.md), [decision records](decisions/).",
             "", "## Doc map: facts owned here", ""] + facts
     (ROOT / "README.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
 

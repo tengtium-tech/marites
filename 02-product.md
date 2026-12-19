@@ -1,7 +1,7 @@
 ---
 id: DOC-PRODUCT
 title: Product
-version: 0.1.0
+version: 0.2.0
 status: Decided
 ---
 
@@ -72,7 +72,7 @@ v1 is delivered in stages. Each stage builds on the stages before it, and each l
 
 **v1 is complete** when S7 is complete.
 
-**The first variant** is the only variant built during v1. Its stack is recorded in `variants/` and in a decision record, not here (CONV-022).
+**The first variant** is the only variant built during v1. Its stack is recorded in its own repository (DR-025) and in a decision record, not here (CONV-022).
 
 ## 4. Non-goals
 
@@ -102,7 +102,7 @@ Planned, and not built in v1. Listed so that v1 is designed not to block them, a
 | Item | Note |
 |---|---|
 | More archive adapters | For example SQL Server, MariaDB and Cosmos DB. Each is its own milestone, with its own capability notes and conformance cases |
-| More variants | Further backends and frontends that implement the same spec. Each is "done" only when it passes the conformance suite. Which stacks they use is recorded in `variants/`, not here |
+| More variants | Further backends and frontends that implement the same spec. Each is "done" only when it passes the conformance suite. Which stacks they use is recorded in their own repositories (DR-025), not here |
 | Access scoping | Limiting an identity mapping to some broker profiles (DR-008). In v1 a role applies to the whole installation, and teams that need separation run separate installations |
 | Secret managers | Secret references to named secrets in external secret managers (DR-010). In v1 a secret reference is a mounted file |
 
@@ -120,3 +120,4 @@ None open.
 | 0.1.0 | 2026-12-12 | *Facts owned here* names `delivery/milestones.yaml` (unreleased, no bump) | DR-019 |
 | 0.1.0 | 2026-12-13 | NG-013: frontends start from the design baseline (unreleased, no bump) | DR-021 |
 | 0.1.0 | 2026-12-13 | NG-014 added; open-questions references removed (unreleased, no bump) | DR-022 |
+| 0.2.0 | 2026-12-19 | §3 and §5 point to the variant's repository for its stack | DR-025 |

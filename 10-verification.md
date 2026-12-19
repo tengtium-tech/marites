@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.1.0
+version: 0.2.0
 status: Decided
 ---
 
@@ -268,7 +268,7 @@ A run of the suite against a variant is recorded as one JSON file, committed und
 
 | Field | Meaning |
 |---|---|
-| `variant` | The variant's name, as in `variants/` |
+| `variant` | The variant's name, which is its repository's name without `marites-` (DR-023) |
 | `variantCommit` | The commit of the variant under test |
 | `specVersion` | The spec version the variant pins |
 | `suiteCommit` | The commit of the conformance suite |
@@ -292,7 +292,7 @@ A failing case for a `SHOULD` requirement does not block a stage when an OQ or D
 
 **A frontend variant is done** when every `frontend-contract` and `frontend-e2e` case passes with it, paired with a backend variant that is done.
 
-**The first variant** (C# backend with React frontend, `variants/`) is done when both halves are done. No second variant starts before then (DOC-PRODUCT §3).
+**The first variant** (C# backend with React frontend, DR-016) is done when both halves are done. No second variant starts before then (DOC-PRODUCT §3).
 
 ## Open questions
 
@@ -309,3 +309,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.1.0 | 2026-12-12 | Patch: an ID range written out (wording only, found by `tools/specgen.py`) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | TC-SEC-121, TC-SEC-122, TC-CMN-906 and TC-CMN-907 added (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | §2 *Known risks*; measurement cases no longer cite retired OQ IDs; open-questions section (unreleased, no bump) | DR-022 |
+| 0.2.0 | 2026-12-19 | §9 and §10 no longer name `variants/` | DR-025 |

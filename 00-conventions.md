@@ -1,7 +1,7 @@
 ---
 id: DOC-CONV
 title: Conventions
-version: 0.1.0
+version: 0.2.0
 status: Decided
 ---
 
@@ -43,7 +43,7 @@ These terms describe the spec, not the product. They are defined here and nowher
 | **requirement** | An FR or NFR item in DOC-REQ. It says WHAT the product does. |
 | **acceptance criterion** | A Given/When/Then statement under one requirement. A test can pass or fail it. |
 | **parameter** | A named number or limit (`PRM-…`) that a requirement uses. Its value is stated once. |
-| **variant** | One implementation of the spec: one frontend paired with one backend, in one repository (DR-023). A variant pins one spec version and owns only its own variant doc. |
+| **variant** | One implementation of the spec: one frontend paired with one backend, in one repository (DR-023). A variant pins one spec version and keeps its own documents in its repository: `docs/variant.md` and `docs/decisions/` (DR-025). |
 | **conformance suite** | The language-neutral tests a variant must pass to be "done". Specified in DOC-VERIFY. |
 | **generated content** | Anything `tools/specgen.py` writes. It is never edited by hand and does not count as a second statement of a fact. |
 
@@ -60,7 +60,6 @@ These terms describe the spec, not the product. They are defined here and nowher
 | `model/roles.yaml` | Role → capability matrix | DOC-SECURITY |
 | `contract/openapi.yaml` | The HTTP contract | DOC-API |
 | `contract/errors.yaml` | The error catalogue | DOC-API |
-| `variants/<name>.md` | One variant's stack, versions, layout, build/run/test | the variant |
 | `design/README.md`, `design/screens/` | The design baseline: tokens and reference screen images (DR-021) | DOC-DESIGN |
 | `DEVELOPER.md` | How a developer builds a variant from this spec (DR-019) | DOC-CONV |
 | `delivery/milestones.yaml` | The milestones of the first variant (DR-019) | DOC-PRODUCT |
@@ -365,3 +364,4 @@ None open.
 | 0.1.0 | 2026-12-13 | Patch: *spec* and CONV-006 no longer name local folders; the local-notes row removed from the layout (wording only) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | Patch: `CODER.md` renamed `DEVELOPER.md`; §5.2 and the doc template describe open questions without the retired register (wording only) | Patch, no DR needed |
 | 0.1.0 | 2026-12-13 | *variant* is one frontend paired with one backend in one repository (unreleased, no bump) | DR-023 |
+| 0.2.0 | 2026-12-19 | §2 the `variants/` row removed; *variant* keeps its documents in its own repository | DR-025 |

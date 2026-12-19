@@ -1,7 +1,7 @@
 ---
 id: DOC-ARCH
 title: Architecture
-version: 0.1.0
+version: 0.2.0
 status: Decided
 ---
 
@@ -226,6 +226,27 @@ Settings come from environment variables. A setting marked *secret* comes from a
 - A secret given as a literal in MARITES_CONFIG_FILE stops startup with a message naming the setting (NFR-SEC-002.AC1).
 - At startup Marites validates every setting and refuses to start with a message naming the first invalid one.
 
+### 8.1 Form of the values
+
+- **An empty variable is unset.**
+- **Secret files.** When both a secret variable and its `_FILE` form are set, the file is used. Line ends at the end of the file are not part of the secret. An unreadable or empty file stops startup.
+- **Database connections** are URLs: `postgresql://<account>:<password>@<host>:<port>/<database>`, with reserved characters percent-encoded. `postgres://` means the same. Two connections that name the same account stop startup (SEC-014).
+- **Lists**, such as MARITES_TRUSTED_PROXIES, are separated by commas. Spaces around an entry are ignored.
+- **MARITES_CONFIG_FILE** is one YAML mapping. Each key is the name of a non-secret setting, and each value is written as it would be in the environment. One more key, `brokerProfiles`, holds a list: each entry has the fields of `CreateBrokerProfile` in `contract/openapi.yaml`, and its `secret` has a `reference`, never `values`.
+- **What stops startup in that file:** a secret setting in either of its forms, a key that is not a setting or `brokerProfiles`, a key given twice, and a broker profile with `values`. The message names the key or the broker profile.
+- **No value in a message.** A startup message names the setting and what it must be, and never repeats the value (SEC-013).
+
+```yaml
+MARITES_LOG_LEVEL: info
+MARITES_TRUSTED_PROXIES: 10.0.0.0/8, 192.0.2.7
+brokerProfiles:
+  - name: orders
+    provider: rabbitmq
+    environment: prod
+    connection: {amqpUri: "amqps://mq.example:5671", managementUri: "https://mq.example:15671", vhost: "/"}
+    secret: {kind: basic, reference: "file:/run/secrets/orders"}
+```
+
 ## 9. Deployment, health and observability
 
 ### 9.1 Deployment
@@ -294,7 +315,7 @@ Metrics never carry a secret, a body or a message property in a label (SEC-013).
 
 ## Open questions
 
-None open.
+- What happens to a broker profile that comes from MARITES_CONFIG_FILE after the first start: whether a later change to the file updates it, whether an Admin may edit or delete it, how the file named by its secret reference holds more than one secret field, and which principal its audit record names. To be decided before M2 (DR-024).
 
 Decision records approved with this doc: DR-012, DR-013.
 
@@ -308,3 +329,4 @@ Decision records approved with this doc: DR-012, DR-013.
 | 0.1.0 | 2026-12-12 | `migrate` performs master-key rotation (§1, §8) (unreleased, no bump) | DR-018 |
 | 0.1.0 | 2026-12-13 | §3 read-only broker calls retried; §8 MARITES_OTLP_ENDPOINT; §9.1 rate limit per process; §9.3 trace context (unreleased, no bump) | DR-020 |
 | 0.1.0 | 2026-12-13 | Open questions section: references to the retired register removed (unreleased, no bump) | DR-022 |
+| 0.2.0 | 2026-12-19 | §8.1 *Form of the values*; one open question on broker profiles from MARITES_CONFIG_FILE | DR-024 |

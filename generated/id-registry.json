@@ -1,127 +1,127 @@
 {
  "CONV-001": {
   "file": "00-conventions.md",
-  "line": 73
+  "line": 72
  },
  "CONV-002": {
   "file": "00-conventions.md",
-  "line": 77
+  "line": 76
  },
  "CONV-003": {
   "file": "00-conventions.md",
-  "line": 79
+  "line": 78
  },
  "CONV-004": {
   "file": "00-conventions.md",
-  "line": 81
+  "line": 80
  },
  "CONV-005": {
   "file": "00-conventions.md",
-  "line": 83
+  "line": 82
  },
  "CONV-006": {
   "file": "00-conventions.md",
-  "line": 85
+  "line": 84
  },
  "CONV-007": {
   "file": "00-conventions.md",
-  "line": 89
+  "line": 88
  },
  "CONV-008": {
   "file": "00-conventions.md",
-  "line": 91
+  "line": 90
  },
  "CONV-009": {
   "file": "00-conventions.md",
-  "line": 93
+  "line": 92
  },
  "CONV-010": {
   "file": "00-conventions.md",
-  "line": 147
+  "line": 146
  },
  "CONV-011": {
   "file": "00-conventions.md",
-  "line": 149
+  "line": 148
  },
  "CONV-012": {
   "file": "00-conventions.md",
-  "line": 165
+  "line": 164
  },
  "CONV-013": {
   "file": "00-conventions.md",
-  "line": 167
+  "line": 166
  },
  "CONV-014": {
   "file": "00-conventions.md",
-  "line": 169
+  "line": 168
  },
  "CONV-015": {
   "file": "00-conventions.md",
-  "line": 181
+  "line": 180
  },
  "CONV-016": {
   "file": "00-conventions.md",
-  "line": 183
+  "line": 182
  },
  "CONV-017": {
   "file": "00-conventions.md",
-  "line": 185
+  "line": 184
  },
  "CONV-018": {
   "file": "00-conventions.md",
-  "line": 187
+  "line": 186
  },
  "CONV-019": {
   "file": "00-conventions.md",
-  "line": 222
+  "line": 221
  },
  "CONV-020": {
   "file": "00-conventions.md",
-  "line": 224
+  "line": 223
  },
  "CONV-021": {
   "file": "00-conventions.md",
-  "line": 290
+  "line": 289
  },
  "CONV-022": {
   "file": "00-conventions.md",
-  "line": 292
+  "line": 291
  },
  "CONV-023": {
   "file": "00-conventions.md",
-  "line": 294
+  "line": 293
  },
  "CONV-024": {
   "file": "00-conventions.md",
-  "line": 296
+  "line": 295
  },
  "CONV-025": {
   "file": "00-conventions.md",
-  "line": 298
+  "line": 297
  },
  "CONV-026": {
   "file": "00-conventions.md",
-  "line": 300
+  "line": 299
  },
  "CONV-027": {
   "file": "00-conventions.md",
-  "line": 302
+  "line": 301
  },
  "CONV-028": {
   "file": "00-conventions.md",
-  "line": 309
+  "line": 308
  },
  "CONV-029": {
   "file": "00-conventions.md",
-  "line": 317
+  "line": 316
  },
  "CONV-030": {
   "file": "00-conventions.md",
-  "line": 319
+  "line": 318
  },
  "CONV-031": {
   "file": "00-conventions.md",
-  "line": 241
+  "line": 240
  },
  "DOC-API": {
   "file": "07-api.md",
@@ -165,10 +165,6 @@
  },
  "DOC-UX": {
   "file": "08-experience.md",
-  "line": 2
- },
- "DOC-VARIANT-REACT-CSHARP": {
-  "file": "variants/react-csharp.md",
   "line": 2
  },
  "DOC-VERIFY": {
@@ -265,6 +261,14 @@
  },
  "DR-023": {
   "file": "decisions/DR-023-one-repository-per-variant.md",
+  "line": 1
+ },
+ "DR-024": {
+  "file": "decisions/DR-024-form-of-the-settings.md",
+  "line": 1
+ },
+ "DR-025": {
+  "file": "decisions/DR-025-variant-docs-live-with-the-variant.md",
   "line": 1
  },
  "ENT-AiSettings": {
