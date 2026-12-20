@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.11.0
+version: 0.12.0
 status: Decided
 ---
 
@@ -339,3 +339,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.9.1 | 2026-12-20 | Patch: `conformance/run.py` installs the browser the frontend cases need; the version lines of `model/`, `contract/errors.yaml` and `delivery/milestones.yaml` that 0.9.0 missed | Patch, no DR needed |
 | 0.10.0 | 2026-12-20 | §5: the pages TC-A11Y-001 and TC-A11Y-002 visit, and what they check | DR-033 |
 | 0.11.0 | 2026-12-20 | §4: both RabbitMQ versions in one run, and cases make their own broker users; §5: the notes of TC-SEC-003, TC-SEC-004 and TC-OPS-001; TC-CMN-907 moves to M3 | DR-034 |
+| 0.12.0 | 2026-12-20 | TC-BRK-004 and TC-CMN-001 move to M3 with FR-BRK-004 and FR-CMN-001 (`delivery/milestones.yaml`) | DR-035 |

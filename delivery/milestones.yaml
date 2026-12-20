@@ -12,7 +12,7 @@
 #   rerun         S6 and S7 add no requirements. They run the listed levels again against their provider (DOC-VERIFY §4).
 # Every milestone also keeps every earlier milestone's cases passing.
 
-version: 0.11.0
+version: 0.12.0
 
 milestones:
 
@@ -59,9 +59,9 @@ milestones:
       confirmation token; every message is held and its audit evidence stored before it is removed; operation
       records survive restarts; audit records and operation records can be read.
     areas: [MSG, OPR, AUD, REL]
-    requirements: [FR-CMN-003, NFR-A11Y-003, NFR-OPS-003]
+    requirements: [FR-CMN-003, NFR-A11Y-003, NFR-OPS-003, FR-BRK-004, FR-CMN-001]  # the refusals go with the operations (DR-035)
     security: [SEC-008, SEC-019]
-    cases: [TC-OPR-901, TC-CMN-907]  # with the discard it needs (DR-034)
+    cases: [TC-OPR-901, TC-CMN-907, TC-BRK-004, TC-CMN-001]  # TC-CMN-907: DR-034; TC-BRK-004, TC-CMN-001: DR-035
 
   - id: M4
     title: Capture, counting and the message archive

@@ -3,6 +3,7 @@ import json
 import os
 import re
 import time
+import uuid
 from pathlib import Path
 
 import contract
@@ -35,6 +36,9 @@ def pytest_collection_modifyitems(items):
 def pytest_runtest_makereport(item, call):
     report = yield
     case = item.get_closest_marker("case").args[0]
+    broker = getattr(item, "callspec", None) and item.callspec.params.get("rabbitmq")
+    if broker:  # one result entry per RabbitMQ version (DOC-VERIFY §4, §9; DR-034)
+        case = f"{case} rabbitmq {RabbitMQ.version(broker)}"
     entry = _results.setdefault(case, {"result": "pass", "evidence": []})
     if report.failed:
         entry["result"] = "fail"
@@ -139,3 +143,57 @@ def insert_only_tables():
     }
     assert entities == set(VARIANT["tables"]), "conformance.json must name the table of every insert-only and append-only entity"
     return VARIANT["tables"]
+
+
+class RabbitMQ:
+    """One RabbitMQ of the reference environment (DR-034). The seed user has every right; a case makes its own users."""
+    PORTS = {"rabbitmq-3": 15673, "rabbitmq-4": 15674}
+    _versions = {}
+
+    def __init__(self, service):
+        self.service = service
+        self.admin = httpx.Client(base_url=f"http://127.0.0.1:{self.PORTS[service]}/api", auth=("conformance", "conformance"), timeout=30)
+        self.vhost = f"case-{uuid.uuid4().hex[:12]}"
+        self.admin.put(f"/vhosts/{self.vhost}").raise_for_status()
+        self.admin.put(f"/permissions/{self.vhost}/conformance", json={"configure": ".*", "write": ".*", "read": ".*"}).raise_for_status()
+
+    @classmethod
+    def version(cls, service):
+        if service not in cls._versions:
+            overview = httpx.get(f"http://127.0.0.1:{cls.PORTS[service]}/api/overview", auth=("conformance", "conformance"), timeout=30)
+            cls._versions[service] = overview.json()["rabbitmq_version"]
+        return cls._versions[service]
+
+    def user(self, configure, write, read, tags="policymaker"):
+        """A user of this case's virtual host with exactly these permissions; its password is its name."""
+        name = f"user-{uuid.uuid4().hex[:12]}"
+        self.admin.put(f"/users/{name}", json={"password": name, "tags": tags}).raise_for_status()
+        self.admin.put(f"/permissions/{self.vhost}/{name}", json={"configure": configure, "write": write, "read": read}).raise_for_status()
+        return name
+
+    def connection(self, **override):
+        """The `connection` of a broker profile for this virtual host, as the backend reaches it."""
+        return {"amqpUri": f"amqp://{self.service}:5672", "managementUri": f"http://{self.service}:15672", "vhost": self.vhost, **override}
+
+    def secret(self, user, password=None):
+        password = password or user
+        return {"kind": "basic", "values": {"amqpUsername": user, "amqpPassword": password, "managementUsername": user, "managementPassword": password}}
+
+    def state(self):
+        """What a case compares before and after to see that nothing changed (FR-BRK-003.AC3)."""
+        names = lambda kind: sorted(e["name"] for e in self.admin.get(f"/{kind}/{self.vhost}").json())
+        bindings = sorted((b["source"], b["destination"], b["routing_key"]) for b in self.admin.get(f"/bindings/{self.vhost}").json())
+        queues = sorted((q["name"], q.get("messages", 0), q.get("consumers", 0)) for q in self.admin.get(f"/queues/{self.vhost}").json())
+        return {"exchanges": names("exchanges"), "bindings": bindings, "queues": queues}
+
+    def close(self):
+        self.admin.delete(f"/vhosts/{self.vhost}")
+        self.admin.close()
+
+
+@pytest.fixture(params=["rabbitmq-3", "rabbitmq-4"])
+def rabbitmq(request):
+    """A `provider-integration` case runs once per RabbitMQ version, each in a virtual host of its own."""
+    broker = RabbitMQ(request.param)
+    yield broker
+    broker.close()

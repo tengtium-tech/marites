@@ -47,6 +47,32 @@ services:
       interval: 1s
       retries: 60
 
+  # RabbitMQ 3.13.x and 4.x side by side (DOC-VERIFY §4, DR-034). The seed is one user with every right; each case
+  # makes the users and virtual hosts it needs through the management API, published here for the cases.
+  rabbitmq-3:
+    image: rabbitmq:3.13.7-management-alpine
+    profiles: [core]
+    environment: &rabbitmq
+      RABBITMQ_DEFAULT_USER: conformance
+      RABBITMQ_DEFAULT_PASS: conformance
+    ports:
+      - 127.0.0.1:15673:15672
+      - 127.0.0.1:15675:5672
+    healthcheck: &rabbitmq-health
+      # Not rabbitmq-diagnostics: run as root before the server, it writes an Erlang cookie the server cannot read.
+      test: nc -z 127.0.0.1 5672 && wget -q -O /dev/null http://127.0.0.1:15672/
+      interval: 2s
+      retries: 60
+
+  rabbitmq-4:
+    image: rabbitmq:4.4.2-management-alpine
+    profiles: [core]
+    environment: *rabbitmq
+    ports:
+      - 127.0.0.1:15674:15672
+      - 127.0.0.1:15676:5672
+    healthcheck: *rabbitmq-health
+
   # Serves discovery documents and keys only; the suite signs ID tokens with seed/mock-openid-key.pem (DR-030).
   mock-openid:
     image: nginx:1.30.9-alpine
@@ -67,6 +93,8 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
       mock-openid: {condition: service_started}
+      rabbitmq-3: {condition: service_healthy}
+      rabbitmq-4: {condition: service_healthy}
     # Past the gateway, so that a case can be a client that is not a trusted proxy (SEC-016).
     ports:
       - 127.0.0.1:18080:8080
@@ -138,3 +166,4 @@ networks:
     ipam:
       config:
         - subnet: 172.30.77.0/24
+          ip_range: 172.30.77.128/25  # automatic addresses stay clear of the gateway's fixed one

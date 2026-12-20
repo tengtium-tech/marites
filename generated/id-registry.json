@@ -307,6 +307,14 @@
   "file": "decisions/DR-034-conformance-for-brokers-and-the-master-key.md",
   "line": 1
  },
+ "DR-035": {
+  "file": "decisions/DR-035-refusing-degraded-and-unsupported-features-in-m3.md",
+  "line": 1
+ },
+ "DR-036": {
+  "file": "decisions/DR-036-secret-references-and-profiles-from-the-configuration-file.md",
+  "line": 1
+ },
  "ENT-AiSettings": {
   "file": "04-domain-and-data.md",
   "line": 64

@@ -91,6 +91,20 @@ def add(cases, case, result, evidence):
     cases[case] = (worst, f"{earlier}\n{evidence}".strip())
 
 
+def entries(case, cases, run_id):
+    """The case's result entries: one per RabbitMQ version for a provider case (DOC-VERIFY §9), not_run when it has no code."""
+    mine = sorted(key for key in cases if key.split()[0] == case)
+    if not mine:
+        return [{"case": case, "result": "not_run"}]
+    out = []
+    for key in mine:
+        entry = {"case": case}
+        if len(key.split()) == 3:
+            entry |= {"provider": key.split()[1], "rabbitmqVersion": key.split()[2]}
+        out.append(entry | {"result": cases[key][0], "evidence": f"{run_id}/{key.replace(' ', '-')}.txt"})
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("variant", type=Path)
@@ -125,11 +139,11 @@ def main():
             subprocess.run([*COMPOSE, "down", "-v", "--remove-orphans"], check=True)
 
     for case, (_, evidence) in cases.items():
-        (folder / f"{case}.txt").write_text(evidence, encoding="utf-8")
+        (folder / f"{case.replace(' ', '-')}.txt").write_text(evidence, encoding="utf-8")
 
     # A case without code yet is recorded as not run, never left out (DOC-VERIFY §9).
     known = re.findall(r"^\| (TC-[A-Z0-9]+-\d+) \|", (SPEC / "10-verification.md").read_text("utf-8"), re.M)
-    if unknown := set(cases) - set(known):
+    if unknown := {case.split()[0] for case in cases} - set(known):
         raise SystemExit(f"run: not in DOC-VERIFY: {sorted(unknown)}")
     record = {
         "variant": variant["variant"],
@@ -139,10 +153,7 @@ def main():
         "startedAt": started,
         "finishedAt": now(),
         "environment": {"profiles": ["core"], "images": {name: service["image"] for name, service in sorted(services.items())}},
-        "results": [
-            {"case": case, "result": cases[case][0], "evidence": f"{run_id}/{case}.txt"} if case in cases else {"case": case, "result": "not_run"}
-            for case in known
-        ],
+        "results": [entry for case in known for entry in entries(case, cases, run_id)],
     }
     path = folder.with_suffix(".json")
     path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
