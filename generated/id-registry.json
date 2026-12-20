@@ -315,6 +315,10 @@
   "file": "decisions/DR-036-secret-references-and-profiles-from-the-configuration-file.md",
   "line": 1
  },
+ "DR-037": {
+  "file": "decisions/DR-037-listing-queues-across-brokers.md",
+  "line": 1
+ },
  "ENT-AiSettings": {
   "file": "04-domain-and-data.md",
   "line": 64
@@ -1793,147 +1797,147 @@
  },
  "PCAP-ASB-capture": {
   "file": "model/providers.yaml",
-  "line": 234
+  "line": 240
  },
  "PCAP-ASB-discard": {
   "file": "model/providers.yaml",
-  "line": 206
+  "line": 212
  },
  "PCAP-ASB-metadata": {
   "file": "model/providers.yaml",
-  "line": 200
+  "line": 206
  },
  "PCAP-ASB-peek": {
   "file": "model/providers.yaml",
-  "line": 201
+  "line": 207
  },
  "PCAP-ASB-publish": {
   "file": "model/providers.yaml",
-  "line": 229
+  "line": 235
  },
  "PCAP-ASB-purge": {
   "file": "model/providers.yaml",
-  "line": 222
+  "line": 228
  },
  "PCAP-ASB-replay": {
   "file": "model/providers.yaml",
-  "line": 213
+  "line": 219
  },
  "PCAP-GPS-capture": {
   "file": "model/providers.yaml",
-  "line": 277
+  "line": 283
  },
  "PCAP-GPS-discard": {
   "file": "model/providers.yaml",
-  "line": 249
+  "line": 255
  },
  "PCAP-GPS-metadata": {
   "file": "model/providers.yaml",
-  "line": 241
+  "line": 247
  },
  "PCAP-GPS-peek": {
   "file": "model/providers.yaml",
-  "line": 242
+  "line": 248
  },
  "PCAP-GPS-publish": {
   "file": "model/providers.yaml",
-  "line": 272
+  "line": 278
  },
  "PCAP-GPS-purge": {
   "file": "model/providers.yaml",
-  "line": 265
+  "line": 271
  },
  "PCAP-GPS-replay": {
   "file": "model/providers.yaml",
-  "line": 256
+  "line": 262
  },
  "PCAP-RMQ-capture": {
   "file": "model/providers.yaml",
-  "line": 188
+  "line": 194
  },
  "PCAP-RMQ-discard": {
   "file": "model/providers.yaml",
-  "line": 161
+  "line": 167
  },
  "PCAP-RMQ-metadata": {
   "file": "model/providers.yaml",
-  "line": 150
+  "line": 156
  },
  "PCAP-RMQ-peek": {
   "file": "model/providers.yaml",
-  "line": 154
+  "line": 160
  },
  "PCAP-RMQ-publish": {
   "file": "model/providers.yaml",
-  "line": 183
+  "line": 189
  },
  "PCAP-RMQ-purge": {
   "file": "model/providers.yaml",
-  "line": 176
+  "line": 182
  },
  "PCAP-RMQ-replay": {
   "file": "model/providers.yaml",
-  "line": 168
+  "line": 174
  },
  "PCAP-RMQ-streams": {
   "file": "model/providers.yaml",
-  "line": 197
+  "line": 203
  },
  "PERM-ASB-001": {
   "file": "model/providers.yaml",
-  "line": 343
+  "line": 349
  },
  "PERM-ASB-002": {
   "file": "model/providers.yaml",
-  "line": 349
+  "line": 355
  },
  "PERM-ASB-003": {
   "file": "model/providers.yaml",
-  "line": 355
+  "line": 361
  },
  "PERM-ASB-004": {
   "file": "model/providers.yaml",
-  "line": 361
+  "line": 367
  },
  "PERM-GPS-001": {
   "file": "model/providers.yaml",
-  "line": 368
+  "line": 374
  },
  "PERM-GPS-002": {
   "file": "model/providers.yaml",
-  "line": 374
+  "line": 380
  },
  "PERM-GPS-003": {
   "file": "model/providers.yaml",
-  "line": 380
+  "line": 386
  },
  "PERM-GPS-004": {
   "file": "model/providers.yaml",
-  "line": 386
+  "line": 392
  },
  "PERM-GPS-005": {
   "file": "model/providers.yaml",
-  "line": 392
+  "line": 398
  },
  "PERM-RMQ-001": {
   "file": "model/providers.yaml",
-  "line": 312
+  "line": 318
  },
  "PERM-RMQ-002": {
   "file": "model/providers.yaml",
-  "line": 318
+  "line": 324
  },
  "PERM-RMQ-003": {
   "file": "model/providers.yaml",
-  "line": 324
+  "line": 330
  },
  "PERM-RMQ-004": {
   "file": "model/providers.yaml",
-  "line": 330
+  "line": 336
  },
  "PERM-RMQ-005": {
   "file": "model/providers.yaml",
-  "line": 336
+  "line": 342
  },
  "PRM-API-RATE": {
   "file": "03-requirements.md",

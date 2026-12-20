@@ -3,7 +3,7 @@ openapi: 3.1.0
 # Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
 info:
   title: Marites API
-  version: 0.13.2
+  version: 0.14.0
   description: >-
     The HTTP contract every Marites backend implements and every frontend is generated from.
     Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.
@@ -1005,7 +1005,18 @@ components:
     QueuePage:
       allOf:
         - {$ref: '#/components/schemas/Page'}
-        - {type: object, properties: {items: {type: array, items: {$ref: '#/components/schemas/Queue'}}}}
+        - type: object
+          properties:
+            items: {type: array, items: {$ref: '#/components/schemas/Queue'}}
+            unavailableBrokers:
+              type: array
+              description: "Broker profiles whose queues were left out because they could not be read (FR-BRK-005, DR-037). Absent or empty when every broker was read."
+              items:
+                type: object
+                required: [brokerId, code]
+                properties:
+                  brokerId: {$ref: '#/components/schemas/Uuid'}
+                  code: {type: string, enum: [ERR-BRK-002, ERR-BRK-004, ERR-BRK-005]}
     DeadLetterOverride:
       type: object
       required: [value]

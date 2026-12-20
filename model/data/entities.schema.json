@@ -482,7 +482,8 @@
         },
         "revision": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "A queue without a setting has revision 0 (DR-037)."
         }
       }
     },

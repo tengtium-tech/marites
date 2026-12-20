@@ -1,7 +1,7 @@
 ---
 id: DOC-DOMAIN
 title: Domain and data
-version: 0.13.2
+version: 0.14.0
 status: Decided
 ---
 
@@ -47,7 +47,7 @@ The fields of every entity are in `model/data/entities.schema.json`, under the d
 | ENT-DelegatedCredential | `DelegatedCredential` | Marites database | mutable | One delegated credential |
 | ENT-BrokerProfile | `BrokerProfile` | Marites database | mutable | One broker profile, with its secret encrypted or as a secret reference |
 | ENT-PreflightResult | `PreflightResult` | Marites database | mutable | The latest preflight of one broker profile |
-| ENT-QueueSetting | `QueueSetting` | Marites database | mutable | What Marites has been told about one queue: dead-letter override, capture, archiving. Queues themselves are read live |
+| ENT-QueueSetting | `QueueSetting` | Marites database | mutable | What Marites has been told about one queue: dead-letter override, capture, archiving. Queues themselves are read live. A queue without one has revision `0` (DR-037) |
 | ENT-PeekSelection | `PeekSelection` | Marites database | insert-only | What one peek showed of one message, without its body |
 | ENT-ConfirmationToken | `ConfirmationToken` | Marites database | mutable (state only) | One confirmation token |
 | ENT-OperationRecord | `OperationRecord` | Marites database | append-only | One recorded operation |
@@ -279,3 +279,4 @@ Decision records approved with this doc: DR-002 (replay removal counts as operat
 | 0.7.0 | 2026-12-19 | §1, §9: ENT-SignInNonce | DR-030 |
 | 0.8.0 | 2026-12-19 | AuditAction gains `access_refused` | DR-031 |
 | 0.13.0 | 2026-12-20 | ENT-BrokerProfile gains `secretKind`; a principal may be `system`, on the audit-only channel `config` | DR-036 |
+| 0.14.0 | 2026-12-20 | A queue without an ENT-QueueSetting has revision `0` | DR-037 |

@@ -1,7 +1,7 @@
 ---
 id: DOC-ARCH
 title: Architecture
-version: 0.13.2
+version: 0.14.0
 status: Decided
 ---
 
@@ -96,6 +96,7 @@ The domain and application rules depend only on these ports. Each provider and e
 
 **Rules**
 - A broker call that only reads (listing queues and live metadata, reading topology and policies, preflight checks, broker-reported counts) is retried up to PRM-BROKER-READ-RETRIES times after a connection failure or a timeout. The first retry waits 200 ms, each later one waits twice as long, and each wait gets random jitter of up to half its length. All attempts together stay within MARITES_BROKER_TIMEOUT_SECONDS (DR-020).
+- Each broker is read on its own. When one cannot be read, a list over several brokers answers with the others and names it (FR-BRK-005, DR-037).
 - A call that changes broker state is never retried by the adapter: every send, acknowledgement, removal, declaration and deletion, and a peek, which takes messages and returns them. The *Timeouts* rule of §4.2 applies to these.
 - What an adapter does on the broker is exactly the `mechanism` of its capability row in `model/providers.yaml`.
 - An unsupported operation is declared by the adapter's capability row and refused before the port is called (FR-CMN-001). A port is never called "to see whether it works".
@@ -339,3 +340,4 @@ Decision records approved with this doc: DR-012, DR-013.
 | 0.3.0 | 2026-12-19 | §8 MARITES_DATABASE_MAINTENANCE_URL is required for `migrate` | DR-026 |
 | 0.5.0 | 2026-12-19 | §8: the frontend image reads MARITES_ENTRA_AUTHORITY_URL | DR-028 |
 | 0.13.0 | 2026-12-20 | §8.1: the secret reference file, and broker profiles from MARITES_CONFIG_FILE applied by `migrate`; the open question is closed | DR-036 |
+| 0.14.0 | 2026-12-20 | §3: a list over several brokers reads each on its own | DR-037 |

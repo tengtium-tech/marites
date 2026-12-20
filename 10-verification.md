@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.13.2
+version: 0.14.0
 status: Decided
 ---
 
@@ -121,7 +121,7 @@ Status of every case in this doc: Decided (doc default). A case becomes evidence
 | TC-BRK-002 | Check a broker before saving its profile | provider-integration | FR-BRK-002: AC1, AC2, AC3 | core |  |
 | TC-BRK-003 | Preflight reports missing permissions and disabled features | provider-integration | FR-BRK-003: AC1, AC2, AC3 | core |  |
 | TC-BRK-004 | Degraded features | backend-http | FR-BRK-004: AC1, AC2 | core |  |
-| TC-BRK-005 | Several brokers at once | backend-http | FR-BRK-005: AC1 | core, faults |  |
+| TC-BRK-005 | Several brokers at once | backend-http | FR-BRK-005: AC1 | core | The suite stops one RabbitMQ container, then starts it again (DR-037). |
 | TC-QUE-001 | Live queue metadata | provider-integration | FR-QUE-001: AC1, AC2 | core |  |
 | TC-QUE-002 | Stable queue id | backend-http | FR-QUE-002: AC1, AC2 | core |  |
 | TC-QUE-003 | Recognise dead-letter queues | provider-integration | FR-QUE-003: AC1, AC2 | core |  |
@@ -343,3 +343,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.13.0 | 2026-12-20 | No change to the cases; the version follows the spec | DR-036 |
 | 0.13.1 | 2026-12-20 | The suite: the secret cases TC-SEC-001 to 004 and 110 to 113; a test may check more than one case | Patch |
 | 0.13.2 | 2026-12-20 | The suite: the configuration folder of TC-SEC-002 is readable by the backend's container user on Linux | Patch |
+| 0.14.0 | 2026-12-20 | TC-BRK-005 runs in `core` | DR-037 |

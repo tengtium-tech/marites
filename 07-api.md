@@ -1,7 +1,7 @@
 ---
 id: DOC-API
 title: API
-version: 0.13.2
+version: 0.14.0
 status: Decided
 ---
 
@@ -80,6 +80,7 @@ The HTTP interface between every Marites frontend and every Marites backend. Any
 
 - A mutable resource that can be edited by two people returns a strong `ETag` holding its revision.
 - Every operation that declares `If-Match` requires it. Without it: `ERR-CMN-004`. With a stale revision: `ERR-CMN-006`, and nothing changes.
+- A resource that its first change creates, such as a queue's ENT-QueueSetting, has revision `0` before it exists: its `ETag` is `"0"`, and that change is sent with `If-Match: "0"` (DR-037).
 
 ## 6. Pagination
 
@@ -87,6 +88,8 @@ The HTTP interface between every Marites frontend and every Marites backend. Any
 - The client passes `nextCursor` back as `cursor`. Cursors are opaque and stable for at least PRM-IDEMPOTENCY-WINDOW.
 - `limit` defaults to the value in `contract/openapi.yaml` and never exceeds its maximum.
 - Every item appears exactly once across the pages of one traversal (FR-AUD-005.AC2).
+- `listQueues` reads queues live. It is ordered by broker profile name, then `displayName`, then queue id; `search` keeps the queues whose `displayName` contains the text, ignoring case. A queue created or deleted during a traversal may or may not appear in it (DR-037).
+- `listQueues` without `brokerId` leaves out the queues of a broker it cannot read and names that broker in `unavailableBrokers`. With `brokerId`, it answers that broker's error. `getQueue` looks on the broker its setting names, or else on every broker: when none holds the queue and one could not be read, it answers `ERR-BRK-002`, otherwise `ERR-CMN-002` (FR-BRK-005, DR-037).
 
 ## 7. Recorded operations: dry run, then run
 
@@ -151,3 +154,4 @@ None open. No operation resolves an unresolved outcome (NG-014).
 | 0.5.0 | 2026-12-19 | §3: how the web UI gets an ID token; `SignInOptions` gains `authorityUrl` | DR-028 |
 | 0.7.0 | 2026-12-19 | §3: how long a nonce lives | DR-030 |
 | 0.9.0 | 2026-12-20 | §3: the name and email in `getSession` | DR-032 |
+| 0.14.0 | 2026-12-20 | §5: revision `0` before a resource's first change; §6: the order, search and unreachable brokers of `listQueues`, and how `getQueue` finds a queue | DR-037 |

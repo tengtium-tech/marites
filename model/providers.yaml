@@ -3,7 +3,7 @@
 # Mechanism terms (shadow queue, requeue, publisher confirm, delivery limit) are allowed in this file.
 # Every capability row and permission row states its own status (CONV-012). Other sections take the status of DOC-PROVIDERS.
 
-version: 0.13.2
+version: 0.14.0
 
 # ---------------------------------------------------------------- providers
 providers:
@@ -69,6 +69,12 @@ coordinates:
   rabbitmq:          {fields: [vhost, queue],                     canonical: "vhost=<vhost>;queue=<queue>"}
   azure_service_bus: {fields: [entityPath, subqueue],             canonical: "entity=<queue, or topic/Subscriptions/subscription>;subqueue=<none|deadletter>"}
   google_pubsub:     {fields: [subscription],                     canonical: "subscription=<subscription id>"}
+
+# A queue's displayName, which listQueues' search matches (DR-037).
+displayName:
+  rabbitmq:          "<queue>"
+  azure_service_bus: "<entityPath>, followed by /$DeadLetterQueue for the deadletter subqueue"
+  google_pubsub:     "<subscription>"
 
 destinations:
   rabbitmq:          {fields: [exchange, routingKey], note: "The default exchange is the empty string."}
