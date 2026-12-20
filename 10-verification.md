@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.14.0
+version: 0.14.1
 status: Decided
 ---
 
@@ -344,3 +344,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.13.1 | 2026-12-20 | The suite: the secret cases TC-SEC-001 to 004 and 110 to 113; a test may check more than one case | Patch |
 | 0.13.2 | 2026-12-20 | The suite: the configuration folder of TC-SEC-002 is readable by the backend's container user on Linux | Patch |
 | 0.14.0 | 2026-12-20 | TC-BRK-005 runs in `core` | DR-037 |
+| 0.14.1 | 2026-12-20 | The suite: the queue cases TC-QUE-001 to 005 and TC-BRK-005 | Patch |
