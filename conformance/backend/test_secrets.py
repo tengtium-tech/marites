@@ -101,6 +101,7 @@ def own_backend(database, evidence):
 @pytest.fixture
 def folder():
     with tempfile.TemporaryDirectory(prefix="marites-config-") as path:
+        Path(path).chmod(0o755)  # created 0700 on Linux; the backend's container runs as another user
         yield Path(path)
 
 

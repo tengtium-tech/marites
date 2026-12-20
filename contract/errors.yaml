@@ -9,7 +9,7 @@
 #   remedy     What the user should do.
 #   status_    Proposed | Decided
 
-version: 0.13.1
+version: 0.13.2
 
 outcomes:
   rejected:    The request is wrong and will fail again unchanged.

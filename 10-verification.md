@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.13.1
+version: 0.13.2
 status: Decided
 ---
 
@@ -342,3 +342,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.12.0 | 2026-12-20 | TC-BRK-004 and TC-CMN-001 move to M3 with FR-BRK-004 and FR-CMN-001 (`delivery/milestones.yaml`) | DR-035 |
 | 0.13.0 | 2026-12-20 | No change to the cases; the version follows the spec | DR-036 |
 | 0.13.1 | 2026-12-20 | The suite: the secret cases TC-SEC-001 to 004 and 110 to 113; a test may check more than one case | Patch |
+| 0.13.2 | 2026-12-20 | The suite: the configuration folder of TC-SEC-002 is readable by the backend's container user on Linux | Patch |
