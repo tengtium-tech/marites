@@ -1,7 +1,7 @@
 ---
 id: DOC-CONV
 title: Conventions
-version: 0.12.0
+version: 0.13.0
 status: Decided
 ---
 

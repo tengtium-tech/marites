@@ -12,7 +12,7 @@
 #   states      value -> meaning
 #   transitions id, from (one state or a list), to, trigger, guard (optional), effect (optional)
 
-version: 0.12.0
+version: 0.13.0
 
 machines:
 
@@ -156,11 +156,11 @@ machines:
       - id: SM-BROKER-READINESS.T04
         from: [unchecked, ready, degraded, unreachable]
         to: credentials_required
-        trigger: At startup the master key cannot decrypt the stored secret, or the broker rejects the stored credentials.
+        trigger: At startup the master key cannot decrypt the stored secret, the broker rejects the stored credentials, or the secret reference cannot be read or does not hold the secret kind's fields (DR-036).
       - id: SM-BROKER-READINESS.T05
         from: credentials_required
         to: unchecked
-        trigger: An Admin enters the credentials again.
+        trigger: An Admin enters the credentials again, or runs a preflight on a profile whose secret reference can now be used (DR-036).
         effect: A preflight runs.
 
   SM-CAPTURE:

@@ -3,7 +3,7 @@
 # Wire enums for roles, channels and capabilities are generated from this file into contract/openapi.yaml (CONV-004).
 # Every entry states its own status (CONV-012).
 
-version: 0.12.0
+version: 0.13.0
 
 roles:
   Viewer:  {status: Decided}
@@ -14,6 +14,7 @@ channels:
   ui:        {status: Decided, meaning: "A request made with a session, from the web UI."}
   assistant: {status: Decided, meaning: "A request made with a delegated credential issued to the assistant."}
   mcp:       {status: Decided, meaning: "A request made with a delegated credential issued to an MCP client."}
+  config:    {status: Decided, meaning: "Audit only: a change Marites makes itself, applying MARITES_CONFIG_FILE. No request arrives on it, and it holds no capability (DR-036)."}
 
 # The closed set of access capabilities (FR-IAM-003). Each API operation needs exactly one.
 capabilities:

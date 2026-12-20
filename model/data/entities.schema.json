@@ -78,7 +78,7 @@
       "description": "Granularities offered by the API (DR-013). Weeks start on Monday; all periods are UTC. The internal one-minute tier is not a value here."
     },
     "Principal": {
-      "description": "Who acted. Either a user identified by their identity mapping, or the break-glass admin.",
+      "description": "Who acted. Either a user identified by their identity mapping, the break-glass admin, or Marites itself applying its configuration (system, DR-036).",
       "type": "object",
       "required": [
         "kind"
@@ -88,7 +88,8 @@
           "type": "string",
           "enum": [
             "user",
-            "break_glass"
+            "break_glass",
+            "system"
           ]
         },
         "identityMappingId": {
@@ -323,6 +324,7 @@
         "provider",
         "environment",
         "connection",
+        "secretKind",
         "revision",
         "readiness"
       ],
@@ -347,6 +349,10 @@
         "connection": {
           "type": "object",
           "description": "Non-secret connection settings. Shape per provider is owned by model/providers.yaml."
+        },
+        "secretKind": {
+          "type": "string",
+          "description": "A secret kind of the provider (model/providers.yaml connection.<provider>.secretKinds) (DR-036)."
         },
         "secretCiphertext": {
           "$ref": "#/$defs/SecretCiphertext"

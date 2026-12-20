@@ -3,7 +3,7 @@ openapi: 3.1.0
 # Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
 info:
   title: Marites API
-  version: 0.12.0
+  version: 0.13.0
   description: >-
     The HTTP contract every Marites backend implements and every frontend is generated from.
     Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.
@@ -742,7 +742,7 @@ components:
     Channel:
       # generated from model/roles.yaml#channels — do not edit
       type: string
-      enum: ["ui", "assistant", "mcp"]
+      enum: ["ui", "assistant", "mcp", "config"]
     AccessCapability:
       # generated from model/roles.yaml#capabilities — do not edit
       type: string
@@ -838,7 +838,7 @@ components:
       type: object
       required: [kind]
       properties:
-        kind: {type: string, enum: [user, break_glass]}
+        kind: {type: string, enum: [user, break_glass, system], description: "system: Marites applying MARITES_CONFIG_FILE (DR-036)."}
         identityMappingId: {$ref: '#/components/schemas/Uuid'}
         displayName: {type: string}
         role: {$ref: '#/components/schemas/Role'}

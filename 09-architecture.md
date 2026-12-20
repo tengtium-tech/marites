@@ -1,7 +1,7 @@
 ---
 id: DOC-ARCH
 title: Architecture
-version: 0.12.0
+version: 0.13.0
 status: Decided
 ---
 
@@ -233,6 +233,12 @@ Settings come from environment variables. A setting marked *secret* comes from a
 - **Database connections** are URLs: `postgresql://<account>:<password>@<host>:<port>/<database>`, with reserved characters percent-encoded. `postgres://` means the same. Two connections that name the same account stop startup (SEC-014).
 - **Lists**, such as MARITES_TRUSTED_PROXIES, are separated by commas. Spaces around an entry are ignored.
 - **MARITES_CONFIG_FILE** is one YAML mapping. Each key is the name of a non-secret setting, and each value is written as it would be in the environment. One more key, `brokerProfiles`, holds a list: each entry has the fields of `CreateBrokerProfile` in `contract/openapi.yaml`, and its `secret` has a `reference`, never `values`.
+- **A secret reference file** holds a YAML mapping whose keys are exactly the fields of the secret kind (`model/providers.yaml`), each value a string; JSON is accepted. It is read at each use, so rewriting it changes the secret without a call to Marites. A reference that cannot be read, or does not hold exactly those fields, is refused by the API with `ERR-BRK-003`, and later puts its profile in `credentials_required` (DR-036).
+- **Broker profiles from the file are applied by `migrate`**, not by `api` or `worker`, and `migrate` calls no broker (DR-036):
+  - A profile is matched by name. A missing one is created `unchecked`; for one that exists, its environment, connection, secret kind and reference are set to the file's values when they differ.
+  - A profile removed from the file is not deleted.
+  - An Admin may change or delete such a profile through the API; the next `migrate` puts the file's values back, and re-creates it if it was deleted.
+  - Each change is audited as `broker_profile_change` by the principal `system` on the channel `config`.
 - **What stops startup in that file:** a secret setting in either of its forms, a key that is not a setting or `brokerProfiles`, a key given twice, and a broker profile with `values`. The message names the key or the broker profile.
 - **No value in a message.** A startup message names the setting and what it must be, and never repeats the value (SEC-013).
 
@@ -315,7 +321,7 @@ Metrics never carry a secret, a body or a message property in a label (SEC-013).
 
 ## Open questions
 
-- What happens to a broker profile that comes from MARITES_CONFIG_FILE after the first start: whether a later change to the file updates it, whether an Admin may edit or delete it, how the file named by its secret reference holds more than one secret field, and which principal its audit record names. To be decided before M2 (DR-024).
+None.
 
 Decision records approved with this doc: DR-012, DR-013.
 
@@ -332,3 +338,4 @@ Decision records approved with this doc: DR-012, DR-013.
 | 0.2.0 | 2026-12-19 | §8.1 *Form of the values*; one open question on broker profiles from MARITES_CONFIG_FILE | DR-024 |
 | 0.3.0 | 2026-12-19 | §8 MARITES_DATABASE_MAINTENANCE_URL is required for `migrate` | DR-026 |
 | 0.5.0 | 2026-12-19 | §8: the frontend image reads MARITES_ENTRA_AUTHORITY_URL | DR-028 |
+| 0.13.0 | 2026-12-20 | §8.1: the secret reference file, and broker profiles from MARITES_CONFIG_FILE applied by `migrate`; the open question is closed | DR-036 |

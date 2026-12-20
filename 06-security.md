@@ -1,7 +1,7 @@
 ---
 id: DOC-SECURITY
 title: Security
-version: 0.12.0
+version: 0.13.0
 status: Decided
 ---
 
@@ -91,7 +91,7 @@ Status: Decided (doc default). Each control has a **Check**: the observable fact
 **SEC-010 — Secret encryption.** Every secret Marites stores MUST be encrypted with authenticated encryption under a 256-bit master key, with a fresh nonce per encryption and the key's identifier stored beside the ciphertext.
 *Check:* the Marites database holds no secret in plain text (NFR-SEC-001.AC2); altering one ciphertext byte makes that secret unusable and is reported, not silently accepted.
 
-**SEC-011 — Where secrets come from.** Broker credentials, message-archive secrets and AI-provider secrets MUST come only from the API or from a secret reference. The master key, the previous master key during rotation, the break-glass secret and the Marites database connections (SEC-014) MUST come only from an environment variable or a mounted secret file (NFR-SEC-002). In v1 a secret reference is `file:<absolute path>` to a mounted secret file (DR-010).
+**SEC-011 — Where secrets come from.** Broker credentials, message-archive secrets and AI-provider secrets MUST come only from the API or from a secret reference. The master key, the previous master key during rotation, the break-glass secret and the Marites database connections (SEC-014) MUST come only from an environment variable or a mounted secret file (NFR-SEC-002). In v1 a secret reference is `file:<absolute path>` to a mounted secret file (DR-010). The file holds a YAML mapping whose keys are exactly the fields of the secret kind, each value a string; it is read each time the secret is used, and its contents are never stored (DR-036).
 *Check:* NFR-SEC-002.AC1 and AC2.
 
 **SEC-012 — Rotation and loss.** Rotation MUST re-encrypt every stored secret under the new master key while the previous key is supplied, and MUST leave no secret readable only by the previous key when it finishes. A secret that no supplied key decrypts MUST put its broker profile in `credentials_required` (SM-BROKER-READINESS.T04) and MUST NOT stop Marites from starting (NFR-SEC-003, NFR-SEC-004).
@@ -172,3 +172,4 @@ Decision records approved with this doc: DR-008, DR-009, DR-010.
 | 0.6.0 | 2026-12-19 | SEC-009: failed attempts are counted in the Marites database | DR-029 |
 | 0.7.0 | 2026-12-19 | SEC-001: where a nonce is kept and how long it lives; SEC-009: the audit action | DR-030 |
 | 0.8.0 | 2026-12-19 | §1 steps 2 and 4, SEC-006; `model/roles.yaml` `breakGlass.neverHolds` | DR-031 |
+| 0.13.0 | 2026-12-20 | SEC-011: the form of a secret reference file, read at each use | DR-036 |
