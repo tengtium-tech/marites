@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.10.0
+version: 0.11.0
 status: Decided
 ---
 
@@ -98,7 +98,8 @@ The reference compose setup is `conformance/compose.yaml` (DR-014). Profiles:
 
 - A `provider-integration` case runs once per provider whose stage the variant has reached (RabbitMQ from S1, Service Bus from S6, Pub/Sub from S7), with that provider's `model/providers.yaml` rows.
 - Where the capability row says the feature is not supported, or its condition does not hold, the case expects `ERR-CAP-001` and an unchanged queue instead of the criterion's outcome (FR-CMN-001).
-- RabbitMQ cases run on both 3.13.x and 4.x.
+- RabbitMQ cases run on both 3.13.x and 4.x, side by side in the same run, with one result entry per version (§9; DR-034).
+- A case creates the broker users and virtual hosts it needs through the broker's management API; the seed holds one user per broker, with every right (DR-034).
 - A criterion written with one provider's numbers (for example FR-CAP-003.AC1) is run on the others with the same inputs, and with each count compared under that provider's exactness and accepted error.
 
 ## 5. Requirement cases
@@ -183,15 +184,15 @@ Status of every case in this doc: Decided (doc default). A case becomes evidence
 | TC-CMN-003 | Errors carry a stable code | backend-http | FR-CMN-003: AC1 | core |  |
 | TC-SEC-001 | Secrets are encrypted and never disclosed | backend-http | NFR-SEC-001: AC1, AC2 | core | Scans every response body, header, log line, audit record and error produced by the whole suite run, not only this case. |
 | TC-SEC-002 | Secrets come only from the API or a secret reference | backend-http | NFR-SEC-002: AC1, AC2 | core |  |
-| TC-SEC-003 | Master key rotation | backend-http | NFR-SEC-003: AC1 | core |  |
-| TC-SEC-004 | A lost master key is stated, not hidden | backend-http | NFR-SEC-004: AC1 | core |  |
+| TC-SEC-003 | Master key rotation | backend-http | NFR-SEC-003: AC1 | core | In a Marites database of its own, the case starts the backend itself with `docker compose run`: K1, create a broker profile; `migrate` with K2 and K1 as previous; serve with K2 and K1, then K2 alone, and the profile works each time. The run's shared backend is not touched (DR-034) |
+| TC-SEC-004 | A lost master key is stated, not hidden | backend-http | NFR-SEC-004: AC1 | core | As TC-SEC-003, then serve with a key that decrypts nothing: the profile reports that its credentials must be entered again, and its broker sees no connection from Marites (DR-034) |
 | TC-REL-001 | No recorded operation without the Marites database | backend-http | NFR-REL-001: AC1 | core, faults |  |
 | TC-PERF-001 | Capture rate | provider-integration | NFR-PERF-001: AC1 | core (performance host) |  |
 | TC-PERF-002 | Capture does not slow the adopter's consumers | provider-integration | NFR-PERF-002: AC1 | core (performance host) |  |
 | TC-A11Y-001 | WCAG 2.2 AA and keyboard-only use | frontend-e2e | NFR-A11Y-001: AC1, AC2 | core | Visits every page route of DOC-UX §2 as an Admin, a made-up identifier where the route has one, and signed out SCR-SIGN-IN and SCR-ACCESS-REFUSED; a placeholder counts as the screen. On each: the audit reports no level A or AA violation, and every control is reached with Tab, in reading order, with a visible focus indicator. AC2 for each task is shown by the UX-task cases (§7; DR-033) |
 | TC-A11Y-002 | Reflow at 320 pixels | frontend-e2e | NFR-A11Y-002: AC1 | core | The pages of TC-A11Y-001 at 320 CSS pixels: no horizontal page scrolling, and the side navigation is collapsed into the menu. Each task at that width is shown by the UX-task cases (§7; DR-033) |
 | TC-A11Y-003 | Warn before a confirmation token expires | frontend-e2e | NFR-A11Y-003: AC1, AC2 | core |  |
-| TC-OPS-001 | Runs from the reference compose setup | backend-http | NFR-OPS-001: AC1 | core |  |
+| TC-OPS-001 | Runs from the reference compose setup | backend-http | NFR-OPS-001: AC1 | core | The run starts from `docker compose up` with nothing else running: that is the clean machine. Through the gateway, sign in as the break-glass admin, create a broker profile for each RabbitMQ of the run and list its queues. **Passes** when each step answers as the contract says and a queue the case declared is listed (DR-034) |
 | TC-OPS-002 | Schema changes are a separate step | backend-http | NFR-OPS-002: AC1 | core |  |
 | TC-OPS-003 | Backup and restore | backend-http | NFR-OPS-003: AC1 | core (two hosts) |  |
 
@@ -337,3 +338,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.9.0 | 2026-12-20 | §2: the frontend cases play the Microsoft Entra ID authority in the browser; two more backends, one per disabled identity provider; the web UI on every gateway port | DR-032 |
 | 0.9.1 | 2026-12-20 | Patch: `conformance/run.py` installs the browser the frontend cases need; the version lines of `model/`, `contract/errors.yaml` and `delivery/milestones.yaml` that 0.9.0 missed | Patch, no DR needed |
 | 0.10.0 | 2026-12-20 | §5: the pages TC-A11Y-001 and TC-A11Y-002 visit, and what they check | DR-033 |
+| 0.11.0 | 2026-12-20 | §4: both RabbitMQ versions in one run, and cases make their own broker users; §5: the notes of TC-SEC-003, TC-SEC-004 and TC-OPS-001; TC-CMN-907 moves to M3 | DR-034 |

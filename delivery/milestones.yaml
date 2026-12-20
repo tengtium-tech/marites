@@ -12,7 +12,7 @@
 #   rerun         S6 and S7 add no requirements. They run the listed levels again against their provider (DOC-VERIFY §4).
 # Every milestone also keeps every earlier milestone's cases passing.
 
-version: 0.10.0
+version: 0.11.0
 
 milestones:
 
@@ -50,7 +50,6 @@ milestones:
     areas: [BRK, QUE, CMN, SEC]
     requirements: [NFR-OPS-001]
     security: [SEC-010, SEC-011, SEC-012, SEC-013, SEC-017, SEC-020]
-    cases: [TC-CMN-907]
 
   - id: M3
     title: Peek, recorded operations and audit
@@ -62,7 +61,7 @@ milestones:
     areas: [MSG, OPR, AUD, REL]
     requirements: [FR-CMN-003, NFR-A11Y-003, NFR-OPS-003]
     security: [SEC-008, SEC-019]
-    cases: [TC-OPR-901]
+    cases: [TC-OPR-901, TC-CMN-907]  # with the discard it needs (DR-034)
 
   - id: M4
     title: Capture, counting and the message archive
