@@ -1,7 +1,7 @@
 ---
 id: DOC-UX
 title: Experience
-version: 0.13.0
+version: 0.13.1
 status: Decided
 ---
 

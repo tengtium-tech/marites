@@ -3,7 +3,7 @@ openapi: 3.1.0
 # Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
 info:
   title: Marites API
-  version: 0.13.0
+  version: 0.13.1
   description: >-
     The HTTP contract every Marites backend implements and every frontend is generated from.
     Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.

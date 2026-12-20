@@ -15,7 +15,7 @@ BROKERS = contract.BASE + "/brokers"
 
 # The broker users of these cases, for a virtual host holding the queue `q.work` bound to the exchange `x.orders`.
 # FULL holds exactly the permissions of the permission table (SEC-020): Marites's own resources are named `marites.`;
-# reading policies needs the tag policymaker. Each LACKS user lacks exactly one row and keeps every other (FR-BRK-003.AC2).
+# the management API needs a management tag (any of management, monitoring, policymaker; decision 010 of react-csharp). Each LACKS user lacks exactly one row and keeps every other (FR-BRK-003.AC2).
 M = r"marites\..*"
 FULL = {"configure": f"^{M}", "write": ".*", "read": ".*", "tags": "policymaker"}
 LACKS = {

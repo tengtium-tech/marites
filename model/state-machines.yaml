@@ -12,7 +12,7 @@
 #   states      value -> meaning
 #   transitions id, from (one state or a list), to, trigger, guard (optional), effect (optional)
 
-version: 0.13.0
+version: 0.13.1
 
 machines:
 

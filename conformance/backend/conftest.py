@@ -18,6 +18,9 @@ OUT = Path(os.environ["MARITES_RESULTS"])
 _results = {}
 _mismatches = []
 _statuses = []
+SECRETS = set()  # every secret the run gave Marites; TC-SEC-001 looks for them in everything the run produced
+SEEN = []  # every response body and header the run received, and the output of each backend a case started
+LAST = {"TC-CMN-902", "TC-SEC-001"}  # cases that judge what every other case produced
 
 
 def pytest_configure(config):
@@ -28,25 +31,25 @@ def pytest_collection_modifyitems(items):
     for item in items:
         if item.get_closest_marker("case") is None:
             raise pytest.UsageError(f"{item.nodeid} names no case")
-    # TC-CMN-902 judges the responses of every other case, so it runs last.
-    items.sort(key=lambda item: item.get_closest_marker("case").args[0] == "TC-CMN-902")
+    # TC-CMN-902 and TC-SEC-001 judge what every other case produced, so they run last.
+    items.sort(key=lambda item: bool(LAST & set(item.get_closest_marker("case").args)))
 
 
 @pytest.hookimpl(wrapper=True)
 def pytest_runtest_makereport(item, call):
     report = yield
-    case = item.get_closest_marker("case").args[0]
     broker = getattr(item, "callspec", None) and item.callspec.params.get("rabbitmq")
-    if broker:  # one result entry per RabbitMQ version (DOC-VERIFY §4, §9; DR-034)
-        case = f"{case} rabbitmq {RabbitMQ.version(broker)}"
-    entry = _results.setdefault(case, {"result": "pass", "evidence": []})
-    if report.failed:
-        entry["result"] = "fail"
-        entry["evidence"].append(f"{item.name}: {report.longreprtext}")
-    elif report.skipped:
-        entry["result"] = "not_run" if entry["result"] == "pass" else entry["result"]
-    if report.when == "teardown":
-        entry["evidence"] += [f"{item.name}: {line}" for line in item.funcargs.get("evidence", [])]
+    for case in item.get_closest_marker("case").args:  # a test may check more than one case
+        if broker:  # one result entry per RabbitMQ version (DOC-VERIFY §4, §9; DR-034)
+            case = f"{case} rabbitmq {RabbitMQ.version(broker)}"
+        entry = _results.setdefault(case, {"result": "pass", "evidence": []})
+        if report.failed:
+            entry["result"] = "fail"
+            entry["evidence"].append(f"{item.name}: {report.longreprtext}")
+        elif report.skipped:
+            entry["result"] = "not_run" if entry["result"] == "pass" else entry["result"]
+        if report.when == "teardown":
+            entry["evidence"] += [f"{item.name}: {line}" for line in item.funcargs.get("evidence", [])]
     return report
 
 
@@ -75,6 +78,7 @@ def api_on(evidence):
         response.read()
         request = response.request
         evidence.append(f"{request.method} {request.url} -> {response.status_code} {response.text[:2000]}")
+        SEEN.append(response.text + "\n" + "\n".join(f"{k}: {v}" for k, v in response.headers.items()))
         if not request.url.path.startswith((contract.BASE + "/", "/mcp")):
             return
         _statuses.append(response.status_code)
@@ -154,6 +158,7 @@ class RabbitMQ:
         self.service = service
         self.admin = httpx.Client(base_url=f"http://127.0.0.1:{self.PORTS[service]}/api", auth=("conformance", "conformance"), timeout=30)
         self.vhost = f"case-{uuid.uuid4().hex[:12]}"
+        self.passwords = {}
         self.admin.put(f"/vhosts/{self.vhost}").raise_for_status()
         self.admin.put(f"/permissions/{self.vhost}/conformance", json={"configure": ".*", "write": ".*", "read": ".*"}).raise_for_status()
 
@@ -165,9 +170,10 @@ class RabbitMQ:
         return cls._versions[service]
 
     def user(self, configure, write, read, tags="policymaker"):
-        """A user of this case's virtual host with exactly these permissions; its password is its name."""
+        """A user of this case's virtual host with exactly these permissions, and a password of its own (`passwords`)."""
         name = f"user-{uuid.uuid4().hex[:12]}"
-        self.admin.put(f"/users/{name}", json={"password": name, "tags": tags}).raise_for_status()
+        self.passwords[name] = f"pw-{uuid.uuid4().hex}"
+        self.admin.put(f"/users/{name}", json={"password": self.passwords[name], "tags": tags}).raise_for_status()
         self.admin.put(f"/permissions/{self.vhost}/{name}", json={"configure": configure, "write": write, "read": read}).raise_for_status()
         return name
 
@@ -176,7 +182,8 @@ class RabbitMQ:
         return {"amqpUri": f"amqp://{self.service}:5672", "managementUri": f"http://{self.service}:15672", "vhost": self.vhost, **override}
 
     def secret(self, user, password=None):
-        password = password or user
+        password = password or self.passwords.get(user, user)
+        SECRETS.add(password)
         return {"kind": "basic", "values": {"amqpUsername": user, "amqpPassword": password, "managementUsername": user, "managementPassword": password}}
 
     def state(self):

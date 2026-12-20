@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.13.0
+version: 0.13.1
 status: Decided
 ---
 
@@ -341,3 +341,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.11.0 | 2026-12-20 | §4: both RabbitMQ versions in one run, and cases make their own broker users; §5: the notes of TC-SEC-003, TC-SEC-004 and TC-OPS-001; TC-CMN-907 moves to M3 | DR-034 |
 | 0.12.0 | 2026-12-20 | TC-BRK-004 and TC-CMN-001 move to M3 with FR-BRK-004 and FR-CMN-001 (`delivery/milestones.yaml`) | DR-035 |
 | 0.13.0 | 2026-12-20 | No change to the cases; the version follows the spec | DR-036 |
+| 0.13.1 | 2026-12-20 | The suite: the secret cases TC-SEC-001 to 004 and 110 to 113; a test may check more than one case | Patch |

@@ -1,7 +1,7 @@
 ---
 id: DOC-SECURITY
 title: Security
-version: 0.13.0
+version: 0.13.1
 status: Decided
 ---
 

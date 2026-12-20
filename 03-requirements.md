@@ -1,7 +1,7 @@
 ---
 id: DOC-REQ
 title: Requirements
-version: 0.13.0
+version: 0.13.1
 status: Decided
 ---
 
