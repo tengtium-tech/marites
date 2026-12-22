@@ -1,7 +1,7 @@
 // TC-A11Y-116: UXT-016 on SCR-USERS (DOC-UX SCR-USERS, §6; DR-033), with the keyboard alone and at 320 pixels.
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
-import { MAIN, at, checkScreen, signInAs, tabTo } from './marites'
+import { MAIN, WAYS, at, checkScreen, choose, fill, signInAs, use } from './marites'
 
 interface Mapping { id: string; identityProvider: string; subject: string; role: string; displayName?: string; email?: string }
 
@@ -15,40 +15,6 @@ async function mappings(page: Page): Promise<Mapping[]> {
 const entryOf = (page: Page, subject: string) =>
   page.locator('tr, li, article, section, div').filter({ hasText: subject }).filter({ has: page.getByRole('button', { name: /remove/i }) }).last()
 
-/** Activates `control`: with Tab and Enter, or with a click. */
-async function use(page: Page, control: Locator, keyboard: boolean) {
-  if (keyboard) {
-    await tabTo(page, control)
-    await page.keyboard.press('Enter')
-  } else {
-    await control.click()
-  }
-}
-
-async function fill(page: Page, field: Locator, value: string, keyboard: boolean) {
-  if (keyboard) {
-    await tabTo(page, field)
-    await page.keyboard.type(value)
-  } else {
-    await field.fill(value)
-  }
-}
-
-/** A select or combobox: typing an option's first letters picks it, which works with the keyboard alone. */
-async function choose(page: Page, field: Locator, option: string, keyboard: boolean) {
-  if (keyboard) {
-    await tabTo(page, field)
-    await page.keyboard.type(option)
-    if ((await field.evaluate((e) => e.tagName)) !== 'SELECT') await page.keyboard.press('Enter')
-  } else if ((await field.evaluate((e) => e.tagName)) === 'SELECT') {
-    await field.selectOption(option)
-  } else {
-    await field.click()
-    await page.getByRole('option', { name: option, exact: true }).click()
-  }
-}
-
-const WAYS = [{ way: 'with the keyboard alone', keyboard: true, width: 1280 }, { way: 'at 320 pixels', keyboard: false, width: 320 }]
 
 for (const { way, keyboard, width } of WAYS) {
   test(`TC-A11Y-116 give a person a role, change it, remove it, ${way}`, async ({ page, request }) => {

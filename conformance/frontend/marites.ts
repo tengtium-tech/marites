@@ -9,6 +9,7 @@ export const MAIN = 8080
 export const NO_BREAK_GLASS = 8082
 export const NO_GOOGLE = 8083
 export const NO_ENTRA = 8084
+export const OTHER_MASTER_KEY = 8085 // DR-038: same database, another master key
 export const at = (port: number, path = '') => `http://localhost:${port}${path}`
 export const PROVIDERS = [
   { kind: 'microsoft_entra', button: 'Sign in with Microsoft', name: 'Microsoft Entra ID' },
@@ -87,4 +88,48 @@ export async function signInAs(page: Page, request: APIRequestContext, role: str
   await expect(page).toHaveURL(at(MAIN, '/queues'))
   done()
   return subject
+}
+
+/** Activates `control`: with Tab and Enter, or with a click. */
+export async function use(page: Page, control: Locator, keyboard: boolean) {
+  if (keyboard) {
+    await tabTo(page, control)
+    await page.keyboard.press('Enter')
+  } else {
+    await control.click()
+  }
+}
+
+export async function fill(page: Page, field: Locator, value: string, keyboard: boolean) {
+  if (keyboard) {
+    await tabTo(page, field)
+    await page.keyboard.press('ControlOrMeta+a')
+    await page.keyboard.type(value)
+  } else {
+    await field.fill(value)
+  }
+}
+
+/** A select or combobox: typing an option's first letters picks it, which works with the keyboard alone. */
+export async function choose(page: Page, field: Locator, option: string, keyboard: boolean) {
+  if (keyboard) {
+    await tabTo(page, field)
+    await page.keyboard.type(option)
+    if ((await field.evaluate((e) => e.tagName)) !== 'SELECT') await page.keyboard.press('Enter')
+  } else if ((await field.evaluate((e) => e.tagName)) === 'SELECT') {
+    await field.selectOption(option)
+  } else {
+    await field.click()
+    await page.getByRole('option', { name: option, exact: true }).click()
+  }
+}
+
+export const WAYS = [{ way: 'with the keyboard alone', keyboard: true, width: 1280 }, { way: 'at 320 pixels', keyboard: false, width: 320 }]
+
+/** The break-glass admin signs in on `port` with `request`; returns the headers of a state-changing request. */
+export async function breakGlass(request: APIRequestContext, port = MAIN) {
+  const signedIn = await request.post(at(port, '/api/v1/auth/break-glass'), { data: { secret: BREAK_GLASS_SECRET } })
+  expect(signedIn.status(), await signedIn.text()).toBe(200)
+  const { csrfToken } = await signedIn.json()
+  return () => ({ 'X-CSRF-Token': csrfToken, 'Idempotency-Key': randomUUID() })
 }

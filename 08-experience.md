@@ -1,7 +1,7 @@
 ---
 id: DOC-UX
 title: Experience
-version: 0.15.0
+version: 0.15.1
 status: Decided
 ---
 
@@ -343,5 +343,5 @@ Decision records approved with this doc: DR-011 (UX task IDs).
 | 0.3.0 | 2026-12-19 | SCR-OPERATION shows the correlation id | DR-026 |
 | 0.5.0 | 2026-12-19 | SCR-SIGN-IN: what the page may load from an identity provider | DR-028 |
 | 0.9.0 | 2026-12-20 | §1: the navigation follows `getSession`; a placeholder for a screen not built yet; the name in the header. §2: the refused route before SCR-QUEUES is built | DR-032 |
-| 0.15.0 | 2026-12-22 | SCR-QUEUE: an action whose operation is not built yet is left out (DR-038). SCR-BROKER-EDIT: the field names come from the contract (DR-039) | DR-038, DR-039 |
 | 0.10.0 | 2026-12-20 | SCR-USERS: the Add form's optional name and email, how a person is named, delegated credentials from S5 | DR-033 |
+| 0.15.0 | 2026-12-22 | SCR-QUEUE: an action whose operation is not built yet is left out (DR-038). SCR-BROKER-EDIT: the field names come from the contract (DR-039) | DR-038, DR-039 |

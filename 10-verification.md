@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.15.0
+version: 0.15.1
 status: Decided
 ---
 
@@ -346,3 +346,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.14.0 | 2026-12-20 | TC-BRK-005 runs in `core` | DR-037 |
 | 0.14.1 | 2026-12-20 | The suite: the queue cases TC-QUE-001 to 005 and TC-BRK-005 | Patch |
 | 0.15.0 | 2026-12-22 | §2: `backend-other-master-key` on gateway port 8085; TC-SEC-117's body part waits for Peek (M3) | DR-038 |
+| 0.15.1 | 2026-12-22 | The suite: the broker screen cases TC-A11Y-104, 105 and 127 | Patch |
