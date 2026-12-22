@@ -1,7 +1,7 @@
 ---
 id: DOC-UX
 title: Experience
-version: 0.14.1
+version: 0.15.0
 status: Decided
 ---
 
@@ -105,7 +105,7 @@ Every screen has four states besides its content. Their wording is in §5.
 ### SCR-QUEUE
 - **Calls:** `getQueue`, `getBrokerFeatures`, `getQueueCounts` (S2), `setDeadLetterOverride`, `setCapture`.
 - **Shows:** name, broker profile, environment, provider; live metadata with the time it was read; dead-letter status and override; capture state and archiving state (S2); counts for the last day by hour (S2; DR-013); the latest operations on this queue (link to SCR-OPERATIONS filtered).
-- **Actions**, each shown only when the user holds its capability and the feature is available for this queue (FR-CMN-002): Peek (→ SCR-PEEK), Replay first *n* (dead-letter queues only), Purge, Search archive (S2), Mark/unmark as dead-letter queue, Capture on/off and Archiving on/off (S2).
+- **Actions**, each shown only when the user holds its capability and the feature is available for this queue (FR-CMN-002): Peek (→ SCR-PEEK), Replay first *n* (dead-letter queues only), Purge, Search archive (S2), Mark/unmark as dead-letter queue, Capture on/off and Archiving on/off (S2). An action whose operation is not built yet is not shown, and the notice below does not list it (DR-038).
 - **Unavailable actions:** not shown. Instead, one notice lists what is unavailable and why, in the user's words: "Replay is not available: the broker user lacks write permission on the destination (PERM-RMQ-003)" for a degraded feature; "Peek, discard, replay and purge are not available on quorum queues yet" for a return-unsafe queue (FR-OPR-011). Users with `brokers.manage` get a link to SCR-BROKER.
 - **No dead-letter routing:** "Dead-letter monitoring unavailable: this queue has no dead-letter routing" in place of every dead-lettered figure (FR-QUE-005).
 
@@ -165,7 +165,7 @@ Specified in §4.
 
 ### SCR-BROKER-EDIT
 - **Calls:** `createBrokerProfile`, `updateBrokerProfile`.
-- **Form:** name, provider, environment, connection fields for the provider, secret kind and its fields, or a secret reference.
+- **Form:** name, provider, environment, connection fields for the provider, secret kind and its fields, or a secret reference. The field names come from the contract's generated enums (DR-039).
 - **On save:** `ERR-BRK-002` or `ERR-BRK-004` keep the form filled, show the error panel, and move focus to it (FR-BRK-002). A `201` shows the preflight result before leaving the screen.
 
 ### SCR-USERS
@@ -343,4 +343,5 @@ Decision records approved with this doc: DR-011 (UX task IDs).
 | 0.3.0 | 2026-12-19 | SCR-OPERATION shows the correlation id | DR-026 |
 | 0.5.0 | 2026-12-19 | SCR-SIGN-IN: what the page may load from an identity provider | DR-028 |
 | 0.9.0 | 2026-12-20 | §1: the navigation follows `getSession`; a placeholder for a screen not built yet; the name in the header. §2: the refused route before SCR-QUEUES is built | DR-032 |
+| 0.15.0 | 2026-12-22 | SCR-QUEUE: an action whose operation is not built yet is left out (DR-038). SCR-BROKER-EDIT: the field names come from the contract (DR-039) | DR-038, DR-039 |
 | 0.10.0 | 2026-12-20 | SCR-USERS: the Add form's optional name and email, how a person is named, delegated credentials from S5 | DR-033 |

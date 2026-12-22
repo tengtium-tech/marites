@@ -3,7 +3,7 @@ openapi: 3.1.0
 # Blocks marked "generated from" are written by tools/specgen_enums.py from their source file (CONV-004). Do not edit them by hand.
 info:
   title: Marites API
-  version: 0.14.1
+  version: 0.15.0
   description: >-
     The HTTP contract every Marites backend implements and every frontend is generated from.
     Access capability per operation: model/roles.yaml (operations). Error codes: contract/errors.yaml.
@@ -767,6 +767,18 @@ components:
       # generated from model/state-machines.yaml#machines.SM-MESSAGE-OUTCOME.states — do not edit
       type: string
       enum: ["pending", "held", "succeeded", "failed", "skipped", "unresolved", "not_attempted"]
+    RabbitmqConnectionField:
+      # generated from model/providers.yaml#connection.rabbitmq.fields — do not edit
+      type: string
+      enum: ["amqpUri", "managementUri", "vhost", "tlsCaBundlePem"]
+    RabbitmqSecretKind:
+      # generated from model/providers.yaml#connection.rabbitmq.secretKinds — do not edit
+      type: string
+      enum: ["basic"]
+    RabbitmqBasicSecretField:
+      # generated from model/providers.yaml#connection.rabbitmq.secretKinds.basic.fields — do not edit
+      type: string
+      enum: ["amqpUsername", "amqpPassword", "managementUsername", "managementPassword"]
     BrokerReadiness:
       # generated from model/state-machines.yaml#machines.SM-BROKER-READINESS.states — do not edit
       type: string
@@ -916,7 +928,7 @@ components:
         name: {type: string, minLength: 1, maxLength: 64}
         provider: {$ref: '#/components/schemas/Provider'}
         environment: {type: string, minLength: 1, maxLength: 32}
-        connection: {type: object, description: "Fields per provider: model/providers.yaml connection.<provider>.fields."}
+        connection: {type: object, description: "Fields per provider: model/providers.yaml connection.<provider>.fields; their names are the enum <Provider>ConnectionField (DR-039)."}
         secret: {$ref: '#/components/schemas/SecretInput'}
     UpdateBrokerProfile:
       type: object

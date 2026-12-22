@@ -1,7 +1,7 @@
 ---
 id: DOC-VERIFY
 title: Verification
-version: 0.14.1
+version: 0.15.0
 status: Decided
 ---
 
@@ -64,7 +64,7 @@ The reference compose setup is `conformance/compose.yaml` (DR-014). Profiles:
 - The setup seeds: a break-glass secret (FR-IAM-006), a minimal-permission broker user per provider holding exactly the permission table rows (SEC-020), one broker user missing each row in turn (FR-BRK-003.AC2), and one identity in the mock OpenID provider per role.
 - The backend under test points MARITES_GOOGLE_ISSUER, MARITES_GOOGLE_JWKS_URL and MARITES_ENTRA_AUTHORITY_URL at the mock OpenID provider (DR-015). Nothing else differs from a production build.
 - The mock OpenID provider is part of the suite, in `conformance/mock-openid/`. It serves a Google issuer and a Microsoft Entra ID authority `<authority>/<tenant>/v2.0`, each with its OpenID configuration and keys. Its signing key is a public test key in `conformance/seed/`, so a case signs the ID tokens it needs, and signs a token with a bad signature with another key. Its identities, one per role and the same for both identity providers, are in `conformance/seed/identities.json`. The frontend cases answer the browser's requests to its Microsoft Entra ID authority themselves: the OpenID configuration, the authorization endpoint and the token endpoint. They sign the ID token with the same key, and refuse a request that is not the one DOC-API §3 describes: response type `code`, the answer in the fragment, the redirect URI `<MARITES_PUBLIC_URL>/sign-in`, a `state`, a nonce, and an S256 code challenge that the code verifier matches (DR-032).
-- Besides `backend`, two backends run the entrypoint `api` on the same Marites database, behind the gateway: `backend-no-identity-provider`, with both identity providers disabled, on gateway port 8081, `backend-no-break-glass`, with no break-glass secret, on gateway port 8082 (DR-029), `backend-no-google`, with Google disabled, on gateway port 8083, and `backend-no-entra`, with Microsoft Entra ID disabled, on gateway port 8084 (DR-032). The gateway serves the web UI on each of these ports too.
+- Besides `backend`, these backends run the entrypoint `api` on the same Marites database, behind the gateway: `backend-no-identity-provider`, with both identity providers disabled, on gateway port 8081, `backend-no-break-glass`, with no break-glass secret, on gateway port 8082 (DR-029), `backend-no-google`, with Google disabled, on gateway port 8083, and `backend-no-entra`, with Microsoft Entra ID disabled, on gateway port 8084 (DR-032), and `backend-other-master-key`, with another master key and no previous key, on gateway port 8085 (DR-038). The gateway serves the web UI on each of these ports too. A case uses `backend-other-master-key` only for broker profiles it created itself, deletes them before it ends, and never lists queues through it.
 - Every backend sets MARITES_CLOCK_OFFSET_FILE to one shared file, which `conformance/run.py` creates with `0`. A case only raises the offset, by adding to its current value; it never lowers it (DR-029).
 - The frontend cases replace the script of Google Identity Services with a stand-in that returns an ID token of the mock, because that script always talks to Google. Neither stand-in shows that a real identity provider accepts the web UI's requests. A person checks the first real sign-in with each identity provider once per variant, and the variant's documents record it (DR-028).
 
@@ -218,7 +218,7 @@ One case per control in DOC-SECURITY §2. The pass condition is the control's **
 | TC-SEC-114 | Three database roles | backend-http | SEC-014 (its Check) | core |
 | TC-SEC-115 | Database triggers | backend-http | SEC-015 (its Check) | core |
 | TC-SEC-116 | Transport | backend-http | SEC-016 (its Check) | core |
-| TC-SEC-117 | Untrusted broker data in the UI | frontend-e2e | SEC-017 (its Check) | core |
+| TC-SEC-117 | Untrusted broker data in the UI | frontend-e2e | SEC-017 (its Check) | core | The body part joins with Peek in M3; the queue name and the policy header are checked from M2 (DR-038). |
 | TC-SEC-118 | Untrusted broker data for the assistant | backend-http | SEC-018 (its Check) | core |
 | TC-SEC-119 | Idempotency keys belong to one principal | backend-http | SEC-019 (its Check) | core |
 | TC-SEC-120 | Least privilege on brokers | backend-http | SEC-020 (its Check) | core |
@@ -345,3 +345,4 @@ Decision records approved with this doc: DR-014, DR-015.
 | 0.13.2 | 2026-12-20 | The suite: the configuration folder of TC-SEC-002 is readable by the backend's container user on Linux | Patch |
 | 0.14.0 | 2026-12-20 | TC-BRK-005 runs in `core` | DR-037 |
 | 0.14.1 | 2026-12-20 | The suite: the queue cases TC-QUE-001 to 005 and TC-BRK-005 | Patch |
+| 0.15.0 | 2026-12-22 | §2: `backend-other-master-key` on gateway port 8085; TC-SEC-117's body part waits for Peek (M3) | DR-038 |

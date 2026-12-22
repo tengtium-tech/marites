@@ -40,7 +40,7 @@ def commit(repository):
 
 def wait_until_ready():
     deadline = time.monotonic() + READY_WITHIN_SECONDS
-    ports = [8080, 8081, 8082, 8083, 8084]  # every backend, through the gateway (DR-029, DR-032)
+    ports = [8080, 8081, 8082, 8083, 8084, 8085]  # every backend, through the gateway (DR-029, DR-032, DR-038)
     while ports:
         try:
             urllib.request.urlopen(f"http://127.0.0.1:{ports[0]}/api/v1/auth/options", timeout=5).close()

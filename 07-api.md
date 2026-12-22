@@ -1,7 +1,7 @@
 ---
 id: DOC-API
 title: API
-version: 0.14.1
+version: 0.15.0
 status: Decided
 ---
 
@@ -34,6 +34,7 @@ The HTTP interface between every Marites frontend and every Marites backend. Any
 - Every operation is under `/api/v1`.
 - `info.version` in `contract/openapi.yaml` equals the spec version (DOC-CONV §9). A variant reports the version it implements in `getCapabilities.apiVersion`.
 - A change that makes a conforming client or server non-conforming is a major version and a new base path (`/api/v2`).
+- The connection and secret field names of each provider are generated enums in the contract (`RabbitmqConnectionField`, `RabbitmqSecretKind`, `RabbitmqBasicSecretField`); a provider's enums join with its stage (DR-039).
 
 ## 2. Media types and values
 
@@ -155,3 +156,4 @@ None open. No operation resolves an unresolved outcome (NG-014).
 | 0.7.0 | 2026-12-19 | §3: how long a nonce lives | DR-030 |
 | 0.9.0 | 2026-12-20 | §3: the name and email in `getSession` | DR-032 |
 | 0.14.0 | 2026-12-20 | §5: revision `0` before a resource's first change; §6: the order, search and unreachable brokers of `listQueues`, and how `getQueue` finds a queue | DR-037 |
+| 0.15.0 | 2026-12-22 | §1: the field names of each provider are generated enums | DR-039 |

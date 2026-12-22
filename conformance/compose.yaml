@@ -138,6 +138,16 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
 
+  # DR-038: a master key that decrypts no other backend's secrets, for NFR-SEC-004 in the web UI (TC-A11Y-127).
+  backend-other-master-key:
+    <<: *backend
+    command: [api]
+    environment:
+      <<: *environment
+      MARITES_MASTER_KEY: Y29uZm9ybWFuY2Utb3RoZXItbWFzdGVyLWtleS0zMmI=
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
   frontend:
     image: ${MARITES_FRONTEND_IMAGE:?the frontend image under test}
     profiles: [core]
@@ -156,10 +166,11 @@ services:
       - 127.0.0.1:8082:8082
       - 127.0.0.1:8083:8083
       - 127.0.0.1:8084:8084
+      - 127.0.0.1:8085:8085
     networks:
       default:
         ipv4_address: 172.30.77.10
-    depends_on: [backend, backend-no-identity-provider, backend-no-break-glass, backend-no-google, backend-no-entra, frontend]
+    depends_on: [backend, backend-no-identity-provider, backend-no-break-glass, backend-no-google, backend-no-entra, backend-other-master-key, frontend]
 
 networks:
   default:

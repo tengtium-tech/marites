@@ -319,6 +319,14 @@
   "file": "decisions/DR-037-listing-queues-across-brokers.md",
   "line": 1
  },
+ "DR-038": {
+  "file": "decisions/DR-038-broker-and-queue-screens-before-operations.md",
+  "line": 1
+ },
+ "DR-039": {
+  "file": "decisions/DR-039-connection-fields-in-the-contract.md",
+  "line": 1
+ },
  "ENT-AiSettings": {
   "file": "04-domain-and-data.md",
   "line": 64
